@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/shop_crash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 26 actual shop setup/v8→v9 process-crash cases; six atomic setup boundaries and twenty preparation/cutover phases, prior financial/security history and offline code scope preserved.
+Running build hooks...Running build hooks...
+Exit code: 0

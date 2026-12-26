@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/recovery_code_restore_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 10 recovery-code restore/repair anti-replay assertions; restored unused rows cannot revive old codes, fresh Admin issuance works and financial rows remain unchanged.
+Running build hooks...Running build hooks...
+Exit code: 0

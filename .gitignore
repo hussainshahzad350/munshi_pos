@@ -1,0 +1,10 @@
+.dart_tool/
+build/
+__pycache__/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+.demo/
+tmp/
+apps/munshi_windows/synthetic_access_appearance_50faf71d/
+

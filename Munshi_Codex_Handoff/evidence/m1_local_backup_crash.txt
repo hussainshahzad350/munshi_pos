@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/local_backup_crash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 4 actual local-backup process-crash cases; intent/snapshot/restore-test/result interruptions, truthful restart status, one retained snapshot on retry and preserved active earnings/integrity.
+Running build hooks...Running build hooks...
+Exit code: 0

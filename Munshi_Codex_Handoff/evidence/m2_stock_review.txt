@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/stock_review_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 35 actual SQLite stock review assertions: posted opening/loss costs, stable pages, authority, missing/orphan/mismatched cache rejection, unchanged ledgers and restart. No new posting facade certified.
+Running build hooks...Running build hooks...
+Exit code: 0

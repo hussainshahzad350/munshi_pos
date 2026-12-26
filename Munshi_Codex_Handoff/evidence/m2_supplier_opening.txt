@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/supplier_opening_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 87 actual supplier opening SQLite/Argon2id assertions: signed positions/zero, inclusive caps, approval expiry/staleness, original-only cutoff, atomic rollback/replay, advance offset once, role/cancel and actual restore.
+Running build hooks...Running build hooks...
+Exit code: 0

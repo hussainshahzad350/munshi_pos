@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/returns_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS 73 return/refund Drift assertions; original allocations, dues-first, quarantine, retry, rollback and duplicate refund
+Running build hooks...Running build hooks...
+Exit code: 0

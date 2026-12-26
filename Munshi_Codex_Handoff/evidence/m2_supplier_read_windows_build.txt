@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\flutter.bat build windows --debug --no-pub
+Working directory: G:\src\project\munshi_pos\apps\munshi_windows
+Category: application implementation checks
+
+Building Windows application...                                    44.9s
+√ Built build\windows\x64\runner\Debug\munshi_pos.exe
+Exit code: 0

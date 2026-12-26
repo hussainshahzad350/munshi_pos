@@ -1,0 +1,23 @@
+name: munshi_pos
+description: Offline Windows kiryana POS.
+publish_to: none
+version: 0.1.0+1
+environment:
+  sdk: '>=3.12.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_bloc: 9.1.1
+  bloc: 9.2.1
+  crypto: 3.0.8
+  pos_core:
+    path: ../../packages/pos_core
+  pos_data:
+    path: ../../packages/pos_data
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/sql/

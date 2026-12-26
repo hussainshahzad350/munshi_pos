@@ -1,0 +1,54 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/admin_recovery_crash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+Running build hooks...Running build hooks...Unhandled exception:
+Bad state: reset/credential: 255  Running build hooks...Unhandled exception:
+
+By default, this package downloads a pre-compiled SQLite library.
+
+This failed (attepted to download https://github.com/simolus3/sqlite3.dart/releases/download/sqlite3-3.8.0/sqlite3.x64.windows.dll).
+
+This looks like a certificate issue. If you need to use proxies, note that HTTP_PROXY and related environment variables are respected.
+
+Windows loads trusted certificates dynamically, which can cause issues in Dart (dartbug.com/52266).
+
+Try running this command in PowerShell, and re-build your app afterwards: Invoke-WebRequest https://github.com/simolus3/sqlite3.dart/releases/download/sqlite3-3.8.0/sqlite3.x64.windows.dll
+
+For alternatives to downloading SQLite, see https://pub.dev/documentation/sqlite3/latest/topics/hook-topic.html
+
+Original cause: HandshakeException: Connection terminated during handshake
+
+
+  Building assets for package:sqlite3 failed.
+  build.dart returned with exit code: 255.
+  To reproduce run:
+  (cd C:\Users\user\AppData\Local\Pub\Cache\hosted\pub.dev\sqlite3-3.8.0\; G:\src\flutter\bin\cache\dart-sdk\bin\dart.exe --packages=G:\src\project\munshi_pos\packages\pos_data\synthetic_recovery_admin_crash_c060f5c8\worker\.dart_tool\package_config.json G:\src\project\munshi_pos\packages\pos_data\synthetic_recovery_admin_crash_c060f5c8\worker\.dart_tool\hooks_runner\sqlite3\8e04c28b44\hook.dill --config=G:\src\project\munshi_pos\packages\pos_data\synthetic_recovery_admin_crash_c060f5c8\worker\.dart_tool\hooks_runner\sqlite3\8e04c28b44\input.json )
+  stderr:
+  Unhandled exception:
+
+By default, this package downloads a pre-compiled SQLite library.
+
+This failed (attepted to download https://github.com/simolus3/sqlite3.dart/releases/download/sqlite3-3.8.0/sqlite3.x64.windows.dll).
+
+This looks like a certificate issue. If you need to use proxies, note that HTTP_PROXY and related environment variables are respected.
+
+Windows loads trusted certificates dynamically, which can cause issues in Dart (dartbug.com/52266).
+
+Try running this command in PowerShell, and re-build your app afterwards: Invoke-WebRequest https://github.com/simolus3/sqlite3.dart/releases/download/sqlite3-3.8.0/sqlite3.x64.windows.dll
+
+For alternatives to downloading SQLite, see https://pub.dev/documentation/sqlite3/latest/topics/hook-topic.html
+
+Original cause: HandshakeException: Connection terminated during handshake
+
+
+  stdout:
+  
+          
+Running build hooks...Error: Running build hooks failed.
+
+#0      main.crash (file:///G:/src/project/munshi_pos/packages/pos_data/test/admin_recovery_crash_test.dart:105:23)
+<asynchronous suspension>
+#1      main (file:///G:/src/project/munshi_pos/packages/pos_data/test/admin_recovery_crash_test.dart:110:7)
+<asynchronous suspension>
+Exit code: 255

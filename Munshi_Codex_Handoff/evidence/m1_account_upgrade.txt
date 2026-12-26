@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/account_upgrade_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 15 v9→v10 upgrade/restore financial assertions; all prior shop/security/financial rows preserved, code retained for update and revoked for restore, new account opening changes no prior earnings or actual movement.
+Running build hooks...Running build hooks...
+Exit code: 0

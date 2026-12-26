@@ -1,0 +1,153 @@
+Command: C:\src\flutter\bin\flutter.bat test --no-pub --reporter expanded
+Working directory: G:\src\project\munshi_pos\apps\munshi_windows
+Category: application implementation checks
+
+00:00 +0: loading G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart
+00:00 +0: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real scheduled backup runs while locked and catches up after application restart without reviving access
+00:04 +0: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review local backup states with separate-drive limitation
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown while running async test code:
+Golden "goldens/local_backup_empty.png": Pixel test failed, 9.01%, 94536px diff detected.
+Failure feedback can be found at /G:/src/project/munshi_pos/apps/munshi_windows/test/failures
+
+When the exception was thrown, this was the stack:
+#0      LocalFileComparator.compare (package:flutter_test/src/_goldens_io.dart:108:5)
+<asynchronous suspension>
+#1      MatchesGoldenFile.matchAsync.<anonymous closure> (package:flutter_test/src/_matchers_io.dart:124:32)
+<asynchronous suspension>
+<asynchronous suspension>
+#3      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+<asynchronous suspension>
+<asynchronous suspension>
+#5      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart:51:7)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+The exception was caught asynchronously.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown while running async test code:
+Golden "goldens/local_backup_verified.png": Pixel test failed, 6.03%, 63249px diff detected.
+Failure feedback can be found at /G:/src/project/munshi_pos/apps/munshi_windows/test/failures
+
+When the exception was thrown, this was the stack:
+#0      LocalFileComparator.compare (package:flutter_test/src/_goldens_io.dart:108:5)
+<asynchronous suspension>
+#1      MatchesGoldenFile.matchAsync.<anonymous closure> (package:flutter_test/src/_matchers_io.dart:124:32)
+<asynchronous suspension>
+<asynchronous suspension>
+#3      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+<asynchronous suspension>
+<asynchronous suspension>
+#5      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart:57:7)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+The exception was caught asynchronously.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown while running async test code:
+Golden "goldens/local_backup_failed.png": Pixel test failed, 8.75%, 91812px diff detected.
+Failure feedback can be found at /G:/src/project/munshi_pos/apps/munshi_windows/test/failures
+
+When the exception was thrown, this was the stack:
+#0      LocalFileComparator.compare (package:flutter_test/src/_goldens_io.dart:108:5)
+<asynchronous suspension>
+#1      MatchesGoldenFile.matchAsync.<anonymous closure> (package:flutter_test/src/_matchers_io.dart:124:32)
+<asynchronous suspension>
+<asynchronous suspension>
+#3      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+<asynchronous suspension>
+<asynchronous suspension>
+#5      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart:70:7)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+The exception was caught asynchronously.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown while running async test code:
+Golden "goldens/local_backup_dark.png": Pixel test failed, 8.77%, 91961px diff detected.
+Failure feedback can be found at /G:/src/project/munshi_pos/apps/munshi_windows/test/failures
+
+When the exception was thrown, this was the stack:
+#0      LocalFileComparator.compare (package:flutter_test/src/_goldens_io.dart:108:5)
+<asynchronous suspension>
+#1      MatchesGoldenFile.matchAsync.<anonymous closure> (package:flutter_test/src/_matchers_io.dart:124:32)
+<asynchronous suspension>
+<asynchronous suspension>
+#3      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+<asynchronous suspension>
+<asynchronous suspension>
+#5      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart:76:7)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+The exception was caught asynchronously.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following message was thrown:
+Multiple exceptions (4) were detected during the running of the current test, and at least one was
+unexpected.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:06 +0 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real scheduled backup runs while locked and catches up after application restart without reviving access
+00:06 +0 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review local backup states with separate-drive limitation [E]
+  Test failed. See exception logs above.
+  The test description was: review local backup states with separate-drive limitation
+  
+00:08 +1 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real scheduled backup runs while locked and catches up after application restart without reviving access
+00:08 +2 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real scheduled backup runs while locked and catches up after application restart without reviving access
+00:08 +3 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review first-run shop identity form and saved identity
+00:09 +4 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual Admin backup restores in isolation and verified status survives restart
+00:09 +5 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual Admin backup restores in isolation and verified status survives restart
+00:10 +6 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual Admin backup restores in isolation and verified status survives restart
+00:12 +7 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: Admin backup requires explicit action and preserves separate-drive warning
+00:13 +8 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin user configuration survives restart, revokes changed access and rejects Cashier configuration
+00:13 +9 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin user configuration survives restart, revokes changed access and rejects Cashier configuration
+00:13 +10 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin user configuration survives restart, revokes changed access and rejects Cashier configuration
+00:14 +11 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin user configuration survives restart, revokes changed access and rejects Cashier configuration
+00:15 +12 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: setup fits Size(1920.0, 1080.0), preserves input on theme change and gates submit
+00:15 +13 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: setup fits Size(1920.0, 1080.0), preserves input on theme change and gates submit
+00:15 +14 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual app resolves beforeCommit opening intent after restart without a second posting
+00:16 +15 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual app resolves beforeCommit opening intent after restart without a second posting
+00:16 +16 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual app resolves beforeCommit opening intent after restart without a second posting
+00:17 +17 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual app resolves beforeCommit opening intent after restart without a second posting
+00:17 +18 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: Admin saves shop identity with an explicitly selected existing drawer
+00:17 +19 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual app resolves afterCommit opening intent after restart without a second posting
+00:17 +20 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual app resolves afterCommit opening intent after restart without a second posting
+00:18 +21 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual app resolves afterCommit opening intent after restart without a second posting
+00:18 +22 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual app resolves afterCommit opening intent after restart without a second posting
+00:19 +23 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app bootstrap, duplicate submit, code rotation/reset and restart
+00:22 +24 -1: Some tests failed.
+
+Failing tests:
+  G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review local backup states with separate-drive limitation
+Exit code: 1

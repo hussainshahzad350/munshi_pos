@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/retirement_restore_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 108 actual retirement/restore assertions; 5 real process exits, pre-cleanup restore, rollback/new-review/retry, retired inventory and stale-session rejection across restart.
+Running build hooks...Running build hooks...
+Exit code: 0

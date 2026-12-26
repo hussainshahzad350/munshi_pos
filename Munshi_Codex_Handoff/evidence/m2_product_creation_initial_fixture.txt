@@ -1,0 +1,16 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/product_creation_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+Running build hooks...Running build hooks...Unhandled exception:
+Bad state: Reconciliation failed: stock_reconciliation
+#0      RecoverySchema.inspect (package:pos_data/recovery.dart:228:11)
+#1      RecoverySchema.inspectClosed (package:pos_data/recovery.dart:172:14)
+<asynchronous suspension>
+#2      RecoveryAdapters.inspectClosed (package:pos_data/recovery.dart:384:24)
+<asynchronous suspension>
+#3      ApplicationDatabase.start.<anonymous closure> (package:pos_data/application_database.dart:214:26)
+<asynchronous suspension>
+#4      main (file:///G:/src/project/munshi_pos/packages/pos_data/test/product_creation_test.dart:198:5)
+<asynchronous suspension>
+Exit code: 255

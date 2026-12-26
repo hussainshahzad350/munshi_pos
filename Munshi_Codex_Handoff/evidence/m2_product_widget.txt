@@ -1,0 +1,4 @@
+00:00 +0: loading G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart
+00:00 +0: product needs explicit unit and review; repeated save posts once
+00:02 +1: catalogue separates units, searches literally and clears on lock
+00:02 +2: All tests passed!

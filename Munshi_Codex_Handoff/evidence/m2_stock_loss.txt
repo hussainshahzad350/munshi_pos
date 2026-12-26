@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/stock_loss_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 85 actual SQLite/Argon2id loss assertions: cost previews, caps/authority, stale/ABA rejection, atomic rollback/retry, residual drain, earnings once, restart and actual backup/restore.
+Running build hooks...Running build hooks...
+Exit code: 0

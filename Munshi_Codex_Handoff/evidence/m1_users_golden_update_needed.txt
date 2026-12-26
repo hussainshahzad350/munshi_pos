@@ -1,0 +1,96 @@
+Command: C:\src\flutter\bin\flutter.bat test --no-pub --reporter expanded
+Working directory: G:\src\project\munshi_pos\apps\munshi_windows
+Category: application implementation checks
+
+00:00 +0: loading G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart
+00:00 +0: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: (setUpAll)
+00:00 +0: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin user configuration survives restart, revokes changed access and rejects Cashier configuration
+00:03 +1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin user configuration survives restart, revokes changed access and rejects Cashier configuration
+00:04 +2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review first-run shop identity form and saved identity
+00:04 +3: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review first-run shop identity form and saved identity
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown while running async test code:
+Golden "goldens/shop_workspace.png": Pixel test failed, 10.49%, 110014px diff detected.
+Failure feedback can be found at /G:/src/project/munshi_pos/apps/munshi_windows/test/failures
+
+When the exception was thrown, this was the stack:
+#0      LocalFileComparator.compare (package:flutter_test/src/_goldens_io.dart:108:5)
+<asynchronous suspension>
+#1      MatchesGoldenFile.matchAsync.<anonymous closure> (package:flutter_test/src/_matchers_io.dart:124:32)
+<asynchronous suspension>
+<asynchronous suspension>
+#3      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+<asynchronous suspension>
+<asynchronous suspension>
+#5      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart:91:7)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+The exception was caught asynchronously.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:04 +3 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual app resolves beforeCommit opening intent after restart without a second posting
+00:04 +3 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review first-run shop identity form and saved identity [E]
+  Test failed. See exception logs above.
+  The test description was: review first-run shop identity form and saved identity
+  
+00:05 +4 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual app resolves beforeCommit opening intent after restart without a second posting
+00:06 +4 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review Unicode name and unlock using the Windows system font
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown while running async test code:
+Golden "goldens/unicode_workspace.png": Pixel test failed, 10.04%, 105333px diff detected.
+Failure feedback can be found at /G:/src/project/munshi_pos/apps/munshi_windows/test/failures
+
+When the exception was thrown, this was the stack:
+#0      LocalFileComparator.compare (package:flutter_test/src/_goldens_io.dart:108:5)
+<asynchronous suspension>
+#1      MatchesGoldenFile.matchAsync.<anonymous closure> (package:flutter_test/src/_matchers_io.dart:124:32)
+<asynchronous suspension>
+<asynchronous suspension>
+#3      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+<asynchronous suspension>
+<asynchronous suspension>
+#5      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart:187:7)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+The exception was caught asynchronously.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:06 +4 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual app resolves beforeCommit opening intent after restart without a second posting
+00:06 +4 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review Unicode name and unlock using the Windows system font [E]
+  Test failed. See exception logs above.
+  The test description was: review Unicode name and unlock using the Windows system font
+  
+00:06 +4 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual app resolves beforeCommit opening intent after restart without a second posting
+00:06 +5 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual app resolves afterCommit opening intent after restart without a second posting
+00:08 +6 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: Admin creates a user only after matching PIN and clears secrets
+00:09 +7 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app bootstrap, duplicate submit, code rotation/reset and restart
+00:09 +8 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app bootstrap, duplicate submit, code rotation/reset and restart
+00:10 +9 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app bootstrap, duplicate submit, code rotation/reset and restart
+00:11 +10 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app bootstrap, duplicate submit, code rotation/reset and restart
+00:12 +11 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: setup fits Size(1093.0, 614.0), preserves input on theme change and gates submit
+00:12 +12 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: lock hides code, clears recovery inputs and Cashier has no Admin action
+00:12 +13 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: unavailable storage has no saved-success status and retry is explicit
+00:12 +14 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: Admin saves shop identity with an explicitly selected existing drawer
+00:13 +15 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: unfinished shop setup requests Admin without exposing its form to Manager
+00:13 +16 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: reviewed opening stays pending until PIN confirmation and whole amounts omit decimals
+00:14 +17 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: idle locks without timer refresh; late login cannot revive locked access
+00:14 +18 -2: Some tests failed.
+
+Failing tests:
+  G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review Unicode name and unlock using the Windows system font
+  G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review first-run shop identity form and saved identity
+Exit code: 1

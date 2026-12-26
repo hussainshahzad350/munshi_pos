@@ -1,0 +1,182 @@
+{
+  "units": {
+    "money": "integer PKR paisa",
+    "rice_quantity": "integer grams"
+  },
+  "starting_state": {
+    "stock_qty_g": 10000,
+    "stock_value_paisa": 250000,
+    "cash_paisa": 500000,
+    "jazzcash_paisa": 0,
+    "customer_dues_paisa": 400000,
+    "supplier_net_paisa": 0
+  },
+  "events": [
+    {
+      "id": "advance",
+      "type": "supplier_payment",
+      "amount_paisa": 200000,
+      "expected": {
+        "stock_qty_g": 10000,
+        "stock_value_paisa": 250000,
+        "cash_paisa": 300000,
+        "jazzcash_paisa": 0,
+        "customer_dues_paisa": 400000,
+        "supplier_net_paisa": -200000
+      }
+    },
+    {
+      "id": "partial_receipt",
+      "type": "receipt",
+      "qty_g": 15000,
+      "cost_paisa": 420000,
+      "expected": {
+        "stock_qty_g": 25000,
+        "stock_value_paisa": 670000,
+        "cash_paisa": 300000,
+        "jazzcash_paisa": 0,
+        "customer_dues_paisa": 400000,
+        "supplier_net_paisa": 220000
+      }
+    },
+    {
+      "id": "sale",
+      "type": "sale",
+      "qty_g": 3000,
+      "bill_paisa": 90000,
+      "cash_paid_paisa": 50000,
+      "expected_cogs_paisa": 80400,
+      "expected": {
+        "stock_qty_g": 22000,
+        "stock_value_paisa": 589600,
+        "cash_paisa": 350000,
+        "jazzcash_paisa": 0,
+        "customer_dues_paisa": 440000,
+        "supplier_net_paisa": 220000
+      }
+    },
+    {
+      "id": "collection",
+      "type": "customer_receipt",
+      "amount_paisa": 100000,
+      "account": "jazzcash_paisa",
+      "expected": {
+        "stock_qty_g": 22000,
+        "stock_value_paisa": 589600,
+        "cash_paisa": 350000,
+        "jazzcash_paisa": 100000,
+        "customer_dues_paisa": 340000,
+        "supplier_net_paisa": 220000
+      }
+    },
+    {
+      "id": "later_receipt",
+      "type": "receipt",
+      "qty_g": 5000,
+      "cost_paisa": 140000,
+      "expected": {
+        "stock_qty_g": 27000,
+        "stock_value_paisa": 729600,
+        "cash_paisa": 350000,
+        "jazzcash_paisa": 100000,
+        "customer_dues_paisa": 340000,
+        "supplier_net_paisa": 360000
+      }
+    },
+    {
+      "id": "return",
+      "type": "sale_return",
+      "original_sale_id": "sale",
+      "qty_g": 1000,
+      "credit_paisa": 30000,
+      "original_cogs_paisa": 26800,
+      "expected": {
+        "stock_qty_g": 28000,
+        "stock_value_paisa": 756400,
+        "cash_paisa": 350000,
+        "jazzcash_paisa": 100000,
+        "customer_dues_paisa": 310000,
+        "supplier_net_paisa": 360000
+      }
+    },
+    {
+      "id": "stock_loss",
+      "type": "stock_loss",
+      "qty_g": 1000,
+      "expected_loss_paisa": 27014,
+      "expected": {
+        "stock_qty_g": 27000,
+        "stock_value_paisa": 729386,
+        "cash_paisa": 350000,
+        "jazzcash_paisa": 100000,
+        "customer_dues_paisa": 310000,
+        "supplier_net_paisa": 360000
+      }
+    },
+    {
+      "id": "expense",
+      "type": "expense",
+      "amount_paisa": 10000,
+      "expected": {
+        "stock_qty_g": 27000,
+        "stock_value_paisa": 729386,
+        "cash_paisa": 340000,
+        "jazzcash_paisa": 100000,
+        "customer_dues_paisa": 310000,
+        "supplier_net_paisa": 360000
+      }
+    },
+    {
+      "id": "owner_withdrawal",
+      "type": "owner_withdrawal",
+      "amount_paisa": 50000,
+      "expected": {
+        "stock_qty_g": 27000,
+        "stock_value_paisa": 729386,
+        "cash_paisa": 290000,
+        "jazzcash_paisa": 100000,
+        "customer_dues_paisa": 310000,
+        "supplier_net_paisa": 360000
+      }
+    },
+    {
+      "id": "transfer",
+      "type": "transfer",
+      "amount_paisa": 40000,
+      "source": "jazzcash_paisa",
+      "destination": "cash_paisa",
+      "expected": {
+        "stock_qty_g": 27000,
+        "stock_value_paisa": 729386,
+        "cash_paisa": 330000,
+        "jazzcash_paisa": 60000,
+        "customer_dues_paisa": 310000,
+        "supplier_net_paisa": 360000
+      }
+    },
+    {
+      "id": "close",
+      "type": "cash_count",
+      "counted_paisa": 329000,
+      "expected_variance_paisa": -1000,
+      "expected": {
+        "stock_qty_g": 27000,
+        "stock_value_paisa": 729386,
+        "cash_paisa": 329000,
+        "jazzcash_paisa": 60000,
+        "customer_dues_paisa": 310000,
+        "supplier_net_paisa": 360000
+      }
+    }
+  ],
+  "expected_result": {
+    "net_sales_paisa": 60000,
+    "net_cogs_paisa": 53600,
+    "gross_profit_paisa": 6400,
+    "stock_loss_paisa": 27014,
+    "paid_expense_paisa": 10000,
+    "cash_variance_paisa": -1000,
+    "operating_result_paisa": -31614,
+    "total_money_paisa": 389000
+  }
+}

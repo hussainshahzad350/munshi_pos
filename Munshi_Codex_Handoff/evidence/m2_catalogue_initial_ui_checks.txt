@@ -1,0 +1,120 @@
+Command: C:\src\flutter\bin\flutter.bat test --no-pub --reporter expanded
+Working directory: G:\src\project\munshi_pos\apps\munshi_windows
+Category: application implementation checks
+
+00:00 +0: loading G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart
+00:00 +0: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore installed locks and resolves after restart
+00:04 +1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore installed locks and resolves after restart
+00:08 +2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review exact approved local cleanup and completion
+00:15 +3: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review exact approved local cleanup and completion
+00:16 +4: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore committed locks and resolves after restart
+00:17 +5: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore committed locks and resolves after restart
+00:18 +6: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore committed locks and resolves after restart
+00:18 +7: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore committed locks and resolves after restart
+00:19 +8: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore committed locks and resolves after restart
+00:20 +9: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore committed locks and resolves after restart
+00:20 +10: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review setup in both themes using the Windows system font
+00:21 +11: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:22 +11: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review first-run shop identity form and saved identity
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown while running async test code:
+Golden "goldens/shop_workspace.png": Pixel test failed, 10.58%, 110971px diff detected.
+Failure feedback can be found at /G:/src/project/munshi_pos/apps/munshi_windows/test/failures
+
+When the exception was thrown, this was the stack:
+#0      LocalFileComparator.compare (package:flutter_test/src/_goldens_io.dart:108:5)
+<asynchronous suspension>
+#1      MatchesGoldenFile.matchAsync.<anonymous closure> (package:flutter_test/src/_matchers_io.dart:124:32)
+<asynchronous suspension>
+<asynchronous suspension>
+#3      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+<asynchronous suspension>
+<asynchronous suspension>
+#5      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart:421:7)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+The exception was caught asynchronously.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:22 +11 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:22 +11 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review first-run shop identity form and saved identity [E]
+  Test failed. See exception logs above.
+  The test description was: review first-run shop identity form and saved identity
+  
+00:23 +12 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:23 +12 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review Unicode name and unlock using the Windows system font
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown while running async test code:
+Golden "goldens/unicode_workspace.png": Pixel test failed, 10.94%, 114778px diff detected.
+Failure feedback can be found at /G:/src/project/munshi_pos/apps/munshi_windows/test/failures
+
+When the exception was thrown, this was the stack:
+#0      LocalFileComparator.compare (package:flutter_test/src/_goldens_io.dart:108:5)
+<asynchronous suspension>
+#1      MatchesGoldenFile.matchAsync.<anonymous closure> (package:flutter_test/src/_matchers_io.dart:124:32)
+<asynchronous suspension>
+<asynchronous suspension>
+#3      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+<asynchronous suspension>
+<asynchronous suspension>
+#5      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart:517:7)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+The exception was caught asynchronously.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:23 +12 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:23 +12 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review Unicode name and unlock using the Windows system font [E]
+  Test failed. See exception logs above.
+  The test description was: review Unicode name and unlock using the Windows system font
+  
+00:23 +12 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:27 +13 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:27 +14 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:29 +15 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:29 +16 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: cleanup review requires explicit PIN confirmation and repeated Enter resolves once
+00:37 +17 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:38 +18 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:38 +19 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:39 +20 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: automatic backup switch takes effect only after Admin saves and failures stay visible
+00:39 +21 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin retention preview survives restart and changes no backup files or financial records
+00:39 +22 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin retention preview survives restart and changes no backup files or financial records
+00:40 +23 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin retention preview survives restart and changes no backup files or financial records
+00:40 +24 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin retention preview survives restart and changes no backup files or financial records
+00:40 +25 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin retention preview survives restart and changes no backup files or financial records
+00:41 +26 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin retention preview survives restart and changes no backup files or financial records
+00:42 +27 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin retention preview survives restart and changes no backup files or financial records
+00:42 +28 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: lock hides code, clears recovery inputs and Cashier has no Admin action
+00:42 +29 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real daily destination copy works while locked, reports absent media and preserves active access
+00:42 +30 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real daily destination copy works while locked, reports absent media and preserves active access
+00:43 +31 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real daily destination copy works while locked, reports absent media and preserves active access
+00:43 +32 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real daily destination copy works while locked, reports absent media and preserves active access
+00:43 +33 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real daily destination copy works while locked, reports absent media and preserves active access
+00:43 +34 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real daily destination copy works while locked, reports absent media and preserves active access
+00:50 +35 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real scheduled backup runs while locked and catches up after application restart without reviving access
+00:54 +36 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual Admin backup restores in isolation and verified status survives restart
+00:57 +37 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin user configuration survives restart, revokes changed access and rejects Cashier configuration
+00:59 +38 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: bundled migrations exactly match canonical SQL and data home is independent
+00:59 +39 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual app resolves beforeCommit opening intent after restart without a second posting
+01:01 +40 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual app resolves afterCommit opening intent after restart without a second posting
+01:03 +41 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app bootstrap, duplicate submit, code rotation/reset and restart
+01:06 +42 -2: Some tests failed.
+
+Failing tests:
+  G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review Unicode name and unlock using the Windows system font
+  G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review first-run shop identity form and saved identity
+Exit code: 1

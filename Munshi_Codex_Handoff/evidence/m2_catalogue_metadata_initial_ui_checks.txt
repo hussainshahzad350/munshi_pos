@@ -1,0 +1,273 @@
+Command: C:\src\flutter\bin\flutter.bat test --no-pub --reporter expanded
+Working directory: G:\src\project\munshi_pos\apps\munshi_windows
+Category: application implementation checks
+
+00:00 +0: loading G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart
+00:00 +0: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: (setUpAll)
+00:00 +0: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real category and exact barcode link survive Windows repository restart
+00:04 +1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review exact barcode link in both themes
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: one widget whose rasterized image matches golden image
+"goldens/catalogue_metadata_form.png"
+  Actual: _KeyWidgetFinder:<Found 1 widget with key [<'metadata-render'>]: [
+            RepaintBoundary-[<'metadata-render'>](renderObject: RenderRepaintBoundary#e0f24),
+          ]>
+   Which: Could not be compared against non-existent file: "goldens/catalogue_metadata_form.png"
+
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:155:13)
+<asynchronous suspension>
+<asynchronous suspension>
+#8      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#9      main.<anonymous closure> (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart:40:5)
+<asynchronous suspension>
+#10     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#11     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 7 frames from dart:async and package:stack_trace)
+
+The test description was:
+  review exact barcode link in both themes
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:05 +1 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real product beforeCommit resolves exact pending request after app restart
+00:05 +1 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review exact barcode link in both themes [E]
+  Test failed. See exception logs above.
+  The test description was: review exact barcode link in both themes
+  
+00:05 +2 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review product draft and exact saved result
+00:06 +3 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real product afterCommit resolves exact pending request after app restart
+00:07 +4 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review catalogue base units in light and dark
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown while running async test code:
+Golden "goldens/catalogue_light.png": Pixel test failed, 11.58%, 121475px diff detected.
+Failure feedback can be found at /G:/src/project/munshi_pos/apps/munshi_windows/test/failures
+
+When the exception was thrown, this was the stack:
+#0      LocalFileComparator.compare (package:flutter_test/src/_goldens_io.dart:108:5)
+<asynchronous suspension>
+#1      MatchesGoldenFile.matchAsync.<anonymous closure> (package:flutter_test/src/_matchers_io.dart:124:32)
+<asynchronous suspension>
+<asynchronous suspension>
+#3      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+<asynchronous suspension>
+<asynchronous suspension>
+#5      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart:137:5)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+The exception was caught asynchronously.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown while running async test code:
+Golden "goldens/catalogue_dark.png": Pixel test failed, 11.59%, 121563px diff detected.
+Failure feedback can be found at /G:/src/project/munshi_pos/apps/munshi_windows/test/failures
+
+When the exception was thrown, this was the stack:
+#0      LocalFileComparator.compare (package:flutter_test/src/_goldens_io.dart:108:5)
+<asynchronous suspension>
+#1      MatchesGoldenFile.matchAsync.<anonymous closure> (package:flutter_test/src/_matchers_io.dart:124:32)
+<asynchronous suspension>
+<asynchronous suspension>
+#3      _expect.<anonymous closure> (package:matcher/src/expect/expect.dart:153:17)
+<asynchronous suspension>
+<asynchronous suspension>
+#5      expectLater.<anonymous closure> (package:flutter_test/src/widget_tester.dart:508:19)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart:143:5)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 3 frames from dart:async and package:stack_trace)
+
+The exception was caught asynchronously.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: null
+  Actual: 'Multiple exceptions (2) were detected during the running of the current test, and at
+least one was unexpected.'
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart:147:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart line 147
+The test description was:
+  review catalogue base units in light and dark
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:08 +4 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore installed locks and resolves after restart
+00:08 +4 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review catalogue base units in light and dark [E]
+  Test failed. See exception logs above.
+  The test description was: review catalogue base units in light and dark
+  
+00:10 +5 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore installed locks and resolves after restart
+00:13 +6 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review exact approved local cleanup and completion
+00:19 +7 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review exact approved local cleanup and completion
+00:19 +8 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore committed locks and resolves after restart
+00:21 +9 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore committed locks and resolves after restart
+00:22 +10 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore committed locks and resolves after restart
+00:23 +11 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore committed locks and resolves after restart
+00:24 +12 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore committed locks and resolves after restart
+00:25 +13 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review Admin user list, creation and access consequences
+00:25 +14 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:26 +15 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:26 +16 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:27 +17 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:27 +18 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:30 +19 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:31 +20 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:32 +21 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:33 +22 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:35 +23 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:38 +24 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: cleanup review requires explicit PIN confirmation and repeated Enter resolves once
+00:43 +25 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:44 +26 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:44 +27 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:45 +28 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:45 +29 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:46 +30 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:46 +31 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:46 +32 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:47 +33 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:47 +34 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: setup fits Size(1093.0, 614.0), preserves input on theme change and gates submit
+00:47 +35 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin retention preview survives restart and changes no backup files or financial records
+00:48 +36 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin retention preview survives restart and changes no backup files or financial records
+00:48 +37 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin retention preview survives restart and changes no backup files or financial records
+00:49 +38 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin retention preview survives restart and changes no backup files or financial records
+00:49 +39 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin retention preview survives restart and changes no backup files or financial records
+00:50 +40 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin retention preview survives restart and changes no backup files or financial records
+00:50 +41 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin retention preview survives restart and changes no backup files or financial records
+00:51 +42 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real daily destination copy works while locked, reports absent media and preserves active access
+00:59 +43 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real scheduled backup runs while locked and catches up after application restart without reviving access
+01:04 +44 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual Admin backup restores in isolation and verified status survives restart
+01:07 +45 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin user configuration survives restart, revokes changed access and rejects Cashier configuration
+01:09 +46 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: bundled migrations exactly match canonical SQL and data home is independent
+01:09 +46 -3: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: bundled migrations exactly match canonical SQL and data home is independent [E]
+  Expected: '-- Additive catalogue identities. No legacy classification or barcode inferred.\n'
+              'BEGIN IMMEDIATE;\n'
+              'CREATE TABLE catalogue_categories (\n'
+              ' id TEXT PRIMARY KEY,\n'
+              ' name TEXT NOT NULL COLLATE NOCASE UNIQUE CHECK(length(trim(name)) BETWEEN 1 AND 160),\n'
+              ' request_id TEXT NOT NULL UNIQUE REFERENCES auth_requests(id) DEFERRABLE INITIALLY DEFERRED\n'
+              ') STRICT;\n'
+              'CREATE TABLE product_categories (\n'
+              ' product_id TEXT PRIMARY KEY REFERENCES products(id),\n'
+              ' category_id TEXT NOT NULL REFERENCES catalogue_categories(id),\n'
+              ' request_id TEXT NOT NULL UNIQUE REFERENCES auth_requests(id) DEFERRABLE INITIALLY DEFERRED\n'
+              ') STRICT;\n'
+              'CREATE TABLE product_barcodes (\n'
+              ' barcode TEXT PRIMARY KEY CHECK(length(barcode) BETWEEN 1 AND 128 AND instr(barcode,char(0))=0 AND barcode NOT GLOB \'*[^!-~]*\'),\n'
+              ' product_id TEXT NOT NULL REFERENCES products(id),\n'
+              ' request_id TEXT NOT NULL UNIQUE REFERENCES auth_requests(id) DEFERRABLE INITIALLY DEFERRED\n'
+              ') STRICT;\n'
+              'CREATE INDEX catalogue_barcode_product ON product_barcodes(product_id,barcode);\n'
+              'CREATE INDEX catalogue_category_products ON product_categories(category_id,product_id);\n'
+              'CREATE TRIGGER catalogue_category_no_update BEFORE UPDATE ON catalogue_categories BEGIN SELECT RAISE(ABORT,\'Category identity immutable\'); END;\n'
+              'CREATE TRIGGER catalogue_category_no_delete BEFORE DELETE ON catalogue_categories BEGIN SELECT RAISE(ABORT,\'Category history immutable\'); END;\n'
+              'CREATE TRIGGER catalogue_group_no_update BEFORE UPDATE ON product_categories BEGIN SELECT RAISE(ABORT,\'Category reassignment unavailable\'); END;\n'
+              'CREATE TRIGGER catalogue_group_no_delete BEFORE DELETE ON product_categories BEGIN SELECT RAISE(ABORT,\'Category history immutable\'); END;\n'
+              'CREATE TRIGGER catalogue_barcode_no_update BEFORE UPDATE ON product_barcodes BEGIN SELECT RAISE(ABORT,\'Barcode reassignment unavailable\'); END;\n'
+              'CREATE TRIGGER catalogue_barcode_no_delete BEFORE DELETE ON product_barcodes BEGIN SELECT RAISE(ABORT,\'Barcode history immutable\'); END;\n'
+              'CREATE VIEW catalogue_reconciliation AS\n'
+              ' SELECT \'category\' problem,id identity FROM catalogue_categories c\n'
+              ' WHERE NOT EXISTS(SELECT 1 FROM auth_requests r JOIN auth_events e ON e.target_id=r.id AND e.action=r.action AND e.actor_id=r.target_id\n'
+              ' WHERE r.id=c.request_id AND r.action=\'catalogue_category\' AND json_valid(e.detail)\n'
+              ' AND json_extract(e.detail,\'$.requestId\')||\':save\'=r.id AND json_extract(e.detail,\'$.kind\')=\'category\'\n'
+              ' AND json_extract(e.detail,\'$.value\')=c.name COLLATE BINARY AND json_extract(e.detail,\'$.productId\') IS NULL)\n'
+              ' OR (SELECT count(*) FROM auth_events e WHERE e.action=\'catalogue_category\' AND e.target_id=c.request_id)<>1\n'
+              ' UNION ALL SELECT \'group\',product_id FROM product_categories c\n'
+              ' WHERE NOT EXISTS(SELECT 1 FROM auth_requests r JOIN auth_events e ON e.target_id=r.id AND e.action=r.action AND e.actor_id=r.target_id\n'
+              ' WHERE r.id=c.request_id AND r.action=\'catalogue_group\' AND json_valid(e.detail)\n'
+              ' AND json_extract(e.detail,\'$.requestId\')||\':save\'=r.id AND json_extract(e.detail,\'$.kind\')=\'group\'\n'
+              ' AND json_extract(e.detail,\'$.value\')=c.category_id AND json_extract(e.detail,\'$.productId\')=c.product_id)\n'
+              ' OR (SELECT count(*) FROM auth_events e WHERE e.action=\'catalogue_group\' AND e.target_id=c.request_id)<>1\n'
+              ' UNION ALL SELECT \'barcode\',barcode FROM product_barcodes c\n'
+              ' WHERE NOT EXISTS(SELECT 1 FROM auth_requests r JOIN auth_events e ON e.target_id=r.id AND e.action=r.action AND e.actor_id=r.target_id\n'
+              ' WHERE r.id=c.request_id AND r.action=\'catalogue_barcode\' AND json_valid(e.detail)\n'
+              ' AND json_extract(e.detail,\'$.requestId\')||\':save\'=r.id AND json_extract(e.detail,\'$.kind\')=\'barcode\'\n'
+              ' AND json_extract(e.detail,\'$.value\')=c.barcode AND json_extract(e.detail,\'$.productId\')=c.product_id)\n'
+              ' OR (SELECT count(*) FROM auth_events e WHERE e.action=\'catalogue_barcode\' AND e.target_id=c.request_id)<>1;\n'
+              'PRAGMA user_version=11;\n'
+              'COMMIT;\n'
+              ''
+    Actual: '-- Additive catalogue identities. No legacy classification or barcode inferred.\n'
+              'BEGIN IMMEDIATE;\n'
+              'CREATE TABLE catalogue_categories (\n'
+              ' id TEXT PRIMARY KEY,\n'
+              ' name TEXT NOT NULL COLLATE NOCASE UNIQUE CHECK(length(trim(name)) BETWEEN 1 AND 160),\n'
+              ' request_id TEXT NOT NULL UNIQUE REFERENCES auth_requests(id) DEFERRABLE INITIALLY DEFERRED\n'
+              ') STRICT;\n'
+              'CREATE TABLE product_categories (\n'
+              ' product_id TEXT PRIMARY KEY REFERENCES products(id),\n'
+              ' category_id TEXT NOT NULL REFERENCES catalogue_categories(id),\n'
+              ' request_id TEXT NOT NULL UNIQUE REFERENCES auth_requests(id) DEFERRABLE INITIALLY DEFERRED\n'
+              ') STRICT;\n'
+              'CREATE TABLE product_barcodes (\n'
+              ' barcode TEXT PRIMARY KEY CHECK(length(barcode) BETWEEN 1 AND 128 AND instr(barcode,char(0))=0 AND barcode NOT GLOB \'*[^!-~]*\'),\n'
+              ' product_id TEXT NOT NULL REFERENCES products(id),\n'
+              ' request_id TEXT NOT NULL UNIQUE REFERENCES auth_requests(id) DEFERRABLE INITIALLY DEFERRED\n'
+              ') STRICT;\n'
+              'CREATE INDEX catalogue_barcode_product ON product_barcodes(product_id,barcode);\n'
+              'CREATE INDEX catalogue_category_products ON product_categories(category_id,product_id);\n'
+              'CREATE TRIGGER catalogue_category_no_update BEFORE UPDATE ON catalogue_categories BEGIN SELECT RAISE(ABORT,\'Category identity immutable\'); END;\n'
+              'CREATE TRIGGER catalogue_category_no_delete BEFORE DELETE ON catalogue_categories BEGIN SELECT RAISE(ABORT,\'Category history immutable\'); END;\n'
+              'CREATE TRIGGER catalogue_group_no_update BEFORE UPDATE ON product_categories BEGIN SELECT RAISE(ABORT,\'Category reassignment unavailable\'); END;\n'
+              'CREATE TRIGGER catalogue_group_no_delete BEFORE DELETE ON product_categories BEGIN SELECT RAISE(ABORT,\'Category history immutable\'); END;\n'
+              'CREATE TRIGGER catalogue_barcode_no_update BEFORE UPDATE ON product_barcodes BEGIN SELECT RAISE(ABORT,\'Barcode reassignment unavailable\'); END;\n'
+              'CREATE TRIGGER catalogue_barcode_no_delete BEFORE DELETE ON product_barcodes BEGIN SELECT RAISE(ABORT,\'Barcode history immutable\'); END;\n'
+              'CREATE VIEW catalogue_reconciliation AS\n'
+              ' SELECT \'category\' problem,id identity FROM catalogue_categories c\n'
+              ' WHERE NOT EXISTS(SELECT 1 FROM auth_requests r WHERE r.id=c.request_id AND r.action=\'catalogue_category\')\n'
+              ' OR (SELECT count(*) FROM auth_events e WHERE e.action=\'catalogue_category\' AND e.target_id=c.request_id)<>1\n'
+              ' UNION ALL SELECT \'group\',product_id FROM product_categories c\n'
+              ' WHERE NOT EXISTS(SELECT 1 FROM auth_requests r WHERE r.id=c.request_id AND r.action=\'catalogue_group\')\n'
+              ' OR (SELECT count(*) FROM auth_events e WHERE e.action=\'catalogue_group\' AND e.target_id=c.request_id)<>1\n'
+              ' UNION ALL SELECT \'barcode\',barcode FROM product_barcodes c\n'
+              ' WHERE NOT EXISTS(SELECT 1 FROM auth_requests r WHERE r.id=c.request_id AND r.action=\'catalogue_barcode\')\n'
+              ' OR (SELECT count(*) FROM auth_events e WHERE e.action=\'catalogue_barcode\' AND e.target_id=c.request_id)<>1;\n'
+              'PRAGMA user_version=11;\n'
+              'COMMIT;\n'
+              ''
+     Which: is different.
+            Expected: ... equests r JOIN auth_ ...
+              Actual: ... equests r WHERE r.id ...
+                                    ^
+             Differ at offset 2113
+  Run tools/sync_app_sql.ps1 after a canonical migration change
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test\access_database_test.dart 909:9                main.<fn>
+  
+01:09 +46 -3: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual app resolves beforeCommit opening intent after restart without a second posting
+01:12 +47 -3: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual app resolves afterCommit opening intent after restart without a second posting
+01:13 +48 -3: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app bootstrap, duplicate submit, code rotation/reset and restart
+01:16 +49 -3: Some tests failed.
+
+Failing tests:
+  G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: bundled migrations exactly match canonical SQL and data home is independent
+  G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review catalogue base units in light and dark
+  G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review exact barcode link in both themes
+Exit code: 1

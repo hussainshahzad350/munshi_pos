@@ -1,0 +1,9 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/repair_crash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+Completed ten actual repair crash/restart scenarios: absent
+Completed ten actual repair crash/restart scenarios: sidecars
+PASS: 27 explicit-repair process-crash scenarios; 32 actual child exits, fifteen distinct repair/recovery boundaries, forensic bytes and healthy committed-WAL preservation.
+Running build hooks...Running build hooks...
+Exit code: 0

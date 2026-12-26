@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/correction_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 111 collection-correction database assertions; 7 injected write occurrences.
+Running build hooks...Running build hooks...
+Exit code: 0

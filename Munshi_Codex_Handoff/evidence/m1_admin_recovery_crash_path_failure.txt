@@ -1,0 +1,74 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/admin_recovery_crash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+Running build hooks...Running build hooks...Unhandled exception:
+Bad state: reset/credential: 255  Running build hooks...Unhandled exception:
+
+Unsupported operation: Cannot extract a file path from a g URI
+
+#0      _Uri.toFilePath (dart:core/uri.dart:3432:7)
+
+#1      DynamicLoadingSystemLinkModeSyntax._uri= (package:code_assets/src/code_assets/syntax.g.dart:604:25)
+
+#2      new DynamicLoadingSystemLinkModeSyntax (package:code_assets/src/code_assets/syntax.g.dart:590:5)
+
+#3      LinkModeSyntaxExtension.toSyntax (package:code_assets/src/code_assets/link_mode.dart:46:42)
+
+#4      CodeAsset.encode (package:code_assets/src/code_assets/code_asset.dart:137:26)
+
+#5      BuildOutputCodeAssetBuilder.add (package:code_assets/src/code_assets/config.dart:203:37)
+
+#6      main.<anonymous closure> (file:///c:/users/user/appdata/local/pub/cache/hosted/pub.dev/sqlite3-3.8.0/hook/build.dart:125:28)
+
+#7      build (package:hooks/src/api/build_and_link.dart:250:18)
+
+#8      main (file:///c:/users/user/appdata/local/pub/cache/hosted/pub.dev/sqlite3-3.8.0/hook/build.dart:12:9)
+
+#9      _delayEntrypointInvocation.<anonymous closure> (dart:isolate-patch/isolate_patch.dart:311:33)
+
+#10     _RawReceivePort._handleMessage (dart:isolate-patch/isolate_patch.dart:192:12)
+
+
+  Building assets for package:sqlite3 failed.
+  build.dart returned with exit code: 255.
+  To reproduce run:
+  (cd C:\Users\user\AppData\Local\Pub\Cache\hosted\pub.dev\sqlite3-3.8.0\; G:\src\flutter\bin\cache\dart-sdk\bin\dart.exe --packages=G:\src\project\munshi_pos\packages\pos_data\synthetic_recovery_admin_crash_6382d720\worker\.dart_tool\package_config.json G:\src\project\munshi_pos\packages\pos_data\synthetic_recovery_admin_crash_6382d720\worker\.dart_tool\hooks_runner\sqlite3\8e04c28b44\hook.dill --config=G:\src\project\munshi_pos\packages\pos_data\synthetic_recovery_admin_crash_6382d720\worker\.dart_tool\hooks_runner\sqlite3\8e04c28b44\input.json )
+  stderr:
+  Unhandled exception:
+
+Unsupported operation: Cannot extract a file path from a g URI
+
+#0      _Uri.toFilePath (dart:core/uri.dart:3432:7)
+
+#1      DynamicLoadingSystemLinkModeSyntax._uri= (package:code_assets/src/code_assets/syntax.g.dart:604:25)
+
+#2      new DynamicLoadingSystemLinkModeSyntax (package:code_assets/src/code_assets/syntax.g.dart:590:5)
+
+#3      LinkModeSyntaxExtension.toSyntax (package:code_assets/src/code_assets/link_mode.dart:46:42)
+
+#4      CodeAsset.encode (package:code_assets/src/code_assets/code_asset.dart:137:26)
+
+#5      BuildOutputCodeAssetBuilder.add (package:code_assets/src/code_assets/config.dart:203:37)
+
+#6      main.<anonymous closure> (file:///c:/users/user/appdata/local/pub/cache/hosted/pub.dev/sqlite3-3.8.0/hook/build.dart:125:28)
+
+#7      build (package:hooks/src/api/build_and_link.dart:250:18)
+
+#8      main (file:///c:/users/user/appdata/local/pub/cache/hosted/pub.dev/sqlite3-3.8.0/hook/build.dart:12:9)
+
+#9      _delayEntrypointInvocation.<anonymous closure> (dart:isolate-patch/isolate_patch.dart:311:33)
+
+#10     _RawReceivePort._handleMessage (dart:isolate-patch/isolate_patch.dart:192:12)
+
+
+  stdout:
+  
+          
+Running build hooks...Error: Running build hooks failed.
+
+#0      main.crash (file:///G:/src/project/munshi_pos/packages/pos_data/test/admin_recovery_crash_test.dart:106:23)
+<asynchronous suspension>
+#1      main (file:///G:/src/project/munshi_pos/packages/pos_data/test/admin_recovery_crash_test.dart:111:7)
+<asynchronous suspension>
+Exit code: 255

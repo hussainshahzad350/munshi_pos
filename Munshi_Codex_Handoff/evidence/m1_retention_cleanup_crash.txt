@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/retention_cleanup_crash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 9 actual local-cleanup crash scenarios / 10 real process exits, including interrupted rollback; before-commit restores all copies, committed partial purges finish once, backup status and immutable outcomes reconcile.
+Running build hooks...Running build hooks...
+Exit code: 0

@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/catalogue_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 21 actual catalogue SQLite assertions; no financial posting performed.
+Running build hooks...Running build hooks...
+Exit code: 0

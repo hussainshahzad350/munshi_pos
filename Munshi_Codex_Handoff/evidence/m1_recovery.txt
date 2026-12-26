@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/recovery_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 125 backup/restore database assertions; live WAL, rejected corruption, every restore exception phase, safety rollback, retry and real OS lock.
+Running build hooks...Running build hooks...
+Exit code: 0

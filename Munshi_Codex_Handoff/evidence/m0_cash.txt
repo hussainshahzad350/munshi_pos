@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/cash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS 81 cash/collection/close Drift assertions; actual change, excess refunds, shift attribution and carry-forward
+Running build hooks...Running build hooks...
+Exit code: 0

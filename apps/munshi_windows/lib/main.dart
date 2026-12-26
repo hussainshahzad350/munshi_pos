@@ -1,0 +1,62 @@
+import 'dart:io';
+import 'package:pos_data/appearance.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+import 'package:pos_data/application_database.dart';
+import 'access_cubit.dart';
+import 'access_repository.dart';
+import 'app.dart';
+import 'strings.dart';
+
+Future<void> main(List<String> arguments) async {
+  WidgetsFlutterBinding.ensureInitialized();
+  try {
+    Directory home = windowsDataHome(Platform.environment);
+    if (arguments.isNotEmpty) {
+      // Synthetic development/qualification homes only. Production has no CLI
+      // escape hatch for silent data-location replacement.
+      if (kReleaseMode ||
+          arguments.length != 1 ||
+          !arguments.single.startsWith('--data-home=')) {
+        throw ArgumentError('Unsupported startup arguments');
+      }
+      final value = arguments.single.substring('--data-home='.length);
+      if (value.isEmpty || !Directory(value).isAbsolute) {
+        throw ArgumentError('Absolute development data home required');
+      }
+      home = Directory(value);
+    }
+    final owner = ApplicationDatabase(
+      home,
+      await bundledMigrations(),
+      // Ordinary unreviewed restore is denied; the reviewed service owns E-10.
+      restoreAuthority: (_) async =>
+          throw StateError('Protected restore required'),
+    );
+    final appearance = AppearanceStore(owner.home),
+        choice = await AppearanceStore(owner.home).load();
+    runApp(
+      MunshiApp(
+        access: AccessCubit(SqliteAccessRepository(owner)),
+        appearance: appearance,
+        initialAppearance: choice,
+      ),
+    );
+  } catch (_) {
+    // Do not leak paths, credentials, exception payloads or stack traces to UI.
+    runApp(
+      MaterialApp(
+        title: S.app,
+        theme: munshiTheme(Brightness.light),
+        home: const Scaffold(
+          body: Center(
+            child: Padding(
+              padding: EdgeInsets.all(28),
+              child: Text(S.unavailableHelp),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

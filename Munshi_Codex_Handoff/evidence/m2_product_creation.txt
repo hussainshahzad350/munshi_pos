@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/product_creation_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 67 actual product-creation database assertions; atomic identity/request/audit, roles, retry and restart.
+Running build hooks...Running build hooks...
+Exit code: 0

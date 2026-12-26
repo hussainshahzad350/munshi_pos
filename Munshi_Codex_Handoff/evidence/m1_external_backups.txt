@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/external_backups_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 55 actual configured-destination backup assertions; Admin review, daily cadence, missing/wrong media, staged checksum and application-restore verification, faults/restart, restore fencing and unchanged earnings. Synthetic sibling directories do not certify physical drive separation.
+Running build hooks...Running build hooks...
+Exit code: 0

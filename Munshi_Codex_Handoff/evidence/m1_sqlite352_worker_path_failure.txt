@@ -1,0 +1,64 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/correction_crash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+Running build hooks...Running build hooks...Unhandled exception:
+Bad state: Crash document/1: 255  Running build hooks...Running build hooks...Unhandled exception:
+
+Invalid argument(s): Couldn't resolve native function 'sqlite3_initialize' in 'package:sqlite3/src/ffi/libsqlite3.g.dart' : Failed to load dynamic library 'G:\src\project\munshi_pos\packages\pos_data\synthetic_correction_crash_d91064d6\worker\sqlite3.dll.dll': Failed to load dynamic library 'G:\src\project\munshi_pos\packages\pos_data\synthetic_correction_crash_d91064d6\worker\sqlite3.dll.dll': The specified module could not be found.
+
+
+ (error code: 126).
+
+
+
+#0      Native._ffi_resolver.#ffiClosure0 (dart:ffi-patch/ffi_patch.dart)
+
+#1      Native._ffi_resolver_function (dart:ffi-patch/ffi_patch.dart:1943:20)
+
+#2      sqlite3_initialize (package:sqlite3/src/ffi/libsqlite3.g.dart)
+
+#3      FfiBindings.sqlite3_initialize (package:sqlite3/src/ffi/bindings.dart:202:23)
+
+#4      Sqlite3Implementation.initialize (package:sqlite3/src/implementation/sqlite3.dart:32:25)
+
+#5      Sqlite3Implementation.open (package:sqlite3/src/implementation/sqlite3.dart:49:5)
+
+#6      FfiSqlite3.open (package:sqlite3/src/ffi/implementation.dart:29:18)
+
+#7      _NativeDelegate.openDatabase (package:drift/native.dart:414:20)
+
+<asynchronous suspension>
+
+#8      Sqlite3Delegate.open (package:drift/src/sqlite3/database.dart:85:19)
+
+<asynchronous suspension>
+
+#9      DelegatedDatabase.ensureOpen.<anonymous closure> (package:drift/src/runtime/executor/helpers/engines.dart:515:7)
+
+<asynchronous suspension>
+
+#10     Lock.synchronized.callBlockAndComplete.<anonymous closure> (package:drift/src/utils/synchronized.dart:18:46)
+
+<asynchronous suspension>
+
+#11     DatabaseConnectionUser.doWhenOpened.<anonymous closure> (package:drift/src/runtime/api/connection_user.dart:170:55)
+
+<asynchronous suspension>
+
+#12     DatabaseConnectionUser.transaction (package:drift/src/runtime/api/connection_user.dart:510:12)
+
+<asynchronous suspension>
+
+#13     PositiveStockWriter._post (package:pos_data/positive_stock.dart:58:20)
+
+<asynchronous suspension>
+
+#14     main (file:///G:/src/project/munshi_pos/packages/pos_data/synthetic_correction_crash_d91064d6/worker/test/crash_worker.dart:58:7)
+
+<asynchronous suspension>
+
+
+#0      main (file:///G:/src/project/munshi_pos/packages/pos_data/test/correction_crash_test.dart:128:13)
+<asynchronous suspension>
+Exit code: 255

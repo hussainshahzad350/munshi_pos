@@ -1,0 +1,6 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe test/financial_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_core
+Category: implementation tests/checks
+
+PASS financial domain fixtures and all 11 shop-day checkpoints; not database postings
+Exit code: 0

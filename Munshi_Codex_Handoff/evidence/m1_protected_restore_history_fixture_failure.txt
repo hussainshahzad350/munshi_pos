@@ -1,0 +1,10 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/protected_restore_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+Running build hooks...Running build hooks...Unhandled exception:
+Bad state: 2 != 1
+#0      equal (file:///G:/src/project/munshi_pos/packages/pos_data/test/protected_restore_test.dart:13:27)
+#1      main (file:///G:/src/project/munshi_pos/packages/pos_data/test/protected_restore_test.dart:140:11)
+<asynchronous suspension>
+Exit code: 255

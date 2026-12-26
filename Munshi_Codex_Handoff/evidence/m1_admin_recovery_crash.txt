@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/admin_recovery_crash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 9 actual offline-Admin-recovery/restore process-crash cases; seven atomic reset boundaries and two restore anti-replay cutover gaps, no plaintext code in argv/storage.
+Running build hooks...Running build hooks...
+Exit code: 0

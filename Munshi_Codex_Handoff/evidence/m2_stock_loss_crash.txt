@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/stock_loss_crash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 171 stock-loss crash assertions across 9 actual process exits, exact recovery and one loss/approval/request, separate seed opening and single earnings effect.
+Running build hooks...Running build hooks...
+Exit code: 0

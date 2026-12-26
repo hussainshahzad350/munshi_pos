@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\flutter.bat analyze --no-pub
+Working directory: G:\src\project\munshi_pos\apps\munshi_windows
+Category: application implementation checks
+
+Analyzing munshi_windows...                                     
+No issues found! (ran in 5.4s)
+Exit code: 0

@@ -1,0 +1,21 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/retirement_restore_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+Running build hooks...Running build hooks...Unhandled exception:
+Authentication or authority rejected
+#0      Authentication._session (package:pos_data/authentication.dart:126:27)
+<asynchronous suspension>
+#1      Authentication.current.<anonymous closure> (package:pos_data/authentication.dart:144:22)
+<asynchronous suspension>
+#2      DatabaseConnectionUser.transaction.<anonymous closure>.<anonymous closure> (package:drift/src/runtime/api/connection_user.dart:519:26)
+<asynchronous suspension>
+#3      DatabaseConnectionUser.transaction (package:drift/src/runtime/api/connection_user.dart:510:12)
+<asynchronous suspension>
+#4      LocalBackups._admin (package:pos_data/local_backups.dart:108:18)
+<asynchronous suspension>
+#5      LocalBackups.status.<anonymous closure> (package:pos_data/local_backups.dart:114:5)
+<asynchronous suspension>
+#6      main (file:///G:/src/project/munshi_pos/packages/pos_data/test/retirement_restore_test.dart:188:16)
+<asynchronous suspension>
+Exit code: 255

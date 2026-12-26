@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/account_crash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 10 actual original-account-opening process-crash cases; durable intent plus nine posting boundaries, no partial metadata/approval/ledger, restart resolves saved result or requires fresh approval, no money movement duplication.
+Running build hooks...Running build hooks...
+Exit code: 0

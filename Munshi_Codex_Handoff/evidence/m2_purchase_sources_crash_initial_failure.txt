@@ -1,0 +1,13 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/purchase_sources_crash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+Running build hooks...Running build hooks...Unhandled exception:
+Bad state: Worker resolution: Resolving dependencies...
+ Because pos_data depends on cryptography 2.9.0 which doesn't match any versions, version solving failed.
+
+#0      prepareCrashWorker (file:///G:/src/project/munshi_pos/packages/pos_data/test/crash_support.dart:57:5)
+<asynchronous suspension>
+#1      main (file:///G:/src/project/munshi_pos/packages/pos_data/test/purchase_sources_crash_test.dart:20:20)
+<asynchronous suspension>
+Exit code: 255

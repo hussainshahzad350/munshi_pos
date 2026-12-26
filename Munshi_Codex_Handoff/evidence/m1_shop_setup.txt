@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/shop_setup_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 181 authenticated shop/register setup database assertions; all atomic boundaries, default drawer identity without financial effects, explicit legacy selection, restart and immutable provenance.
+Running build hooks...Running build hooks...
+Exit code: 0

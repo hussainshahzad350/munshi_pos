@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/opening_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS 36 Dart/Drift opening integration assertions; synthetic SQLite only
+Running build hooks...Running build hooks...
+Exit code: 0

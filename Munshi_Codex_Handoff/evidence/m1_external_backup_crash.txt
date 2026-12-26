@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/external_backup_crash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 8 actual configured-destination process-crash cases; review/intent/source/copy/validation/publication/result, restart without login, one local source and one published verified copy, unchanged earnings. Synthetic directories only.
+Running build hooks...Running build hooks...
+Exit code: 0

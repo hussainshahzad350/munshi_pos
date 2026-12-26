@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/schema_upgrade_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 101 staged schema-upgrade database assertions; complete financial-row preservation, retained v7 backups, locked v8 authentication, all preparation/cutover failures and restart.
+Running build hooks...Running build hooks...
+Exit code: 0

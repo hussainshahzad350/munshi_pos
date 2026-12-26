@@ -1,0 +1,19 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/catalogue_metadata_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+Running build hooks...Running build hooks...Unhandled exception:
+Bad state: Catalogue reconciliation failed
+#0      CatalogueMetadata.apply.<anonymous closure> (package:pos_data/catalogue_metadata.dart:306:9)
+<asynchronous suspension>
+#1      DatabaseConnectionUser.transaction.<anonymous closure>.<anonymous closure> (package:drift/src/runtime/api/connection_user.dart:519:26)
+<asynchronous suspension>
+#2      DatabaseConnectionUser.transaction (package:drift/src/runtime/api/connection_user.dart:510:12)
+<asynchronous suspension>
+#3      CatalogueMetadata.apply (package:pos_data/catalogue_metadata.dart:246:5)
+<asynchronous suspension>
+#4      main.<anonymous closure> (file:///G:/src/project/munshi_pos/packages/pos_data/test/catalogue_metadata_test.dart:92:7)
+<asynchronous suspension>
+#5      main (file:///G:/src/project/munshi_pos/packages/pos_data/test/catalogue_metadata_test.dart:39:5)
+<asynchronous suspension>
+Exit code: 255

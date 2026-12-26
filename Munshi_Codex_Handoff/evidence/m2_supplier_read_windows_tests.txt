@@ -1,0 +1,79 @@
+Command: C:\src\flutter\bin\flutter.bat test --no-pub --reporter expanded
+Working directory: G:\src\project\munshi_pos\apps\munshi_windows
+Category: application implementation checks
+
+00:00 +0: loading G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart
+00:00 +0: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real supplier review verifies partial acceptance and private session after repository restart
+00:03 +1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review supplier payable advance and accepted sources
+00:05 +2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real stock loss beforeCommit resolves after Windows repository restart
+00:05 +3: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review loss cost and remaining stock with separate unit and PIN
+00:06 +4: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real stock loss afterCommit resolves after Windows repository restart
+00:06 +5: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real stock loss afterCommit resolves after Windows repository restart
+00:07 +6: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real stock loss afterCommit resolves after Windows repository restart
+00:07 +7: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review separate saved price units and immutable history
+00:08 +8: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real stock opening beforeCommit resolves after Windows repository restart
+00:08 +9: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real stock opening beforeCommit resolves after Windows repository restart
+00:09 +10: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review exact barcode link in both themes
+00:09 +11: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real stock opening afterCommit resolves after Windows repository restart
+00:10 +12: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real stock opening afterCommit resolves after Windows repository restart
+00:10 +13: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real stock opening afterCommit resolves after Windows repository restart
+00:11 +14: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review protected restore and saved result in both themes
+00:12 +15: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real stock review uses private session and survives Windows repository restart
+00:12 +16: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review exact approved local cleanup and completion
+00:13 +17: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review exact approved local cleanup and completion
+00:15 +18: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review exact approved local cleanup and completion
+00:16 +19: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review exact approved local cleanup and completion
+00:17 +20: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review exact approved local cleanup and completion
+00:18 +21: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review exact approved local cleanup and completion
+00:20 +22: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore installed locks and resolves after restart
+00:22 +23: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore installed locks and resolves after restart
+00:23 +24: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore installed locks and resolves after restart
+00:24 +25: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore installed locks and resolves after restart
+00:24 +26: G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart: review local backup states with separate-drive limitation
+00:24 +27: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore previousMoved locks and resolves after restart
+00:25 +28: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore previousMoved locks and resolves after restart
+00:26 +29: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore previousMoved locks and resolves after restart
+00:26 +30: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore previousMoved locks and resolves after restart
+00:27 +31: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore previousMoved locks and resolves after restart
+00:27 +32: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore previousMoved locks and resolves after restart
+00:29 +33: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: supplier signed balances and acceptance sources retain filters then clear on lock
+00:31 +34: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore committed locks and resolves after restart
+00:32 +35: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore committed locks and resolves after restart
+00:33 +36: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore committed locks and resolves after restart
+00:34 +37: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app protected restore committed locks and resolves after restart
+00:34 +38: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: saved price requires positive exact amount, unit, reason and separate confirmation
+00:35 +39: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:36 +40: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:36 +41: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:37 +42: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:37 +43: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:38 +44: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:40 +45: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup moved recovers on app restart without losing protected backups
+00:47 +46: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: cleanup review requires explicit PIN confirmation and repeated Enter resolves once
+00:50 +47: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:50 +48: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:51 +49: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:51 +50: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:52 +51: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:52 +52: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:52 +53: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:53 +54: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:54 +55: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:54 +56: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:54 +57: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:55 +58: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:55 +59: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:55 +60: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:56 +61: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:56 +62: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real approved cleanup committed recovers on app restart without losing protected backups
+00:56 +63: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin retention preview survives restart and changes no backup files or financial records
+00:59 +64: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real daily destination copy works while locked, reports absent media and preserves active access
+01:07 +65: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real scheduled backup runs while locked and catches up after application restart without reviving access
+01:12 +66: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual Admin backup restores in isolation and verified status survives restart
+01:15 +67: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real Admin user configuration survives restart, revokes changed access and rejects Cashier configuration
+01:17 +68: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: bundled migrations exactly match canonical SQL and data home is independent
+01:17 +69: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual app resolves beforeCommit opening intent after restart without a second posting
+01:19 +70: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: actual app resolves afterCommit opening intent after restart without a second posting
+01:21 +71: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app bootstrap, duplicate submit, code rotation/reset and restart
+01:24 +72: All tests passed!
+Exit code: 0

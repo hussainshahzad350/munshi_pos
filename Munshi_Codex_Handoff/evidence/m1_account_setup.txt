@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/account_setup_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 482 protected original-account-opening database assertions; explicit caps, real fresh PIN, exact-effect/session/revision/expiry binding, atomic consumption/posting, all nine faults, durable non-secret intent and zero fabricated money movement.
+Running build hooks...Running build hooks...
+Exit code: 0

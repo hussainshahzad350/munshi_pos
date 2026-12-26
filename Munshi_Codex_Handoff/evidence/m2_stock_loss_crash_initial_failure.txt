@@ -1,0 +1,26 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/stock_loss_crash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+Running build hooks...Running build hooks...Unhandled exception:
+SqliteException(1): while preparing statement, no such table: stock_losss, SQL logic error (code 1)
+  Causing statement: SELECT * FROM stock_losss
+#0      throwException (package:sqlite3/src/implementation/exception.dart:101:3)
+#1      DatabaseImplementation._prepareInternal (package:sqlite3/src/implementation/database.dart:378:9)
+#2      DatabaseImplementation.prepare (package:sqlite3/src/implementation/database.dart:449:19)
+#3      FfiDatabaseImplementation.prepare (package:sqlite3/src/ffi/implementation.dart:161:18)
+#4      Sqlite3Delegate._getPreparedStatement (package:drift/src/sqlite3/database.dart:183:29)
+#5      Sqlite3Delegate.runSelect (package:drift/src/sqlite3/database.dart:164:28)
+#6      _BaseExecutor.runSelect.<anonymous closure> (package:drift/src/runtime/executor/helpers/engines.dart:82:19)
+#7      _BaseExecutor._synchronized (package:drift/src/runtime/executor/helpers/engines.dart:64:20)
+#8      _BaseExecutor.runSelect (package:drift/src/runtime/executor/helpers/engines.dart:79:26)
+#9      CustomSelectStatement._executeRaw.<anonymous closure> (package:drift/src/runtime/query_builder/statements/select/custom_select.dart:51:45)
+#10     DatabaseConnectionUser.doWhenOpened.<anonymous closure> (package:drift/src/runtime/api/connection_user.dart:172:16)
+<asynchronous suspension>
+#11     CustomSelectStatement._mapDbResponse (package:drift/src/runtime/query_builder/statements/select/custom_select.dart:54:3)
+<asynchronous suspension>
+#12     main.<anonymous closure> (file:///G:/src/project/munshi_pos/packages/pos_data/test/stock_loss_crash_test.dart:65:14)
+<asynchronous suspension>
+#13     main (file:///G:/src/project/munshi_pos/packages/pos_data/test/stock_loss_crash_test.dart:50:9)
+<asynchronous suspension>
+Exit code: 255

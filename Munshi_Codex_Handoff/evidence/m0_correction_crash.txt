@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/correction_crash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 8 actual collection-correction process-crash/reopen/retry cases.
+Running build hooks...Running build hooks...
+Exit code: 0

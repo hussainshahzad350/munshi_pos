@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/protected_restore_crash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 49 actual protected restore restart assertions / 5 real process exits; consumed pre-intent reviews cannot resume, cutover rollback/commit resolves once, fresh reviews restore and retries retain later payments.
+Running build hooks...Running build hooks...
+Exit code: 0

@@ -1,0 +1,31 @@
+00:00 +0: loading G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart
+00:00 +0: product needs explicit unit and review; repeated save posts once
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:888:30)
+#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2389:32)
+#3      tap (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart:344:16)
+#4      main.<anonymous closure> (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart:380:13)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  product needs explicit unit and review; repeated save posts once
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:02 +0 -1: product needs explicit unit and review; repeated save posts once [E]
+  Test failed. See exception logs above.
+  The test description was: product needs explicit unit and review; repeated save posts once
+  
+00:02 +0 -1: Some tests failed.
+
+Failing tests:
+  G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: product needs explicit unit and review; repeated save posts once

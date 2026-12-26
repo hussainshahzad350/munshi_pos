@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/suppliers_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 68 actual supplier SQLite/Argon2id assertions: signed advance/payable, partial acceptance, source/receipt/ledger pages, scope/role checks, source corruption rejection, unchanged finances and restart. Read-only slice; no new posting claim.
+Running build hooks...Running build hooks...
+Exit code: 0

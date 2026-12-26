@@ -1,0 +1,10 @@
+Command: C:/src/flutter/bin/flutter.bat test --no-pub --update-goldens test/access_visual_test.dart
+Working directory: G:/src/project/munshi_pos/apps/munshi_windows
+Category: UI render checks; results recorded from tool output, not backend tests
+
+11 render tests passed in 14 seconds. Exit code: 0.
+Inspected protected_restore_review.png, protected_restore_dark.png and
+protected_restore_outcome.png at 1366x768. Full consequence, exact backup details,
+fresh PIN and confirm action fit; light/dark text contrast is readable.
+Updated existing backup-page references for the new restore entry point.
+No native interactive, physical device or scaling qualification is implied.

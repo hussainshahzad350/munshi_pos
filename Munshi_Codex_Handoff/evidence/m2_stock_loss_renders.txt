@@ -1,0 +1,6 @@
+00:00 +0: loading G:/src/project/munshi_pos/apps/munshi_windows/test/access_visual_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: review loss cost and remaining stock with separate unit and PIN
+00:06 +1: review stock quantities cost and sources
+00:08 +2: (tearDownAll)
+00:08 +2: All tests passed!

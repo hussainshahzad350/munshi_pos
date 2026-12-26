@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/schema_upgrade_crash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 20 actual staged-upgrade process-crash cases; eight preparation phases (including open DDL transaction) and twelve cross-version cutover phases, financial/request history preserved.
+Running build hooks...Running build hooks...
+Exit code: 0

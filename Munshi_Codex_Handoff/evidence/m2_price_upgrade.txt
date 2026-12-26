@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/saved_price_upgrade_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 73 actual v11-to-v12 upgrade/restore assertions; old stock/barcode rows preserved, prices start unset and selected price history restores.
+Running build hooks...Running build hooks...
+Exit code: 0

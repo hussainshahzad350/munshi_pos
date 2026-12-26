@@ -1,0 +1,9 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/recovery_crash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+Completed five actual backup crash/publication/restore scenarios
+Completed twelve actual restore cutover/reopen/commit crash scenarios
+PASS: 22 backup/restore recovery scenarios; 26 actual child-process exits, 21 distinct crash boundaries, plus corrupt committed-candidate recovery.
+Running build hooks...Running build hooks...
+Exit code: 0

@@ -1,0 +1,83 @@
+[
+  {
+    "name": "01_Munshi_POS_PRD.pdf",
+    "library_file_id": "libfile_1fd32ee91d548191a9598692d5a983be",
+    "file_id": "file_00000000ee1081f5833fb547a6cdad7f",
+    "library_version": 3,
+    "modified_at": "2026-10-27T18:16:05.570794Z",
+    "package_path": "references/01_Munshi_POS_PRD.pdf",
+    "sha256": "2d1d569fb24b614f6a335a5d878f0e5ad20c3baba7a68127ab0e5f84fe644e11"
+  },
+  {
+    "name": "02_Munshi_POS_TRD.pdf",
+    "library_file_id": "libfile_c590565739f881918f3bb9ad7587231b",
+    "file_id": "file_000000001bc481fdb62b72564da57009",
+    "library_version": 3,
+    "modified_at": "2026-10-27T18:16:04.698926Z",
+    "package_path": "references/02_Munshi_POS_TRD.pdf",
+    "sha256": "89d570c5397f462f4a0d46571d072bb7dc4c1b6aa201946a9a548fe64108678b"
+  },
+  {
+    "name": "03_Munshi_POS_App_Flow.pdf",
+    "library_file_id": "libfile_517081ff4e8481918a9fbf50e764e89b",
+    "file_id": "file_000000004a6881f5a7f35983c631b525",
+    "library_version": 3,
+    "modified_at": "2026-10-27T18:16:05.054312Z",
+    "package_path": "references/03_Munshi_POS_App_Flow.pdf",
+    "sha256": "32b5829dd5fc46d58f752fe384b40ce7255c951ec103d2e688520881ffd2c630"
+  },
+  {
+    "name": "04_Munshi_POS_UI_UX_Design.pdf",
+    "library_file_id": "libfile_200a4568051c81919c70718416cb15d6",
+    "file_id": "file_00000000bef081f5bc2aa5171768dbc5",
+    "library_version": 4,
+    "modified_at": "2026-10-27T18:16:05.403343Z",
+    "package_path": "references/04_Munshi_POS_UI_UX_Design.pdf",
+    "sha256": "41c519b5195b44b06de97f8feebdd385fdfa31689cacf3b7acfc9e02642738b5"
+  },
+  {
+    "name": "05_Munshi_POS_Backend_Schema.pdf",
+    "library_file_id": "libfile_26390e75059081919d112d55b13ed581",
+    "file_id": "file_00000000611081f88bc2ed147cc8a342",
+    "library_version": 3,
+    "modified_at": "2026-10-27T18:16:05.192261Z",
+    "package_path": "references/05_Munshi_POS_Backend_Schema.pdf",
+    "sha256": "7a9cc5d794943d0a5fe2cb07e41eaa941cb864c56b55f5ca1d9805f24f5937ff"
+  },
+  {
+    "name": "06_Munshi_POS_Implementation_Plan_for_AI.pdf",
+    "library_file_id": "libfile_7e1f8465c5a4819195b80d29c57f0db0",
+    "file_id": "file_00000000c56482309c45a80e64066ef2",
+    "library_version": 3,
+    "modified_at": "2026-10-27T18:16:04.753140Z",
+    "package_path": "references/06_Munshi_POS_Implementation_Plan_for_AI.pdf",
+    "sha256": "ec48f32ba5aa8e560e23051b546a3cfe171fd89a8836f29de1c0ef970eeb31da"
+  },
+  {
+    "name": "07_Munshi_POS_Visual_Mockups.pdf",
+    "library_file_id": "libfile_f632956edd9c8191a99904981d4b09da",
+    "file_id": "file_00000000ca0081f59067b08a637ca007",
+    "library_version": 6,
+    "modified_at": "2026-10-27T18:16:05.734341Z",
+    "package_path": "references/07_Munshi_POS_Visual_Mockups.pdf",
+    "sha256": "dec1754a659436e8c7733971b9248c77336dc13dcb3a5a1d01a7598cd6da4d51"
+  },
+  {
+    "name": "Munshi_Sample_Customer_Account_Statement.pdf",
+    "library_file_id": "libfile_d0362222d71c8191ad30f016141f9d16",
+    "file_id": "file_00000000ad3081f5895a3b12fb606682",
+    "library_version": 3,
+    "modified_at": "2026-10-27T18:16:05.354501Z",
+    "package_path": "references/Munshi_Sample_Customer_Account_Statement.pdf",
+    "sha256": "da3bf0f1a0e243a792ba051dc7e691be8e911a9cb5d174922df46dd5397d6f95"
+  },
+  {
+    "name": "Munshi_Sample_Detailed_Shopping_History.pdf",
+    "library_file_id": "libfile_1ef75b8856948191970bffbe1d6ad8b2",
+    "file_id": "file_000000001730820c8542cce4c98dbd71",
+    "library_version": 3,
+    "modified_at": "2026-10-27T18:16:05.474864Z",
+    "package_path": "references/Munshi_Sample_Detailed_Shopping_History.pdf",
+    "sha256": "95a249b631cc18ec6650b2cc5befb7ad849493ea62bc2ed691261c2a699065b4"
+  }
+]

@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/local_backups_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 56 actual protected local-backup assertions; isolated application restore, canonical content preservation, role denial, fault/retry/restart, corruption detection and unchanged active financial/security generation.
+Running build hooks...Running build hooks...
+Exit code: 0

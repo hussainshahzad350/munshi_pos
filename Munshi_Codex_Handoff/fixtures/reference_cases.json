@@ -1,0 +1,223 @@
+{
+  "money_unit": "integer PKR paisa",
+  "display_quantity_note": "quantity_milli_display_unit is a fixture encoding of 1/1000 displayed unit, not permission to sell fractional pieces",
+  "partial_payment": {
+    "bill_paisa": 100000,
+    "received_paisa": 50000,
+    "expected_dues_paisa": 50000
+  },
+  "cash_excess": {
+    "dues_paisa": 500000,
+    "tender_paisa": 600000,
+    "actual_change_paisa": 100000,
+    "expected_retained_paisa": 500000,
+    "expected_dues_paisa": 0,
+    "expected_refund_due_paisa": 0
+  },
+  "electronic_excess": {
+    "dues_paisa": 500000,
+    "received_paisa": 600000,
+    "expected_dues_paisa": 0,
+    "expected_refund_due_paisa": 100000
+  },
+  "supplier_advance": {
+    "advance_paisa": 200000,
+    "accepted_paisa": 1000000,
+    "expected_payable_paisa": 800000
+  },
+  "waiver": {
+    "dues_paisa": 500000,
+    "received_paisa": 450000,
+    "waived_paisa": 50000,
+    "expected_dues_paisa": 0
+  },
+  "return": {
+    "dues_paisa": 60000,
+    "return_paisa": 100000,
+    "expected_dues_paisa": 0,
+    "expected_refund_due_paisa": 40000
+  },
+  "weighted_average": {
+    "qty_g": [
+      10000,
+      20000
+    ],
+    "values_paisa": [
+      250000,
+      560000
+    ],
+    "expected_qty_g": 30000,
+    "expected_value_paisa": 810000,
+    "expected_rate_paisa_per_kg": 27000
+  },
+  "transfer_fee": {
+    "source_before_paisa": 600000,
+    "destination_before_paisa": 400000,
+    "transfer_paisa": 100000,
+    "fee_paisa": 2000,
+    "expected_source_paisa": 498000,
+    "expected_destination_paisa": 500000,
+    "expected_total_paisa": 998000
+  },
+  "supplier_return_variance": {
+    "inventory_value_before_paisa": 15000,
+    "credit_paisa": 10000,
+    "expected_removed_value_paisa": 15000,
+    "expected_variance_loss_paisa": 5000,
+    "expected_qty_after": 0,
+    "expected_value_after_paisa": 0
+  },
+  "statement": {
+    "from": "2026-10-01",
+    "through": "2026-10-27",
+    "previous_balance_paisa": 400000,
+    "bills": [
+      {
+        "date": "2026-10-05",
+        "reference": "S-001",
+        "lines": [
+          {
+            "item": "Rice",
+            "quantity_milli_display_unit": 1000,
+            "unit": "kg",
+            "rate_paisa_per_display_unit": 26500,
+            "amount_paisa": 26500
+          },
+          {
+            "item": "Sugar",
+            "quantity_milli_display_unit": 1000,
+            "unit": "kg",
+            "rate_paisa_per_display_unit": 15000,
+            "amount_paisa": 15000
+          },
+          {
+            "item": "Cooking oil",
+            "quantity_milli_display_unit": 1000,
+            "unit": "packet",
+            "rate_paisa_per_display_unit": 35000,
+            "amount_paisa": 35000
+          },
+          {
+            "item": "Tea",
+            "quantity_milli_display_unit": 1000,
+            "unit": "packet",
+            "rate_paisa_per_display_unit": 17500,
+            "amount_paisa": 17500
+          },
+          {
+            "item": "Biscuits",
+            "quantity_milli_display_unit": 2000,
+            "unit": "packet",
+            "rate_paisa_per_display_unit": 3000,
+            "amount_paisa": 6000
+          }
+        ],
+        "total_paisa": 100000
+      },
+      {
+        "date": "2026-10-08",
+        "reference": "S-002",
+        "lines": [
+          {
+            "item": "Rice",
+            "quantity_milli_display_unit": 2000,
+            "unit": "kg",
+            "rate_paisa_per_display_unit": 27500,
+            "amount_paisa": 55000
+          },
+          {
+            "item": "Cooking oil",
+            "quantity_milli_display_unit": 1000,
+            "unit": "packet",
+            "rate_paisa_per_display_unit": 35000,
+            "amount_paisa": 35000
+          },
+          {
+            "item": "Milk",
+            "quantity_milli_display_unit": 2000,
+            "unit": "carton",
+            "rate_paisa_per_display_unit": 15000,
+            "amount_paisa": 30000
+          }
+        ],
+        "total_paisa": 120000
+      },
+      {
+        "date": "2026-10-18",
+        "reference": "S-003",
+        "lines": [
+          {
+            "item": "Rice",
+            "quantity_milli_display_unit": 1500,
+            "unit": "kg",
+            "rate_paisa_per_display_unit": 26700,
+            "amount_paisa": 40050
+          },
+          {
+            "item": "Sugar",
+            "quantity_milli_display_unit": 2000,
+            "unit": "kg",
+            "rate_paisa_per_display_unit": 15000,
+            "amount_paisa": 30000
+          },
+          {
+            "item": "Milk",
+            "quantity_milli_display_unit": 1000,
+            "unit": "carton",
+            "rate_paisa_per_display_unit": 15000,
+            "amount_paisa": 15000
+          }
+        ],
+        "total_paisa": 85050
+      },
+      {
+        "date": "2026-10-24",
+        "reference": "S-004",
+        "lines": [
+          {
+            "item": "Tea",
+            "quantity_milli_display_unit": 2000,
+            "unit": "packet",
+            "rate_paisa_per_display_unit": 17500,
+            "amount_paisa": 35000
+          },
+          {
+            "item": "Biscuits",
+            "quantity_milli_display_unit": 5000,
+            "unit": "packet",
+            "rate_paisa_per_display_unit": 3000,
+            "amount_paisa": 15000
+          },
+          {
+            "item": "Milk",
+            "quantity_milli_display_unit": 1000,
+            "unit": "carton",
+            "rate_paisa_per_display_unit": 15000,
+            "amount_paisa": 15000
+          }
+        ],
+        "total_paisa": 65000
+      }
+    ],
+    "receipts": [
+      {
+        "date": "2026-10-05",
+        "reference": "CP-001",
+        "amount_paisa": 50000
+      },
+      {
+        "date": "2026-10-10",
+        "reference": "CP-002",
+        "amount_paisa": 100000
+      },
+      {
+        "date": "2026-10-15",
+        "reference": "CP-003",
+        "amount_paisa": 50000
+      }
+    ],
+    "expected_billed_paisa": 370050,
+    "expected_paid_paisa": 200000,
+    "expected_closing_paisa": 570050
+  }
+}

@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/protected_restore_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 96 actual protected restore assertions; real Admin PIN/roles, frozen review, duplicate submit, stale context, expiry, immutable safety copy, consumed approval, rollback and later-posting preservation.
+Running build hooks...Running build hooks...
+Exit code: 0

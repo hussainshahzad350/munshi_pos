@@ -1,0 +1,3 @@
+00:00 +0: loading G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart
+00:00 +0: loss reviews recorded cost and unit before separate PIN save and lock clearing
+00:06 +1: All tests passed!

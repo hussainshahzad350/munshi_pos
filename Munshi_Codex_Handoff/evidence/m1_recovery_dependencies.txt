@@ -1,0 +1,28 @@
+Category: dependency resolution / provenance, not backend tests
+Working directory: G:\src\project\munshi_pos\packages\pos_data
+SDK: C:/src/flutter/bin/cache/dart-sdk/bin/dart.exe
+
+Observed command group:
+dart pub get --offline
+dart format lib/recovery.dart
+dart analyze
+
+Observed resolver output:
+Resolving dependencies...
+Downloading packages...
+  crypto 3.0.8 (from transitive dependency to direct dependency)
+Changed 1 dependency!
+
+Combined tool command exit code: 0. Final analyzer: No issues found!
+The pinned version was already present in pubspec.lock/cache. Only its dependency
+designation changed from transitive to direct main. Subsequent isolated native
+worker resolutions also used --offline and explicitly checked their exit codes.
+
+Official dependency/implementation sources inspected:
+https://pub.dev/packages/crypto/versions/3.0.8 (dart.dev publisher, BSD-3-Clause)
+https://sqlite.org/backup.html
+Installed sqlite3-3.8.0/lib/src/ffi/api.dart and implementation.dart backup API.
+
+Final runtime verification and exact per-check exit codes are in
+m1_recovery.txt, m1_recovery_crash.txt, m1_application_database.txt and
+m0_data_analyze.txt. Source authority and wider recovery gates: docs/RECOVERY_SLICE.md.

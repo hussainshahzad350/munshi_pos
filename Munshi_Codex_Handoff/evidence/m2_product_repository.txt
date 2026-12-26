@@ -1,0 +1,4 @@
+00:00 +0: loading G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart
+00:00 +0: real product beforeCommit resolves exact pending request after app restart
+00:01 +1: real product afterCommit resolves exact pending request after app restart
+00:02 +2: All tests passed!

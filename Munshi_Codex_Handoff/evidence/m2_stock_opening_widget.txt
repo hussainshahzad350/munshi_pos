@@ -1,0 +1,3 @@
+00:00 +0: loading G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart
+00:00 +0: opening requires exact fields and distinct reviewed PIN save, then lock clears
+00:02 +1: All tests passed!

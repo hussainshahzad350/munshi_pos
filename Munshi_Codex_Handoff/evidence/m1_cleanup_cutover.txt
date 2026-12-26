@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/cleanup_cutover_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 32 actual cleanup/cutover assertions; unfinished and committed retirement block restore/repair before authority or cutover; rolled-back cleanup permits authority checks.
+Running build hooks...Running build hooks...
+Exit code: 0

@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/stock_opening_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 87 actual SQLite/Argon2id stock-opening assertions: exact units/cost, reviewed caps, fresh expiry/security/financial-bound approval, atomic rollback, duplicate/lost response, current role, cancellation, restart and actual backup/restore.
+Running build hooks...Running build hooks...
+Exit code: 0

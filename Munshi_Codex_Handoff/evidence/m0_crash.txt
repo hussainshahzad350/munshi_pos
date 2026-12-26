@@ -1,0 +1,10 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/crash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+Completed process-crash/retry checks for opening
+Completed process-crash/retry checks for receipt
+Completed process-crash/retry checks for sale
+PASS 21 actual child-process termination/reopen/retry boundaries; opening, accepted receipt and sale/payment
+Running build hooks...Running build hooks...
+Exit code: 0

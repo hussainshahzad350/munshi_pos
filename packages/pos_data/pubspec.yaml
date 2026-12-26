@@ -1,0 +1,14 @@
+name: pos_data
+description: Munshi SQLite persistence through Drift native.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: '>=3.12.0 <4.0.0'
+dependencies:
+  drift: 2.35.3
+  sqlite3: 3.5.2
+  hooks: 2.0.2
+  crypto: 3.0.8
+  cryptography: 2.9.0
+  pos_core:
+    path: ../pos_core

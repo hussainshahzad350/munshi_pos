@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/catalogue_metadata_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 60 actual catalogue metadata SQLite assertions; exact barcode identity, atomic audit, roles and no financial effects.
+Running build hooks...Running build hooks...
+Exit code: 0

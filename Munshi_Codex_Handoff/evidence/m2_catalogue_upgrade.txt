@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/catalogue_upgrade_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 83 actual v10 to v11 upgrade/restore assertions with original financial rows and product draft preserved.
+Running build hooks...Running build hooks...
+Exit code: 0

@@ -1,0 +1,10 @@
+Handoff validation / 27 October 2026
+Command: python tools/validate_handoff.py (from package root)
+Environment: Python 3 / Linux; standard-library reference checks only
+Exit code: 0
+
+PASS package: 11 canonical/entry Markdown files, 26 links, 23 source hashes
+PASS independent ledger, weighted-average, supplier-return, transfer-fee and statement fixtures
+PASS shop-day: 11 checkpoints; closing money3890, stock7293.86, dues3100, supplier3600, operating loss316.14
+PASS 7140 positive-weight largest-remainder cases; capacity/signed/partial cases remain application requirements
+NOT RUN: Munshi application/database/Flutter/Windows/device/migration/restore tests. No application code is bundled.

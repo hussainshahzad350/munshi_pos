@@ -1,0 +1,6 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe test/product_templates_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_core
+Category: implementation tests/checks
+
+PASS: 70 product-template domain assertions; measurement suggestions and edited drafts only, no database effects.
+Exit code: 0

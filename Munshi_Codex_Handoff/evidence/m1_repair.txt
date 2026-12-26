@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/repair_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 189 explicit-repair database/lifecycle assertions; forensic bytes, missing/corrupt/empty/cache-invalid originals, intent ordering, authority, blocked recovery and once-only retry.
+Running build hooks...Running build hooks...
+Exit code: 0

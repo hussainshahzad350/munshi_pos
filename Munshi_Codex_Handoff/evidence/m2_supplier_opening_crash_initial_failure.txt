@@ -1,0 +1,41 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/supplier_opening_crash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+Running build hooks...Running build hooks...Unhandled exception:
+Bad state: Worker staged: 255 /  / Running build hooks...Running build hooks...Unhandled exception:
+
+Reviewed opening limit required or exceeded
+
+#0      SupplierOpenings._effect (package:pos_data/supplier_opening.dart:267:7)
+
+<asynchronous suspension>
+
+#1      SupplierOpenings.stage.<anonymous closure> (package:pos_data/supplier_opening.dart:307:7)
+
+<asynchronous suspension>
+
+#2      DatabaseConnectionUser.transaction.<anonymous closure>.<anonymous closure> (package:drift/src/runtime/api/connection_user.dart:519:26)
+
+<asynchronous suspension>
+
+#3      DatabaseConnectionUser.transaction (package:drift/src/runtime/api/connection_user.dart:510:12)
+
+<asynchronous suspension>
+
+#4      SupplierOpenings.stage (package:pos_data/supplier_opening.dart:293:5)
+
+<asynchronous suspension>
+
+#5      main.<anonymous closure> (file:///G:/src/project/munshi_pos/packages/pos_data/synthetic_recovery_supplier_opening_crash_ae42317/worker/test/supplier_opening_worker.dart:43:5)
+
+<asynchronous suspension>
+
+#6      main (file:///G:/src/project/munshi_pos/packages/pos_data/synthetic_recovery_supplier_opening_crash_ae42317/worker/test/supplier_opening_worker.dart:14:3)
+
+<asynchronous suspension>
+
+
+#0      main (file:///G:/src/project/munshi_pos/packages/pos_data/test/supplier_opening_crash_test.dart:39:9)
+<asynchronous suspension>
+Exit code: 255

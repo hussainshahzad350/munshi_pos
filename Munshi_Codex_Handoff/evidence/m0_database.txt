@@ -1,0 +1,31 @@
+Command: python -m unittest discover -s packages/pos_data/test -v
+Working directory: G:\src\project\munshi_pos
+Category: implementation tests/checks
+
+test_account_opening_once_not_shift_inflow (test_schema.SchemaTests.test_account_opening_once_not_shift_inflow) ... ok
+test_atomic_rollback_at_each_foundation_write_boundary (test_schema.SchemaTests.test_atomic_rollback_at_each_foundation_write_boundary) ... ok
+test_canonical_source_uniqueness (test_schema.SchemaTests.test_canonical_source_uniqueness) ... ok
+test_consistent_snapshot_restore_and_reopen (test_schema.SchemaTests.test_consistent_snapshot_restore_and_reopen) ... ok
+test_fractional_money_and_quantity_rejected_directly (test_schema.SchemaTests.test_fractional_money_and_quantity_rejected_directly) ... ok
+test_fresh_version_and_runtime_configuration (test_schema.SchemaTests.test_fresh_version_and_runtime_configuration) ... ok
+test_missing_and_orphan_cache_detected (test_schema.SchemaTests.test_missing_and_orphan_cache_detected) ... ok
+test_opening_only_customer_no_money_no_stock (test_schema.SchemaTests.test_opening_only_customer_no_money_no_stock) ... ok
+test_posted_history_and_original_date_are_immutable (test_schema.SchemaTests.test_posted_history_and_original_date_are_immutable) ... ok
+test_account_setup_upgrade_and_interruption (test_upgrade.UpgradeTests.test_account_setup_upgrade_and_interruption) ... ok
+test_authentication_upgrade_and_interruption (test_upgrade.UpgradeTests.test_authentication_upgrade_and_interruption) ... ok
+test_cash_upgrade_preserves_history (test_upgrade.UpgradeTests.test_cash_upgrade_preserves_history) ... ok
+test_collection_correction_upgrade_and_interruption (test_upgrade.UpgradeTests.test_collection_correction_upgrade_and_interruption) ... ok
+test_exchange_upgrade_and_interruption (test_upgrade.UpgradeTests.test_exchange_upgrade_and_interruption) ... ok
+test_interrupted_cash_upgrade (test_upgrade.UpgradeTests.test_interrupted_cash_upgrade) ... ok
+test_interrupted_ddl_rolls_back_version_and_all_new_tables (test_upgrade.UpgradeTests.test_interrupted_ddl_rolls_back_version_and_all_new_tables) ... ok
+test_interrupted_returns_upgrade (test_upgrade.UpgradeTests.test_interrupted_returns_upgrade) ... ok
+test_returns_upgrade_preserves_history (test_upgrade.UpgradeTests.test_returns_upgrade_preserves_history) ... ok
+test_shop_setup_upgrade_and_interruption (test_upgrade.UpgradeTests.test_shop_setup_upgrade_and_interruption) ... ok
+test_upgrade_preserves_posted_opening_and_immutability (test_upgrade.UpgradeTests.test_upgrade_preserves_posted_opening_and_immutability) ... ok
+test_waiver_upgrade_and_interruption (test_upgrade.UpgradeTests.test_waiver_upgrade_and_interruption) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 5.343s
+
+OK
+Exit code: 0

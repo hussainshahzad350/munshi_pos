@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/shop_crash_test.dart account
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 20 actual v9→v10 upgrade process-crash cases; old financial/security rows preserved and recovery-code scope retained across preparation/cutover retries.
+Running build hooks...Running build hooks...
+Exit code: 0

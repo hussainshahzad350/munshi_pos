@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/retention_preview_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 37 actual retention-preview database/filesystem assertions; Admin authority, real restored-copy provenance, newest/age/pending protection, corruption/unknown/recovery exclusion and unchanged backup bytes. Preview never deletes or saves a policy.
+Running build hooks...Running build hooks...
+Exit code: 0

@@ -1,0 +1,29 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/stock_loss_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+Running build hooks...Running build hooks...test/stock_loss_test.dart:21:9: Error: Undefined name 'type'.
+    if (type != null && e.runtimeType != type) rethrow;
+        ^^^^
+test/stock_loss_test.dart:21:42: Error: Undefined name 'type'.
+    if (type != null && e.runtimeType != type) rethrow;
+                                         ^^^^
+test/stock_loss_test.dart:221:9: Error: No named parameter with the name 'type'.
+        type: StateError,
+        ^^^^
+test/stock_loss_test.dart:16:14: Context: Found this candidate, but the arguments don't match.
+Future<void> rejects(Future<Object?> Function() f, {bool auth = false}) async {
+             ^^^^^^^
+test/stock_loss_test.dart:225:9: Error: No named parameter with the name 'type'.
+        type: StateError,
+        ^^^^
+test/stock_loss_test.dart:16:14: Context: Found this candidate, but the arguments don't match.
+Future<void> rejects(Future<Object?> Function() f, {bool auth = false}) async {
+             ^^^^^^^
+test/stock_loss_test.dart:257:9: Error: No named parameter with the name 'type'.
+        type: StateError,
+        ^^^^
+test/stock_loss_test.dart:16:14: Context: Found this candidate, but the arguments don't match.
+Future<void> rejects(Future<Object?> Function() f, {bool auth = false}) async {
+             ^^^^^^^
+Exit code: 254

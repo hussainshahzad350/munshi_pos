@@ -1,0 +1,223 @@
+Command: C:\src\flutter\bin\flutter.bat test --no-pub --reporter expanded
+Working directory: G:\src\project\munshi_pos\apps\munshi_windows
+Category: application implementation checks
+
+00:00 +0: loading G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart
+00:00 +0: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: setup fits Size(1366.0, 768.0), preserves input on theme change and gates submit
+00:00 +1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: setup fits Size(1366.0, 768.0), preserves input on theme change and gates submit
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a DecoratedBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this DecoratedBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate DecoratedBox.
+
+ListTile:
+  ListTile(selectedColor: Color(alpha: 1.0000, red: 0.6941, green: 0.8000, blue: 0.7647, colorSpace: ColorSpace.sRGB), contentPadding: EdgeInsets.zero, onTap: Closure: () => void from Function '_handleValueChange@537134056':.)
+DecoratedBox:
+  DecoratedBox(bg: BoxDecoration(color: Color(alpha: 1.0000, red: 0.0706, green: 0.0902, blue: 0.1137, colorSpace: ColorSpace.sRGB), border: Border.all(BorderSide(color: Color(alpha: 1.0000, red: 0.2824, green: 0.3294, blue: 0.3843, colorSpace: ColorSpace.sRGB))), borderRadius: BorderRadius.circular(12.0)))
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a DecoratedBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this DecoratedBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate DecoratedBox.
+
+ListTile:
+  ListTile(selectedColor: Color(alpha: 1.0000, red: 0.6941, green: 0.8000, blue: 0.7647, colorSpace: ColorSpace.sRGB), contentPadding: EdgeInsets.zero, onTap: Closure: () => void from Function '_handleValueChange@537134056':.)
+DecoratedBox:
+  DecoratedBox(bg: BoxDecoration(color: Color(alpha: 1.0000, red: 0.0706, green: 0.0902, blue: 0.1137, colorSpace: ColorSpace.sRGB), border: Border.all(BorderSide(color: Color(alpha: 1.0000, red: 0.2824, green: 0.3294, blue: 0.3843, colorSpace: ColorSpace.sRGB))), borderRadius: BorderRadius.circular(12.0)))
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: null
+  Actual: 'Multiple exceptions (2) were detected during the running of the current test, and at
+least one was unexpected.'
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart:137:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart line 137
+The test description was:
+  setup fits Size(1366.0, 768.0), preserves input on theme change and gates submit
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:05 +1 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app bootstrap, duplicate submit, code rotation/reset and restart
+00:05 +1 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: setup fits Size(1366.0, 768.0), preserves input on theme change and gates submit [E]
+  Test failed. See exception logs above.
+  The test description was: setup fits Size(1366.0, 768.0), preserves input on theme change and gates submit
+  
+00:06 +1 -1: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: setup fits Size(1920.0, 1080.0), preserves input on theme change and gates submit
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a DecoratedBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this DecoratedBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate DecoratedBox.
+
+ListTile:
+  ListTile(selectedColor: Color(alpha: 1.0000, red: 0.6941, green: 0.8000, blue: 0.7647, colorSpace: ColorSpace.sRGB), contentPadding: EdgeInsets.zero, onTap: Closure: () => void from Function '_handleValueChange@537134056':.)
+DecoratedBox:
+  DecoratedBox(bg: BoxDecoration(color: Color(alpha: 1.0000, red: 0.0706, green: 0.0902, blue: 0.1137, colorSpace: ColorSpace.sRGB), border: Border.all(BorderSide(color: Color(alpha: 1.0000, red: 0.2824, green: 0.3294, blue: 0.3843, colorSpace: ColorSpace.sRGB))), borderRadius: BorderRadius.circular(12.0)))
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER FRAMEWORK ╞═════════════════════════════════════════════════════════
+The following assertion was thrown:
+ListTile background color or ink splashes may be invisible.
+The ListTile is wrapped in a DecoratedBox that has a background color. Because ListTile paints its
+background and ink splashes on the nearest Material ancestor, this DecoratedBox will hide those
+effects.
+To fix this, wrap the ListTile in its own Material widget, or remove the background color from the
+intermediate DecoratedBox.
+
+ListTile:
+  ListTile(selectedColor: Color(alpha: 1.0000, red: 0.6941, green: 0.8000, blue: 0.7647, colorSpace: ColorSpace.sRGB), contentPadding: EdgeInsets.zero, onTap: Closure: () => void from Function '_handleValueChange@537134056':.)
+DecoratedBox:
+  DecoratedBox(bg: BoxDecoration(color: Color(alpha: 1.0000, red: 0.0706, green: 0.0902, blue: 0.1137, colorSpace: ColorSpace.sRGB), border: Border.all(BorderSide(color: Color(alpha: 1.0000, red: 0.2824, green: 0.3294, blue: 0.3843, colorSpace: ColorSpace.sRGB))), borderRadius: BorderRadius.circular(12.0)))
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: null
+  Actual: 'Multiple exceptions (2) were detected during the running of the current test, and at
+least one was unexpected.'
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart:137:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart line 137
+The test description was:
+  setup fits Size(1920.0, 1080.0), preserves input on theme change and gates submit
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:06 +1 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_database_test.dart: real app bootstrap, duplicate submit, code rotation/reset and restart
+00:06 +1 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: setup fits Size(1920.0, 1080.0), preserves input on theme change and gates submit [E]
+  Test failed. See exception logs above.
+  The test description was: setup fits Size(1920.0, 1080.0), preserves input on theme change and gates submit
+  
+00:07 +1 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: setup fits Size(1093.0, 614.0), preserves input on theme change and gates submit
+
+Warning: A call to tap() with finder "Found 1 widget with type "FilledButton" that are ancestors of widget with text "Create Admin account": [
+  FilledButton(dependencies: [IconTheme, InheritedCupertinoTheme, MediaQuery, _InheritedTheme, _LocalizationsScope-[GlobalKey#96149], _ScrollableScope], state: _ButtonStyleState#62621),
+]" derived an Offset (Offset(546.5, 494.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderSemanticsAnnotations#9079d relayoutBoundary=up17
+The hit test result at that offset is: HitTestResult(RenderPointerListener#96569@Offset(298.0, 438.0), RenderSemanticsGestureHandler#2bb1c@Offset(298.0, 438.0), RenderPointerListener#6b6e8@Offset(298.0, 438.0), _RenderScrollSemantics#c9fb6@Offset(298.0, 438.0), RenderClipRect#9a4fd@Offset(298.0, 438.0), RenderPositionedBox#69318@Offset(546.5, 438.0), RenderCustomMultiChildLayoutBox#72bf5@Offset(546.5, 494.0), _RenderInkFeatures#d9c69@Offset(546.5, 494.0), RenderPhysicalModel#fc31f@Offset(546.5, 494.0), RenderPointerListener#6bd22@Offset(546.5, 494.0), RenderSemanticsAnnotations#649e2@Offset(546.5, 494.0), RenderRepaintBoundary#3106e@Offset(546.5, 494.0), RenderIgnorePointer#d6afe@Offset(546.5, 494.0), RenderAnimatedOpacity#cc1cb@Offset(546.5, 494.0), RenderAnimatedOpacity#5f042@Offset(546.5, 494.0), _RenderColoredBox#6032c@Offset(546.5, 494.0), RenderAnimatedOpacity#cc14f@Offset(546.5, 494.0), RenderIgnorePointer#2336b@Offset(546.5, 494.0), RenderAnimatedOpacity#46d6a@Offset(546.5, 494.0), RenderRepaintBoundary#4ee17@Offset(546.5, 494.0), RenderSemanticsAnnotations#84d75@Offset(546.5, 494.0), RenderOffstage#1c687@Offset(546.5, 494.0), RenderSemanticsAnnotations#f3da0@Offset(546.5, 494.0), _RenderTheater#2da8b@Offset(546.5, 494.0), RenderAbsorbPointer#9b1fe@Offset(546.5, 494.0), RenderPointerListener#659d3@Offset(546.5, 494.0), RenderSemanticsAnnotations#59623@Offset(546.5, 494.0), RenderSemanticsAnnotations#257f0@Offset(546.5, 494.0), RenderSemanticsAnnotations#36321@Offset(546.5, 494.0), RenderSemanticsAnnotations#b69ab@Offset(546.5, 494.0), RenderTapRegionSurface#5c2b0@Offset(546.5, 494.0), RenderSemanticsAnnotations#78dd4@Offset(546.5, 494.0), RenderSemanticsAnnotations#c11f3@Offset(546.5, 494.0), HitTestEntry<HitTestTarget>#69324(_ReusableRenderView#6edb0), HitTestEntry<HitTestTarget>#c7f35(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      tap (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart:60:16)
+<asynchronous suspension>
+#4      main.<anonymous closure> (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart:89:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#7      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+00:07 +2 -2: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: setup fits Size(1093.0, 614.0), preserves input on theme change and gates submit
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "PINs do not match.": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart:90:9)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart line 90
+The test description was:
+  setup fits Size(1093.0, 614.0), preserves input on theme change and gates submit
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:07 +2 -3: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: setup fits Size(1093.0, 614.0), preserves input on theme change and gates submit [E]
+  Test failed. See exception logs above.
+  The test description was: setup fits Size(1093.0, 614.0), preserves input on theme change and gates submit
+  
+00:07 +2 -3: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: lock hides code, clears recovery inputs and Cashier has no Admin action
+
+Warning: A call to tap() with finder "Found 1 widget with text "Back to unlock": [
+  Text("Back to unlock", dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(400.0, 807.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+Indeed, Offset(400.0, 807.0) is outside the bounds of the root of the render tree, Size(800.0, 600.0).
+The finder corresponds to this RenderBox: RenderParagraph#97f2b relayoutBoundary=up30
+The hit test result at that offset is: HitTestResult(HitTestEntry<HitTestTarget>#af707(_ReusableRenderView#6edb0), HitTestEntry<HitTestTarget>#cfce2(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2165:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1947:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1080:7)
+#3      main.<anonymous closure> (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart:172:20)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:888:30)
+#2      WidgetController.ensureVisible (package:flutter_test/src/controller.dart:2389:32)
+#3      fill (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart:53:16)
+#4      main.<anonymous closure> (file:///G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart:180:13)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1952:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  lock hides code, clears recovery inputs and Cashier has no Admin action
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:08 +2 -4: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: lock hides code, clears recovery inputs and Cashier has no Admin action [E]
+  Test failed. See exception logs above.
+  The test description was: lock hides code, clears recovery inputs and Cashier has no Admin action
+  
+00:08 +2 -4: G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: idle locks without timer refresh; late login cannot revive locked access
+00:08 +3 -4: Some tests failed.
+
+Failing tests:
+  G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: lock hides code, clears recovery inputs and Cashier has no Admin action
+  G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: setup fits Size(1093.0, 614.0), preserves input on theme change and gates submit
+  G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: setup fits Size(1366.0, 768.0), preserves input on theme change and gates submit
+  G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart: setup fits Size(1920.0, 1080.0), preserves input on theme change and gates submit
+Exit code: 1

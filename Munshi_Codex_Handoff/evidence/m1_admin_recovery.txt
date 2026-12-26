@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/admin_recovery_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 83 offline Admin recovery database assertions; one-time hashed code, atomic reset/revocation/audit, lost response, rotation, fresh PIN challenge and unchanged financial history.
+Running build hooks...Running build hooks...
+Exit code: 0

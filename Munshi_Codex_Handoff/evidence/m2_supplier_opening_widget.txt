@@ -1,0 +1,3 @@
+00:00 +0: loading G:/src/project/munshi_pos/apps/munshi_windows/test/access_widget_test.dart
+00:00 +0: supplier opening reviews advance direction and amount before separate PIN save
+00:03 +1: All tests passed!

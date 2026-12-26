@@ -1,0 +1,7 @@
+Command: C:\src\flutter\bin\cache\dart-sdk\bin\dart.exe run test/backup_schedule_crash_test.dart
+Working directory: G:\src\project\munshi_pos/packages/pos_data
+Category: implementation tests/checks
+
+PASS: 4 actual automatic-backup process-crash cases; durable review/pending/backup/result, restart without login, stable pending request and one verified snapshot with preserved earnings.
+Running build hooks...Running build hooks...
+Exit code: 0
