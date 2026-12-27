@@ -782,6 +782,57 @@ abstract final class S {
   static const salesSaved = 'Sale posted.';
   static const salesFailed =
       'Sale could not be posted. Check stock, cost floor, open cash shift, and retry.';
+  static const returnsTitle = 'Returns & exchanges';
+  static const returnsHelp =
+      'Post sale returns into saleable or quarantine stock, run equal-price exchanges, and settle open customer refund obligations.';
+  static const returnsTabReturn = 'Item return';
+  static const returnsTabExchange = 'Equal exchange';
+  static const returnsTabRefunds = 'Settle refunds';
+  static const returnsNoLines = 'No posted sale lines have remaining returnable quantity.';
+  static const returnsNoReplacements =
+      'No other in-stock products are available for an equal exchange.';
+  static const returnsNoRefunds = 'No open customer refund obligations.';
+  static const returnsNoRefundAccounts =
+      'Add a bank or wallet account with recorded funds before settling refunds.';
+  static const returnsSaleLine = 'Original sale line';
+  static const returnsQty = 'Return quantity';
+  static const returnsBucket = 'Return bucket';
+  static const returnsBucketSaleable = 'Saleable stock';
+  static const returnsBucketQuarantine = 'Quarantine stock';
+  static const returnsDate = 'Effective date (YYYY-MM-DD)';
+  static const returnsReason = 'Reason';
+  static const returnsPostAction = 'Post item return';
+  static const returnsReplacementProduct = 'Replacement product (different item)';
+  static const returnsReplacementQty = 'Replacement quantity';
+  static const returnsReplacementRate = 'Replacement rate (Rs)';
+  static const returnsPostExchangeAction = 'Post equal exchange';
+  static const returnsObligation = 'Open refund obligation';
+  static const returnsRefundAccount = 'Pay refund from bank / wallet';
+  static const returnsRefundAmount = 'Refund amount (Rs)';
+  static const returnsRefundConfirm =
+      'I confirmed the refund payout was sent from this account';
+  static const returnsPostRefundAction = 'Post refund payout';
+  static const returnsPostedDoc = 'Posted return';
+  static const returnsExchangeDoc = 'Posted equal exchange';
+  static const returnsRefundDoc = 'Posted refund payout';
+  static const returnsLoadFailed = 'Returnable sales and refunds could not be loaded.';
+  static const returnsInvalid =
+      'Enter a valid quantity within remaining sold quantity, YYYY-MM-DD date, and reason.';
+  static const returnsSaved = 'Item return posted.';
+  static const returnsFailed =
+      'Return could not be posted. Check remaining quantity and retry.';
+  static const returnsExchangeMismatch =
+      'Replacement total must exactly match the returned line credit (net Rs 0).';
+  static const returnsExchangeInvalid =
+      'Select a different in-stock product, valid quantities/rate, YYYY-MM-DD date, and reason.';
+  static const returnsExchangeSaved = 'Equal exchange posted.';
+  static const returnsExchangeFailed =
+      'Equal exchange could not be posted. Check replacement stock, cost floor, and equal net price.';
+  static const returnsRefundInvalid =
+      'Enter a positive amount up to the remaining obligation, YYYY-MM-DD date, and confirm payout.';
+  static const returnsRefundSaved = 'Customer refund posted.';
+  static const returnsRefundFailed =
+      'Refund could not be posted. Check bank/wallet balance and remaining obligation.';
   static String role(String value) => switch (value) {
     'admin' => adminRole,
     'manager' => managerRole,

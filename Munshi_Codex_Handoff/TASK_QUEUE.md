@@ -19,7 +19,7 @@ Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Done | `[!]` Blocked
 
 ## Phase D — M3 Core POS (Minimum Viable Shop)
 - [x] **T10: Feature-scoped Sales/POS cart & checkout (S10–S14)** — Create `apps/munshi_windows/lib/features/sales/` wired to `PositiveStockWriter` (cash, partial/udhaar, barcode search, saved prices). Include E-04 non-blocking month/year expiry warning badge in Owner Mode.
-- [ ] **T11: Feature-scoped Returns & Equal Exchanges (S15–S16)** — Create `apps/munshi_windows/lib/features/returns/` over existing return/exchange backend tables.
+- [x] **T11: Feature-scoped Returns & Equal Exchanges (S15–S16)** — Create `apps/munshi_windows/lib/features/returns/` over existing return/exchange backend tables.
 - [ ] **T12: Feature-scoped Customers & Udhaar Ledger (S50–S53)** — Create `apps/munshi_windows/lib/features/customers/` for balances, collections, and waivers.
 
 ## Phase E — M4 Shifts & Reports
@@ -27,4 +27,4 @@ Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Done | `[!]` Blocked
 - [ ] **T14: Core Daily Reports & Statements (S80–S87)** — Create `apps/munshi_windows/lib/features/reports/` reading from existing SQLite reconciliation views.
 
 ## Last Session Notes
-- **2026-12-27:** Completed T10 (feature-scoped Sales/POS cart & checkout under `apps/munshi_windows/lib/features/sales/` wired to `PositiveStockWriter.sell` with barcode lookup, saved prices, cash/partial/udhaar/electronic checkout, and E-04 non-blocking month/year expiry warning + automatic Owner Mode audit note). Next: T11 (Returns & Equal Exchanges UI).
+- **2026-12-27:** Completed T11 (feature-scoped Returns, Equal Exchanges, and Customer Refund Payouts under `apps/munshi_windows/lib/features/returns/` wired to `PositiveStockWriter.returnLine`, `equalExchange`, and `refund`). Next: T12 (Customers & Udhaar Ledger UI).
