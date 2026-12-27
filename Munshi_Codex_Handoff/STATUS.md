@@ -4,7 +4,7 @@ Updated: 27 December 2026, Asia/Karachi.
 
 ## Current summary (authoritative)
 
-Pre-handoff owner decisions (`E-04`, `E-03`, `E-02`, `E-11`, Single-User Owner Mode UI flag, English-first M2–M4, Windows-only scope, and swarm workflow) are now **APPROVED & LOCKED** in `DECISIONS.md` alongside the autonomous backlog in `TASK_QUEUE.md` (Phase A `T01`–`T03`, Phase B `T04`–`T05`, and `T06` complete: Slice 42 `AcceptedReceiving` data layer with live residual/cost/payable revalidation and E-03 separate freight in `paid_expenses`; next: `T07`).
+Pre-handoff owner decisions (`E-04`, `E-03`, `E-02`, `E-11`, Single-User Owner Mode UI flag, English-first M2–M4, Windows-only scope, and swarm workflow) are now **APPROVED & LOCKED** in `DECISIONS.md` alongside the autonomous backlog in `TASK_QUEUE.md` (Phase A `T01`–`T03`, Phase B `T04`–`T05`, `T06`, and `T07` complete: feature-scoped Receiving UI wired into `DesktopShell` sidebar; next: `T08`).
 The current code is a Dart/Drift SQLite v12 prototype with cutover openings,
 ordinary stock receipt/sale/return/loss, refund obligations, cash shifts/closing,
 collections, supplier advances, paid expenses, owner withdrawals, transfers and

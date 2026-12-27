@@ -21,6 +21,8 @@ import 'local_backups_view.dart';
 import 'retention_view.dart';
 import 'cleanup_review_view.dart';
 import 'restore_view.dart';
+import 'features/receiving/receiving_repository.dart';
+import 'features/receiving/receiving_view.dart';
 import 'features/shell/desktop_shell.dart';
 import 'package:pos_data/appearance.dart';
 
@@ -102,11 +104,13 @@ class MunshiApp extends StatefulWidget {
   final AccessCubit access;
   final AppearanceStore? appearance;
   final AppearanceChoice initialAppearance;
+  final ReceivingRepository? receivingRepository;
   const MunshiApp({
     super.key,
     required this.access,
     this.appearance,
     this.initialAppearance = const AppearanceChoice(),
+    this.receivingRepository,
   });
   @override
   State<MunshiApp> createState() => _MunshiAppState();
@@ -115,6 +119,7 @@ class MunshiApp extends StatefulWidget {
 class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
   bool _dark = false;
   bool _appearanceSaving = false, _appearanceWarning = false;
+  String? _activeFeature;
   @override
   void initState() {
     super.initState();
@@ -156,6 +161,7 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
         state == AppLifecycleState.paused ||
         state == AppLifecycleState.hidden ||
         state == AppLifecycleState.detached) {
+      if (_activeFeature != null) setState(() => _activeFeature = null);
       unawaited(widget.access.lock(automatic: true));
     }
   }
@@ -166,6 +172,11 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
     HardwareKeyboard.instance.removeHandler(_onKey);
     unawaited(widget.access.close());
     super.dispose();
+  }
+
+  void _openCore(VoidCallback action) {
+    if (_activeFeature != null) setState(() => _activeFeature = null);
+    action();
   }
 
   @override
@@ -187,21 +198,57 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                 state.page != AccessPage.code &&
                 state.page != AccessPage.shopSetup;
             if (useShell) {
+              final user = state.user!;
+              final canReceive =
+                  widget.receivingRepository != null &&
+                  (user.role == 'admin' || user.role == 'manager');
+              final activeFeature = canReceive && _activeFeature == 'receiving'
+                  ? 'receiving'
+                  : null;
+              final extraItems = <ShellNavItem>[
+                if (canReceive)
+                  ShellNavItem(
+                    id: 'receiving',
+                    label: S.receivingTitle,
+                    icon: Icons.move_to_inbox_outlined,
+                    selected: activeFeature == 'receiving',
+                    onTap: state.busy
+                        ? null
+                        : () => setState(() => _activeFeature = 'receiving'),
+                  ),
+              ];
               return DesktopShell(
                 state: state,
                 dark: _dark,
                 appearanceSaving: _appearanceSaving,
                 appearanceWarning: _appearanceWarning,
                 onToggleAppearance: _toggleAppearance,
-                onLock: () => widget.access.lock(),
-                onWorkspace: widget.access.showWorkspace,
-                onCatalogue: () => widget.access.openCatalogue(),
-                onSuppliers: () => widget.access.openSuppliers(),
-                onAccounts: () => widget.access.openAccounts(),
-                onUsers: () => widget.access.openUsers(),
-                onBackups: () => widget.access.openBackups(),
+                onLock: () {
+                  if (_activeFeature != null) {
+                    setState(() => _activeFeature = null);
+                  }
+                  unawaited(widget.access.lock());
+                },
+                onWorkspace: () => _openCore(widget.access.showWorkspace),
+                onCatalogue: () =>
+                    _openCore(() => widget.access.openCatalogue()),
+                onSuppliers: () =>
+                    _openCore(() => widget.access.openSuppliers()),
+                onAccounts: () => _openCore(() => widget.access.openAccounts()),
+                onUsers: () => _openCore(() => widget.access.openUsers()),
+                onBackups: () => _openCore(() => widget.access.openBackups()),
+                extraPrimaryItems: extraItems,
+                activeFeatureId: activeFeature,
                 statusStrip: _StatusStrip(state: state),
-                child: _page(state),
+                child: activeFeature == 'receiving'
+                    ? ReceivingView(
+                        key: ValueKey(
+                          'receiving-${widget.access.privacyGeneration}-${user.id}',
+                        ),
+                        repository: widget.receivingRepository!,
+                        actorId: user.id,
+                      )
+                    : _page(state),
               );
             }
             return Scaffold(
