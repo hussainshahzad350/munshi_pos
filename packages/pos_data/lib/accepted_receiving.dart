@@ -4,6 +4,7 @@ import 'package:pos_core/exact.dart';
 import 'package:pos_core/posting.dart';
 import 'authentication.dart';
 import 'database.dart';
+import 'negative_stock.dart';
 import 'positive_stock.dart';
 import 'purchase_source_command.dart';
 
@@ -532,6 +533,18 @@ class AcceptedReceiving {
       date: review.date,
       sourceId: review.sourceId,
       quantityBase: review.acceptingBase,
+    );
+
+    // E-02: Automatically reconcile open negative-stock deficits in FIFO order
+    // when positive stock arrives, inside the same commit transaction.
+    await NegativeStockService(db).reconcileReceiptArrival(
+      requestId: review.requestId,
+      actorId: actorId,
+      date: review.date,
+      receiptDocumentId: receiptId,
+      productId: review.productId,
+      receiptQuantityBase: review.acceptingBase,
+      receiptCostPaisa: liveCost,
     );
 
     // E-03: Third-party freight is recorded separately in paid_expenses and

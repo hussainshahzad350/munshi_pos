@@ -15,7 +15,7 @@ Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Done | `[!]` Blocked
 - [x] **T06: Slice 42 — Protected Accepted Receiving (data layer)** — In `packages/pos_data`, add/verify atomic accepted-receipt posting against saved purchase sources (revalidating residual qty, unit cost, and supplier payable inside the commit transaction). Apply E-03 (freight stays separate in `paid_expenses`). Add unit tests.
 - [x] **T07: Slice 42 — Protected Accepted Receiving (feature-scoped UI)** — Create `apps/munshi_windows/lib/features/receiving/` with its own Cubit and repository adapter. Wire into the desktop sidebar.
 - [x] **T08: Supplier payments UI (feature-scoped)** — Create `apps/munshi_windows/lib/features/supplier_payments/` over existing `PositiveStockWriter` backend logic. Wire into the desktop sidebar.
-- [ ] **T09: Negative-stock provisional cost (E-02)** — Implement approved E-02 policy in `packages/pos_data` with unit tests.
+- [x] **T09: Negative-stock provisional cost (E-02)** — Implement approved E-02 policy in `packages/pos_data` with unit tests.
 
 ## Phase D — M3 Core POS (Minimum Viable Shop)
 - [ ] **T10: Feature-scoped Sales/POS cart & checkout (S10–S14)** — Create `apps/munshi_windows/lib/features/sales/` wired to `PositiveStockWriter` (cash, partial/udhaar, barcode search, saved prices). Include E-04 non-blocking month/year expiry warning badge in Owner Mode.
@@ -27,4 +27,4 @@ Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Done | `[!]` Blocked
 - [ ] **T14: Core Daily Reports & Statements (S80–S87)** — Create `apps/munshi_windows/lib/features/reports/` reading from existing SQLite reconciliation views.
 
 ## Last Session Notes
-- **2026-12-27:** Phase A (`T01`–`T03`), Phase B (`T04`–`T05`), `T06`, `T07`, and `T08` complete (`apps/munshi_windows/lib/features/supplier_payments/` added over `PositiveStockWriter.paySupplier` and wired into `DesktopShell.extraPrimaryItems`). Ready for `T09`.
+- **2026-12-27:** Phase A (`T01`–`T03`), Phase B (`T04`–`T05`), and Phase C (`T06`–`T09`) complete: Slice 42 Accepted Receiving (data + feature-scoped UI with E-03 separate freight), feature-scoped Supplier Payments UI, and E-02 Negative-Stock Provisional Cost & automatic FIFO deficit settlement (`013_negative_stock.sql` + `packages/pos_data/lib/negative_stock.dart`). Paused for owner M2 inspection before Phase D (`T10`).
