@@ -14,7 +14,7 @@ Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Done | `[!]` Blocked
 ## Phase C — Finish M2 (Inventory & Purchasing)
 - [x] **T06: Slice 42 — Protected Accepted Receiving (data layer)** — In `packages/pos_data`, add/verify atomic accepted-receipt posting against saved purchase sources (revalidating residual qty, unit cost, and supplier payable inside the commit transaction). Apply E-03 (freight stays separate in `paid_expenses`). Add unit tests.
 - [x] **T07: Slice 42 — Protected Accepted Receiving (feature-scoped UI)** — Create `apps/munshi_windows/lib/features/receiving/` with its own Cubit and repository adapter. Wire into the desktop sidebar.
-- [ ] **T08: Supplier payments UI (feature-scoped)** — Create `apps/munshi_windows/lib/features/supplier_payments/` over existing `PositiveStockWriter` backend logic. Wire into the desktop sidebar.
+- [x] **T08: Supplier payments UI (feature-scoped)** — Create `apps/munshi_windows/lib/features/supplier_payments/` over existing `PositiveStockWriter` backend logic. Wire into the desktop sidebar.
 - [ ] **T09: Negative-stock provisional cost (E-02)** — Implement approved E-02 policy in `packages/pos_data` with unit tests.
 
 ## Phase D — M3 Core POS (Minimum Viable Shop)
@@ -27,4 +27,4 @@ Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Done | `[!]` Blocked
 - [ ] **T14: Core Daily Reports & Statements (S80–S87)** — Create `apps/munshi_windows/lib/features/reports/` reading from existing SQLite reconciliation views.
 
 ## Last Session Notes
-- **2026-12-27:** Phase A (`T01`–`T03`), Phase B (`T04`–`T05`), `T06`, and `T07` complete (`apps/munshi_windows/lib/features/receiving/` added with its own `ReceivingCubit` + `SqliteReceivingRepository` wired into `DesktopShell.extraPrimaryItems` without touching `AccessCubit` or `SqliteAccessRepository`). Ready for `T08`.
+- **2026-12-27:** Phase A (`T01`–`T03`), Phase B (`T04`–`T05`), `T06`, `T07`, and `T08` complete (`apps/munshi_windows/lib/features/supplier_payments/` added over `PositiveStockWriter.paySupplier` and wired into `DesktopShell.extraPrimaryItems`). Ready for `T09`.

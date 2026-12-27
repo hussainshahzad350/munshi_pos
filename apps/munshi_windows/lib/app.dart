@@ -23,6 +23,8 @@ import 'cleanup_review_view.dart';
 import 'restore_view.dart';
 import 'features/receiving/receiving_repository.dart';
 import 'features/receiving/receiving_view.dart';
+import 'features/supplier_payments/supplier_payments_repository.dart';
+import 'features/supplier_payments/supplier_payments_view.dart';
 import 'features/shell/desktop_shell.dart';
 import 'package:pos_data/appearance.dart';
 
@@ -105,12 +107,14 @@ class MunshiApp extends StatefulWidget {
   final AppearanceStore? appearance;
   final AppearanceChoice initialAppearance;
   final ReceivingRepository? receivingRepository;
+  final SupplierPaymentsRepository? supplierPaymentsRepository;
   const MunshiApp({
     super.key,
     required this.access,
     this.appearance,
     this.initialAppearance = const AppearanceChoice(),
     this.receivingRepository,
+    this.supplierPaymentsRepository,
   });
   @override
   State<MunshiApp> createState() => _MunshiAppState();
@@ -199,12 +203,17 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                 state.page != AccessPage.shopSetup;
             if (useShell) {
               final user = state.user!;
+              final isManagerOrAdmin =
+                  user.role == 'admin' || user.role == 'manager';
               final canReceive =
-                  widget.receivingRepository != null &&
-                  (user.role == 'admin' || user.role == 'manager');
-              final activeFeature = canReceive && _activeFeature == 'receiving'
-                  ? 'receiving'
-                  : null;
+                  widget.receivingRepository != null && isManagerOrAdmin;
+              final canPaySuppliers =
+                  widget.supplierPaymentsRepository != null && isManagerOrAdmin;
+              final activeFeature = switch (_activeFeature) {
+                'receiving' when canReceive => 'receiving',
+                'supplier_payments' when canPaySuppliers => 'supplier_payments',
+                _ => null,
+              };
               final extraItems = <ShellNavItem>[
                 if (canReceive)
                   ShellNavItem(
@@ -215,6 +224,18 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                     onTap: state.busy
                         ? null
                         : () => setState(() => _activeFeature = 'receiving'),
+                  ),
+                if (canPaySuppliers)
+                  ShellNavItem(
+                    id: 'supplier_payments',
+                    label: S.supplierPaymentsTitle,
+                    icon: Icons.payments_outlined,
+                    selected: activeFeature == 'supplier_payments',
+                    onTap: state.busy
+                        ? null
+                        : () => setState(
+                            () => _activeFeature = 'supplier_payments',
+                          ),
                   ),
               ];
               return DesktopShell(
@@ -240,15 +261,23 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                 extraPrimaryItems: extraItems,
                 activeFeatureId: activeFeature,
                 statusStrip: _StatusStrip(state: state),
-                child: activeFeature == 'receiving'
-                    ? ReceivingView(
-                        key: ValueKey(
-                          'receiving-${widget.access.privacyGeneration}-${user.id}',
-                        ),
-                        repository: widget.receivingRepository!,
-                        actorId: user.id,
-                      )
-                    : _page(state),
+                child: switch (activeFeature) {
+                  'receiving' => ReceivingView(
+                    key: ValueKey(
+                      'receiving-${widget.access.privacyGeneration}-${user.id}',
+                    ),
+                    repository: widget.receivingRepository!,
+                    actorId: user.id,
+                  ),
+                  'supplier_payments' => SupplierPaymentsView(
+                    key: ValueKey(
+                      'supplier-payments-${widget.access.privacyGeneration}-${user.id}',
+                    ),
+                    repository: widget.supplierPaymentsRepository!,
+                    actorId: user.id,
+                  ),
+                  _ => _page(state),
+                },
               );
             }
             return Scaffold(

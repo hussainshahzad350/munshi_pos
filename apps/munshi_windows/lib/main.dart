@@ -7,6 +7,7 @@ import 'access_cubit.dart';
 import 'access_repository.dart';
 import 'app.dart';
 import 'features/receiving/receiving_repository.dart';
+import 'features/supplier_payments/supplier_payments_repository.dart';
 import 'strings.dart';
 
 Future<void> main(List<String> arguments) async {
@@ -42,6 +43,7 @@ Future<void> main(List<String> arguments) async {
         appearance: appearance,
         initialAppearance: choice,
         receivingRepository: SqliteReceivingRepository(owner),
+        supplierPaymentsRepository: SqliteSupplierPaymentsRepository(owner),
       ),
     );
   } catch (_) {

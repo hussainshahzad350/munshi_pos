@@ -715,6 +715,27 @@ abstract final class S {
       'Open purchase sources could not be loaded.';
   static const receivingFailed =
       'Receipt could not be posted. Check remaining quantity, open shift for cash freight, and retry.';
+  static const supplierPaymentsTitle = 'Supplier payments';
+  static const supplierPaymentsHelp =
+      'Pay recorded supplier balances or advances from an explicit money account.';
+  static const supplierPaymentsEmpty = 'No suppliers recorded yet.';
+  static const supplierPayAction = 'Pay';
+  static const supplierPaymentAccount = 'Pay from account';
+  static const supplierPaymentAmount = 'Payment amount (Rs)';
+  static const supplierPaymentDate = 'Payment date (YYYY-MM-DD)';
+  static const supplierPaymentReason = 'Payment note / reference';
+  static const supplierPaymentReviewAction = 'Review payment';
+  static const supplierPaymentReviewTitle = 'Review supplier payment';
+  static const supplierPaymentConfirmAction = 'Approve and post payment';
+  static const supplierPaymentDoc = 'Posted payment';
+  static const supplierPaymentAccountAfter = 'Account balance';
+  static const supplierPaymentSaved = 'Supplier payment posted.';
+  static const supplierPaymentInvalid =
+      'Enter a valid positive amount within account balance, YYYY-MM-DD date, and reason.';
+  static const supplierPaymentLoadFailed =
+      'Supplier balances and accounts could not be loaded.';
+  static const supplierPaymentFailed =
+      'Supplier payment could not be posted. Check account funds, open shift for cash drawer, and retry.';
   static String role(String value) => switch (value) {
     'admin' => adminRole,
     'manager' => managerRole,
