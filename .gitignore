@@ -7,4 +7,6 @@ __pycache__/
 .demo/
 tmp/
 apps/munshi_windows/synthetic_access_appearance_50faf71d/
+apps/munshi_windows/test/failures/
+test/failures/
 
