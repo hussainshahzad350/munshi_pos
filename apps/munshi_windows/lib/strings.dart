@@ -736,6 +736,52 @@ abstract final class S {
       'Supplier balances and accounts could not be loaded.';
   static const supplierPaymentFailed =
       'Supplier payment could not be posted. Check account funds, open shift for cash drawer, and retry.';
+  static const salesTitle = 'Sales / POS';
+  static const salesHelp =
+      'Scan barcodes or search products, review cart items, and complete cash, electronic, partial, or udhaar sales.';
+  static const salesBarcodeScan = 'Scan barcode (Enter to add)';
+  static const salesBarcodeAdd = 'Scan';
+  static const salesSearch = 'Search products';
+  static const salesFind = 'Find';
+  static const salesNoProducts = 'No matching products found.';
+  static const salesPriceNotSet = 'No saved price';
+  static const salesSelectProduct = 'Select';
+  static const salesAddToCart = 'Add to cart';
+  static const salesQty = 'Quantity';
+  static const salesRate = 'Unit rate (Rs)';
+  static const salesExpiry = 'Expiry (YYYY-MM, optional)';
+  static const salesCartHeading = 'Cart';
+  static const salesTotal = 'Total';
+  static const salesCartEmpty = 'Cart is empty. Scan a barcode or select a product.';
+  static const salesExpiredBadge = 'EXPIRED';
+  static const salesExpiringSoonBadge = 'EXPIRING SOON';
+  static const salesRemoveLine = 'Remove line';
+  static const salesExpiryOwnerNotice =
+      'Owner Mode (E-04): Expiring or expired items are flagged above. Checkout remains non-blocking and records an automatic audit note.';
+  static const salesCheckoutHeading = 'Checkout';
+  static const salesCustomer = 'Customer';
+  static const salesAccount = 'Payment account';
+  static const salesPaidNow = 'Paid now (Rs, blank or 0 for udhaar)';
+  static const salesTender = 'Cash tendered (Rs, optional)';
+  static const salesDate = 'Sale date (YYYY-MM-DD)';
+  static const salesElectronicConfirm =
+      'I confirmed the electronic payment arrived in this account';
+  static const salesCompleteAction = 'Complete sale';
+  static const salesRecentHeading = 'Recent sales';
+  static const salesPostedDoc = 'Posted sale';
+  static const salesExpiryAuditRecorded =
+      'Automatic E-04 Owner Mode expiry audit note recorded.';
+  static const salesLoadFailed = 'Sales catalog and accounts could not be loaded.';
+  static const salesBarcodeNotFound = 'No product matched that barcode.';
+  static const salesPriceRequired =
+      'Scanned product has no saved price. Select it manually and enter a rate.';
+  static const salesLineInvalid =
+      'Enter a valid quantity, positive unit rate, and optional YYYY-MM expiry.';
+  static const salesInvalidCheckout =
+      'Select a customer, valid YYYY-MM-DD date, paid amount up to cart total, and valid tender or electronic confirmation.';
+  static const salesSaved = 'Sale posted.';
+  static const salesFailed =
+      'Sale could not be posted. Check stock, cost floor, open cash shift, and retry.';
   static String role(String value) => switch (value) {
     'admin' => adminRole,
     'manager' => managerRole,

@@ -18,7 +18,7 @@ Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Done | `[!]` Blocked
 - [x] **T09: Negative-stock provisional cost (E-02)** — Implement approved E-02 policy in `packages/pos_data` with unit tests.
 
 ## Phase D — M3 Core POS (Minimum Viable Shop)
-- [ ] **T10: Feature-scoped Sales/POS cart & checkout (S10–S14)** — Create `apps/munshi_windows/lib/features/sales/` wired to `PositiveStockWriter` (cash, partial/udhaar, barcode search, saved prices). Include E-04 non-blocking month/year expiry warning badge in Owner Mode.
+- [x] **T10: Feature-scoped Sales/POS cart & checkout (S10–S14)** — Create `apps/munshi_windows/lib/features/sales/` wired to `PositiveStockWriter` (cash, partial/udhaar, barcode search, saved prices). Include E-04 non-blocking month/year expiry warning badge in Owner Mode.
 - [ ] **T11: Feature-scoped Returns & Equal Exchanges (S15–S16)** — Create `apps/munshi_windows/lib/features/returns/` over existing return/exchange backend tables.
 - [ ] **T12: Feature-scoped Customers & Udhaar Ledger (S50–S53)** — Create `apps/munshi_windows/lib/features/customers/` for balances, collections, and waivers.
 
@@ -27,4 +27,4 @@ Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Done | `[!]` Blocked
 - [ ] **T14: Core Daily Reports & Statements (S80–S87)** — Create `apps/munshi_windows/lib/features/reports/` reading from existing SQLite reconciliation views.
 
 ## Last Session Notes
-- **2026-12-27:** Phase A (`T01`–`T03`), Phase B (`T04`–`T05`), and Phase C (`T06`–`T09`) complete: Slice 42 Accepted Receiving (data + feature-scoped UI with E-03 separate freight), feature-scoped Supplier Payments UI, and E-02 Negative-Stock Provisional Cost & automatic FIFO deficit settlement (`013_negative_stock.sql` + `packages/pos_data/lib/negative_stock.dart`). Paused for owner M2 inspection before Phase D (`T10`).
+- **2026-12-27:** Completed T10 (feature-scoped Sales/POS cart & checkout under `apps/munshi_windows/lib/features/sales/` wired to `PositiveStockWriter.sell` with barcode lookup, saved prices, cash/partial/udhaar/electronic checkout, and E-04 non-blocking month/year expiry warning + automatic Owner Mode audit note). Next: T11 (Returns & Equal Exchanges UI).
