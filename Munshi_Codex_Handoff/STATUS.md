@@ -1,10 +1,10 @@
 # Current status
 
-Updated: 12 November 2026, Asia/Karachi.
+Updated: 27 December 2026, Asia/Karachi.
 
 ## Current summary (authoritative)
 
-M0 remains IN PROGRESS; expiry E-04 eligibility is blocked pending owner approval.
+Pre-handoff owner decisions (`E-04`, `E-03`, `E-02`, `E-11`, Single-User Owner Mode UI flag, English-first M2–M4, Windows-only scope, and swarm workflow) are now **APPROVED & LOCKED** in `DECISIONS.md` alongside the autonomous backlog in `TASK_QUEUE.md` (next: `T01`).
 The current code is a Dart/Drift SQLite v12 prototype with cutover openings,
 ordinary stock receipt/sale/return/loss, refund obligations, cash shifts/closing,
 collections, supplier advances, paid expenses, owner withdrawals, transfers and
