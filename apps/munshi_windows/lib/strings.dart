@@ -674,6 +674,10 @@ abstract final class S {
     'openingPolicySaved' => openingPolicySaved,
     _ => unavailableHelp,
   };
+  static const collapseNavigation = 'Collapse navigation';
+  static const expandNavigation = 'Expand navigation';
+  static const workspaceIntro =
+      'Select a workspace module from the left navigation sidebar.';
   static String role(String value) => switch (value) {
     'admin' => adminRole,
     'manager' => managerRole,

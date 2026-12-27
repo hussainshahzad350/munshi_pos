@@ -21,7 +21,7 @@ import 'local_backups_view.dart';
 import 'retention_view.dart';
 import 'cleanup_review_view.dart';
 import 'restore_view.dart';
-import 'feature_flags.dart';
+import 'features/shell/desktop_shell.dart';
 import 'package:pos_data/appearance.dart';
 
 export 'feature_flags.dart';
@@ -181,95 +181,104 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
         onPointerDown: (_) => widget.access.activity(),
         onPointerSignal: (_) => widget.access.activity(),
         child: BlocBuilder<AccessCubit, AccessState>(
-          builder: (context, state) => Scaffold(
-            appBar: AppBar(
-              backgroundColor: Theme.of(
-                context,
-              ).colorScheme.surfaceContainerLow,
-              scrolledUnderElevation: 0,
-              title: Text(
-                state.user?.shop?.name == null
-                    ? S.app
-                    : '${S.app} · ${state.user!.shop!.name}',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              actions: [
-                if (state.user != null)
-                  TextButton.icon(
-                    onPressed: () => widget.access.lock(),
-                    icon: const Icon(Icons.lock_outline),
-                    label: const Text(S.lock),
-                  ),
-                IconButton(
-                  tooltip: S.theme,
-                  onPressed: _appearanceSaving ? null : _toggleAppearance,
-                  icon: Icon(
-                    _dark
-                        ? Icons.light_mode_outlined
-                        : Icons.dark_mode_outlined,
-                  ),
+          builder: (context, state) {
+            final useShell =
+                state.user != null &&
+                state.page != AccessPage.code &&
+                state.page != AccessPage.shopSetup;
+            if (useShell) {
+              return DesktopShell(
+                state: state,
+                dark: _dark,
+                appearanceSaving: _appearanceSaving,
+                appearanceWarning: _appearanceWarning,
+                onToggleAppearance: _toggleAppearance,
+                onLock: () => widget.access.lock(),
+                onWorkspace: widget.access.showWorkspace,
+                onCatalogue: () => widget.access.openCatalogue(),
+                onSuppliers: () => widget.access.openSuppliers(),
+                onAccounts: () => widget.access.openAccounts(),
+                onUsers: () => widget.access.openUsers(),
+                onBackups: () => widget.access.openBackups(),
+                statusStrip: _StatusStrip(state: state),
+                child: _page(state),
+              );
+            }
+            return Scaffold(
+              appBar: AppBar(
+                backgroundColor: Theme.of(
+                  context,
+                ).colorScheme.surfaceContainerLow,
+                scrolledUnderElevation: 0,
+                title: Text(
+                  state.user?.shop?.name == null
+                      ? S.app
+                      : '${S.app} · ${state.user!.shop!.name}',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(width: 16),
-              ],
-            ),
-            bottomNavigationBar: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (_appearanceWarning)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 28,
-                      vertical: 6,
+                actions: [
+                  if (state.user != null)
+                    TextButton.icon(
+                      onPressed: () => widget.access.lock(),
+                      icon: const Icon(Icons.lock_outline),
+                      label: const Text(S.lock),
                     ),
-                    child: Text(
-                      S.appearanceUnsaved,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
+                  IconButton(
+                    tooltip: S.theme,
+                    onPressed: _appearanceSaving ? null : _toggleAppearance,
+                    icon: Icon(
+                      _dark
+                          ? Icons.light_mode_outlined
+                          : Icons.dark_mode_outlined,
+                    ),
+                  ),
+                  const SizedBox(width: 16),
+                ],
+              ),
+              bottomNavigationBar: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (_appearanceWarning)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 28,
+                        vertical: 6,
+                      ),
+                      child: Text(
+                        S.appearanceUnsaved,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.error,
+                        ),
+                      ),
+                    ),
+                  _StatusStrip(state: state),
+                ],
+              ),
+              body: Center(
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.all(28),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 540),
+                    child: Material(
+                      color: Theme.of(context).colorScheme.surfaceContainerLow,
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(
+                          color: Theme.of(context).colorScheme.outline,
+                        ),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: _page(state),
                       ),
                     ),
                   ),
-                _StatusStrip(state: state),
-              ],
-            ),
-            body: Center(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(28),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxWidth:
-                        state.page == AccessPage.openings ||
-                            state.page == AccessPage.users ||
-                            state.page == AccessPage.catalogue ||
-                            state.page == AccessPage.prices ||
-                            state.page == AccessPage.stock ||
-                            state.page == AccessPage.suppliers ||
-                            state.page == AccessPage.supplier ||
-                            state.page == AccessPage.supplierPurchase ||
-                            state.page == AccessPage.retention ||
-                            state.page == AccessPage.cleanupReview ||
-                            state.page == AccessPage.restore
-                        ? 960
-                        : 540,
-                  ),
-                  child: Material(
-                    color: Theme.of(context).colorScheme.surfaceContainerLow,
-                    shape: RoundedRectangleBorder(
-                      side: BorderSide(
-                        color: Theme.of(context).colorScheme.outline,
-                      ),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.all(24),
-                      child: _page(state),
-                    ),
-                  ),
                 ),
               ),
-            ),
-          ),
+            );
+          },
         ),
       ),
     ),
@@ -819,56 +828,14 @@ class _WorkspaceState extends State<_Workspace> {
           '${state.user!.name} · ${S.role(state.user!.role)}',
         ),
         _Feedback(state),
-        Padding(
-          padding: const EdgeInsets.only(bottom: 16),
-          child: OutlinedButton(
-            onPressed: state.busy
-                ? null
-                : () => context.read<AccessCubit>().openCatalogue(),
-            child: const Text(S.products),
-          ),
+        const Padding(
+          padding: EdgeInsets.only(bottom: 20),
+          child: Text(S.workspaceIntro),
         ),
-        if (['admin', 'manager'].contains(state.user!.role))
-          Padding(
-            padding: const EdgeInsets.only(bottom: 16),
-            child: OutlinedButton(
-              onPressed: state.busy
-                  ? null
-                  : () => context.read<AccessCubit>().openSuppliers(),
-              child: const Text(S.suppliers),
-            ),
-          ),
-        if (state.user!.shop != null)
-          Padding(
-            padding: EdgeInsets.only(bottom: 24),
-            child: state.user!.role == 'admin'
-                ? OutlinedButton(
-                    onPressed: state.busy
-                        ? null
-                        : context.read<AccessCubit>().openAccounts,
-                    child: const Text(S.accounts),
-                  )
-                : const Text(S.accountSetupAdmin),
-          ),
-        if (kEnableMultiUserUi && state.user!.role == 'admin')
-          Padding(
-            padding: const EdgeInsets.only(bottom: 16),
-            child: OutlinedButton(
-              onPressed: state.busy
-                  ? null
-                  : context.read<AccessCubit>().openUsers,
-              child: const Text(S.users),
-            ),
-          ),
-        if (state.user!.role == 'admin')
-          Padding(
-            padding: const EdgeInsets.only(bottom: 16),
-            child: OutlinedButton(
-              onPressed: state.busy
-                  ? null
-                  : context.read<AccessCubit>().openBackups,
-              child: const Text(S.backups),
-            ),
+        if (state.user!.shop != null && state.user!.role != 'admin')
+          const Padding(
+            padding: EdgeInsets.only(bottom: 20),
+            child: Text(S.accountSetupAdmin),
           ),
         if (state.user!.role == 'admin')
           Form(
