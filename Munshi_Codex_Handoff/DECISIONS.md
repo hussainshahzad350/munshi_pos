@@ -1,3 +1,29 @@
+# Munshi POS — Approved Pre-Handoff Decisions
+
+Status: **APPROVED & LOCKED** (Effective: 2026-12-27)
+
+## Business Policies (M0 / M2 Gates)
+- **E-04 (Expiry Dates & FEFO):** Track expiry at **month/year granularity** (interpreted as the last day of that month). At checkout, display a **non-blocking warning badge** for items expiring within 30 days or already expired. In Owner Mode, allow checkout to proceed with an automatic audit note instead of a secondary PIN prompt.
+- **E-03 (Freight / Discount on Partial Receipts):** Record third-party freight and delivery fees separately using the existing `paid_expenses` table. Do NOT allocate freight into per-item landed cost on partial receipts.
+- **E-02 (Negative-Stock Provisional Cost):** Policy approved. Implement in `packages/pos_data` after Protected Accepted Receiving (Slice 42), reconciling provisional cost automatically when positive stock arrives.
+- **E-11 (Shop-Facing Repair):** Remains **disabled**.
+
+## Operator Mode & Auth
+- **Single-User Owner Mode (UI Only):** Add `const bool kEnableMultiUserUi = false;` in `apps/munshi_windows`. Hide *User Management* from navigation when `false`.
+- **Backend Preserved:** Keep `008_authentication.sql`, `auth_users`, `user_management.dart`, and all append-only audit/approval triggers completely untouched. Automatically stamp the active Owner's `user_id` into all `auth_approvals` and `audit_events` writes.
+
+## Localization & Platform Scope
+- **Language:** English-first for M2–M4 (`apps/munshi_windows/lib/strings.dart`). Defer `intl`/`.arb`/Urdu RTL until after M4 UI is complete.
+- **Hardware:** Defer `pos_devices`, ESC/POS printing, and scanner hardware adapters until after M3/M4 UI works with standard keyboard input.
+- **Target Platform:** Windows desktop only (`apps/munshi_windows`).
+
+## Autonomous Swarm Workflow
+- One task per branch (`task/TXX-...`), PR required, checks required before merge to `main`.
+- New UI modules go under `apps/munshi_windows/lib/features/<name>/` (no new code in `AccessCubit` or `SqliteAccessRepository`).
+- Existing SQLite migrations `001`–`012` and triggers are immutable.
+
+---
+
 # Decisions and bounded uncertainties
 
 Status legend: APPROVED = user-approved product behaviour; NORMALISED = faithful consolidation/correction of source wording; ENGINEERING = agent may resolve with tests without new business policy; PROPOSAL = not approved; BLOCKED = relevant implementation cannot be completed until resolved.
