@@ -21,7 +21,10 @@ import 'local_backups_view.dart';
 import 'retention_view.dart';
 import 'cleanup_review_view.dart';
 import 'restore_view.dart';
+import 'feature_flags.dart';
 import 'package:pos_data/appearance.dart';
+
+export 'feature_flags.dart';
 
 ThemeData munshiTheme(Brightness brightness) {
   final dark = brightness == Brightness.dark;
@@ -847,7 +850,7 @@ class _WorkspaceState extends State<_Workspace> {
                   )
                 : const Text(S.accountSetupAdmin),
           ),
-        if (state.user!.role == 'admin')
+        if (kEnableMultiUserUi && state.user!.role == 'admin')
           Padding(
             padding: const EdgeInsets.only(bottom: 16),
             child: OutlinedButton(
