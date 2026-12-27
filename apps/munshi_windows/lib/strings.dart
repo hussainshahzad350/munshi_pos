@@ -833,6 +833,40 @@ abstract final class S {
   static const returnsRefundSaved = 'Customer refund posted.';
   static const returnsRefundFailed =
       'Refund could not be posted. Check bank/wallet balance and remaining obligation.';
+  static const customersTitle = 'Customers & udhaar';
+  static const customersHelp =
+      'Review customer udhaar balances and immutable ledgers, record cash or electronic collections, and post separate noncash waivers.';
+  static const customersSearch = 'Search customers';
+  static const customersEmpty = 'No customers recorded yet.';
+  static const customersOpenLedger = 'Open ledger';
+  static const customersCollectHeading = 'Collect udhaar payment';
+  static const customersAccount = 'Receive into account';
+  static const customersTender = 'Amount tendered (Rs)';
+  static const customersChange = 'Actual change returned (Rs, optional)';
+  static const customersDate = 'Effective date (YYYY-MM-DD)';
+  static const customersReference = 'Reference / note (optional)';
+  static const customersCollectAction = 'Post collection';
+  static const customersWaiverHeading = 'Waive customer dues (noncash)';
+  static const customersWaiverHelp =
+      'Records a distinct noncash write-off of current running dues — never a cash receipt.';
+  static const customersWaiverAmount = 'Waiver amount (Rs)';
+  static const customersWaiverReason = 'Reason for waiver';
+  static const customersWaiverAction = 'Post noncash waiver';
+  static const customersLedgerHeading = 'Udhaar ledger history';
+  static const customersLedgerEmpty = 'No ledger entries recorded for this customer yet.';
+  static const customersCollectionDoc = 'Posted collection';
+  static const customersWaiverDoc = 'Posted noncash waiver';
+  static const customersLoadFailed = 'Customers and ledger could not be loaded.';
+  static const customersCollectionInvalid =
+      'Enter a positive tender, valid change below tender, YYYY-MM-DD date, and electronic confirmation when required.';
+  static const customersCollectionSaved = 'Customer collection posted.';
+  static const customersCollectionFailed =
+      'Collection could not be posted. Check open cash shift or electronic confirmation and retry.';
+  static const customersWaiverInvalid =
+      'Enter a positive waiver amount within current dues, YYYY-MM-DD date, and reason.';
+  static const customersWaiverSaved = 'Noncash waiver posted.';
+  static const customersWaiverFailed =
+      'Waiver could not be posted. Check current dues and retry.';
   static String role(String value) => switch (value) {
     'admin' => adminRole,
     'manager' => managerRole,

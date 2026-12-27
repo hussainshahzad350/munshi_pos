@@ -21,6 +21,8 @@ import 'local_backups_view.dart';
 import 'retention_view.dart';
 import 'cleanup_review_view.dart';
 import 'restore_view.dart';
+import 'features/customers/customers_repository.dart';
+import 'features/customers/customers_view.dart';
 import 'features/receiving/receiving_repository.dart';
 import 'features/receiving/receiving_view.dart';
 import 'features/returns/returns_repository.dart';
@@ -112,6 +114,7 @@ class MunshiApp extends StatefulWidget {
   final AppearanceChoice initialAppearance;
   final SalesRepository? salesRepository;
   final ReturnsRepository? returnsRepository;
+  final CustomersRepository? customersRepository;
   final ReceivingRepository? receivingRepository;
   final SupplierPaymentsRepository? supplierPaymentsRepository;
   const MunshiApp({
@@ -121,6 +124,7 @@ class MunshiApp extends StatefulWidget {
     this.initialAppearance = const AppearanceChoice(),
     this.salesRepository,
     this.returnsRepository,
+    this.customersRepository,
     this.receivingRepository,
     this.supplierPaymentsRepository,
   });
@@ -216,6 +220,7 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
               final canSell = widget.salesRepository != null;
               final canReturn =
                   widget.returnsRepository != null && isManagerOrAdmin;
+              final canCustomers = widget.customersRepository != null;
               final canReceive =
                   widget.receivingRepository != null && isManagerOrAdmin;
               final canPaySuppliers =
@@ -223,6 +228,7 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
               final activeFeature = switch (_activeFeature) {
                 'sales' when canSell => 'sales',
                 'returns' when canReturn => 'returns',
+                'customers' when canCustomers => 'customers',
                 'receiving' when canReceive => 'receiving',
                 'supplier_payments' when canPaySuppliers => 'supplier_payments',
                 _ => null,
@@ -247,6 +253,16 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                     onTap: state.busy
                         ? null
                         : () => setState(() => _activeFeature = 'returns'),
+                  ),
+                if (canCustomers)
+                  ShellNavItem(
+                    id: 'customers',
+                    label: S.customersTitle,
+                    icon: Icons.people_outline,
+                    selected: activeFeature == 'customers',
+                    onTap: state.busy
+                        ? null
+                        : () => setState(() => _activeFeature = 'customers'),
                   ),
                 if (canReceive)
                   ShellNavItem(
@@ -308,6 +324,14 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                     ),
                     repository: widget.returnsRepository!,
                     actorId: user.id,
+                  ),
+                  'customers' => CustomersView(
+                    key: ValueKey(
+                      'customers-${widget.access.privacyGeneration}-${user.id}',
+                    ),
+                    repository: widget.customersRepository!,
+                    actorId: user.id,
+                    canWaive: isManagerOrAdmin,
                   ),
                   'receiving' => ReceivingView(
                     key: ValueKey(

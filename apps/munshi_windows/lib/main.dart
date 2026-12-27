@@ -6,6 +6,7 @@ import 'package:pos_data/application_database.dart';
 import 'access_cubit.dart';
 import 'access_repository.dart';
 import 'app.dart';
+import 'features/customers/customers_repository.dart';
 import 'features/receiving/receiving_repository.dart';
 import 'features/returns/returns_repository.dart';
 import 'features/sales/sales_repository.dart';
@@ -46,6 +47,7 @@ Future<void> main(List<String> arguments) async {
         initialAppearance: choice,
         salesRepository: SqliteSalesRepository(owner),
         returnsRepository: SqliteReturnsRepository(owner),
+        customersRepository: SqliteCustomersRepository(owner),
         receivingRepository: SqliteReceivingRepository(owner),
         supplierPaymentsRepository: SqliteSupplierPaymentsRepository(owner),
       ),
