@@ -12,7 +12,7 @@ Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Done | `[!]` Blocked
 - [x] **T05: Desktop navigation shell scaffold** — Replace the centered button stack in `_Workspace` (`app.dart`) with a persistent Windows desktop shell: top status strip, left sidebar navigation, and main content area. Wire existing working screens into the sidebar without rewriting their internal logic.
 
 ## Phase C — Finish M2 (Inventory & Purchasing)
-- [ ] **T06: Slice 42 — Protected Accepted Receiving (data layer)** — In `packages/pos_data`, add/verify atomic accepted-receipt posting against saved purchase sources (revalidating residual qty, unit cost, and supplier payable inside the commit transaction). Apply E-03 (freight stays separate in `paid_expenses`). Add unit tests.
+- [x] **T06: Slice 42 — Protected Accepted Receiving (data layer)** — In `packages/pos_data`, add/verify atomic accepted-receipt posting against saved purchase sources (revalidating residual qty, unit cost, and supplier payable inside the commit transaction). Apply E-03 (freight stays separate in `paid_expenses`). Add unit tests.
 - [ ] **T07: Slice 42 — Protected Accepted Receiving (feature-scoped UI)** — Create `apps/munshi_windows/lib/features/receiving/` with its own Cubit and repository adapter. Wire into the desktop sidebar.
 - [ ] **T08: Supplier payments UI (feature-scoped)** — Create `apps/munshi_windows/lib/features/supplier_payments/` over existing `PositiveStockWriter` backend logic. Wire into the desktop sidebar.
 - [ ] **T09: Negative-stock provisional cost (E-02)** — Implement approved E-02 policy in `packages/pos_data` with unit tests.
@@ -27,4 +27,4 @@ Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Done | `[!]` Blocked
 - [ ] **T14: Core Daily Reports & Statements (S80–S87)** — Create `apps/munshi_windows/lib/features/reports/` reading from existing SQLite reconciliation views.
 
 ## Last Session Notes
-- **2026-12-27:** Phase A (`T01`–`T03`) and Phase B (`T04`–`T05`) complete: Single-User Owner Mode flag (`kEnableMultiUserUi = false`) and persistent Windows desktop shell (`apps/munshi_windows/lib/features/shell/desktop_shell.dart`) with top status strip, collapsible left sidebar, and main content area wired to existing screens without growing `AccessCubit` or `SqliteAccessRepository`. Paused for owner shell inspection before Phase C (`T06`).
+- **2026-12-27:** Phase A (`T01`–`T03`), Phase B (`T04`–`T05`), and `T06` complete (`packages/pos_data/lib/accepted_receiving.dart` implements atomic Slice 42 protected accepted receiving with live residual/cost/payable revalidation and E-03 separate freight in `paid_expenses`). Ready for `T07`.
