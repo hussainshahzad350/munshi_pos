@@ -1,0 +1,6 @@
+include: ../analysis_options.yaml
+
+linter:
+  rules:
+    # Standalone CLI test scripts in packages/pos_data/test/ print PASS summaries.
+    avoid_print: false
