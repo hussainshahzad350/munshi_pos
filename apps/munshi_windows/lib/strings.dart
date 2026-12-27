@@ -678,6 +678,43 @@ abstract final class S {
   static const expandNavigation = 'Expand navigation';
   static const workspaceIntro =
       'Select a workspace module from the left navigation sidebar.';
+  static const receivingTitle = 'Receiving';
+  static const receivingHelp =
+      'Accept goods against saved purchase sources. Inventory and supplier payable post atomically; third-party freight stays separate.';
+  static const receivingEmpty =
+      'No open purchase sources with remaining quantity.';
+  static const receivingRemaining = 'Remaining';
+  static const receiveAction = 'Receive';
+  static const receivingQuantity = 'Accepted quantity';
+  static const receivingUnit = 'Unit';
+  static const receivingDate = 'Receipt date (YYYY-MM-DD)';
+  static const receivingNote = 'Note (optional)';
+  static const receivingFreightHeading =
+      'Optional third-party freight / delivery (E-03)';
+  static const receivingFreightHelp =
+      'Recorded separately as a Shop transport paid expense. Never added to stock cost or supplier payable.';
+  static const receivingFreightAmount = 'Freight amount (Rs, optional)';
+  static const receivingFreightAccount = 'Paid from account';
+  static const receivingFreightDesc = 'Freight description (optional)';
+  static const receivingReviewAction = 'Review receipt';
+  static const receivingReviewTitle = 'Review accepted receipt';
+  static const receivingAccepting = 'Accepting quantity';
+  static const receivingRemainingAfter = 'Remaining after receipt';
+  static const receivingGoodsCost = 'Accepted goods cost';
+  static const receivingPayableChange = 'Supplier balance';
+  static const receivingPayableAfter = 'Supplier balance after';
+  static const receivingFreightSeparate = 'Separate freight expense';
+  static const receivingFreightCategory = 'Shop transport';
+  static const receivingConfirmAction = 'Approve and post receipt';
+  static const receivingDoc = 'Posted receipt';
+  static const receivingFreightRecorded = 'Separate freight expense';
+  static const receivingSaved = 'Accepted receipt posted.';
+  static const receivingInvalid =
+      'Enter a valid quantity within the remaining source quantity, date, and optional freight details.';
+  static const receivingLoadFailed =
+      'Open purchase sources could not be loaded.';
+  static const receivingFailed =
+      'Receipt could not be posted. Check remaining quantity, open shift for cash freight, and retry.';
   static String role(String value) => switch (value) {
     'admin' => adminRole,
     'manager' => managerRole,

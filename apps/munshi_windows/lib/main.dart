@@ -6,6 +6,7 @@ import 'package:pos_data/application_database.dart';
 import 'access_cubit.dart';
 import 'access_repository.dart';
 import 'app.dart';
+import 'features/receiving/receiving_repository.dart';
 import 'strings.dart';
 
 Future<void> main(List<String> arguments) async {
@@ -40,6 +41,7 @@ Future<void> main(List<String> arguments) async {
         access: AccessCubit(SqliteAccessRepository(owner)),
         appearance: appearance,
         initialAppearance: choice,
+        receivingRepository: SqliteReceivingRepository(owner),
       ),
     );
   } catch (_) {

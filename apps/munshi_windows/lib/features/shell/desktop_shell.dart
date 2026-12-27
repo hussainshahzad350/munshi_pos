@@ -45,6 +45,7 @@ class DesktopShell extends StatefulWidget {
   final Widget child;
   final List<ShellNavItem> extraPrimaryItems;
   final List<ShellNavItem> extraSecondaryItems;
+  final String? activeFeatureId;
 
   const DesktopShell({
     super.key,
@@ -64,6 +65,7 @@ class DesktopShell extends StatefulWidget {
     required this.child,
     this.extraPrimaryItems = const [],
     this.extraSecondaryItems = const [],
+    this.activeFeatureId,
   });
 
   @override
@@ -106,19 +108,20 @@ class _DesktopShellState extends State<DesktopShell> {
     final busy = widget.state.busy;
     final page = widget.state.page;
     final role = user.role;
+    final coreActive = widget.activeFeatureId == null;
     return [
       ShellNavItem(
         id: 'workspace',
         label: S.workspace,
         icon: Icons.home_outlined,
-        selected: page == AccessPage.workspace,
+        selected: coreActive && page == AccessPage.workspace,
         onTap: busy ? null : widget.onWorkspace,
       ),
       ShellNavItem(
         id: 'products',
         label: S.products,
         icon: Icons.inventory_2_outlined,
-        selected: _cataloguePages.contains(page),
+        selected: coreActive && _cataloguePages.contains(page),
         onTap: busy ? null : widget.onCatalogue,
       ),
       if (role == 'admin' || role == 'manager')
@@ -126,7 +129,7 @@ class _DesktopShellState extends State<DesktopShell> {
           id: 'suppliers',
           label: S.suppliers,
           icon: Icons.local_shipping_outlined,
-          selected: _supplierPages.contains(page),
+          selected: coreActive && _supplierPages.contains(page),
           onTap: busy ? null : widget.onSuppliers,
         ),
       if (user.shop != null && role == 'admin')
@@ -134,7 +137,7 @@ class _DesktopShellState extends State<DesktopShell> {
           id: 'accounts',
           label: S.accounts,
           icon: Icons.account_balance_wallet_outlined,
-          selected: _accountPages.contains(page),
+          selected: coreActive && _accountPages.contains(page),
           onTap: busy ? null : widget.onAccounts,
         ),
       if (kEnableMultiUserUi && role == 'admin')
@@ -142,7 +145,7 @@ class _DesktopShellState extends State<DesktopShell> {
           id: 'users',
           label: S.users,
           icon: Icons.manage_accounts_outlined,
-          selected: page == AccessPage.users,
+          selected: coreActive && page == AccessPage.users,
           onTap: busy ? null : widget.onUsers,
         ),
       ...widget.extraPrimaryItems,
@@ -153,13 +156,14 @@ class _DesktopShellState extends State<DesktopShell> {
     final user = widget.state.user!;
     final busy = widget.state.busy;
     final page = widget.state.page;
+    final coreActive = widget.activeFeatureId == null;
     return [
       if (user.role == 'admin')
         ShellNavItem(
           id: 'backups',
           label: S.backups,
           icon: Icons.backup_outlined,
-          selected: _backupPages.contains(page),
+          selected: coreActive && _backupPages.contains(page),
           onTap: busy ? null : widget.onBackups,
         ),
       ...widget.extraSecondaryItems,
@@ -350,7 +354,9 @@ class _DesktopShellState extends State<DesktopShell> {
                         alignment: Alignment.topLeft,
                         child: ConstrainedBox(
                           constraints: BoxConstraints(
-                            maxWidth: widget.state.page == AccessPage.workspace
+                            maxWidth:
+                                widget.activeFeatureId == null &&
+                                    widget.state.page == AccessPage.workspace
                                 ? 720
                                 : 1080,
                           ),
