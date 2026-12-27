@@ -23,6 +23,8 @@ import 'cleanup_review_view.dart';
 import 'restore_view.dart';
 import 'features/receiving/receiving_repository.dart';
 import 'features/receiving/receiving_view.dart';
+import 'features/sales/sales_repository.dart';
+import 'features/sales/sales_view.dart';
 import 'features/supplier_payments/supplier_payments_repository.dart';
 import 'features/supplier_payments/supplier_payments_view.dart';
 import 'features/shell/desktop_shell.dart';
@@ -106,6 +108,7 @@ class MunshiApp extends StatefulWidget {
   final AccessCubit access;
   final AppearanceStore? appearance;
   final AppearanceChoice initialAppearance;
+  final SalesRepository? salesRepository;
   final ReceivingRepository? receivingRepository;
   final SupplierPaymentsRepository? supplierPaymentsRepository;
   const MunshiApp({
@@ -113,6 +116,7 @@ class MunshiApp extends StatefulWidget {
     required this.access,
     this.appearance,
     this.initialAppearance = const AppearanceChoice(),
+    this.salesRepository,
     this.receivingRepository,
     this.supplierPaymentsRepository,
   });
@@ -205,16 +209,28 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
               final user = state.user!;
               final isManagerOrAdmin =
                   user.role == 'admin' || user.role == 'manager';
+              final canSell = widget.salesRepository != null;
               final canReceive =
                   widget.receivingRepository != null && isManagerOrAdmin;
               final canPaySuppliers =
                   widget.supplierPaymentsRepository != null && isManagerOrAdmin;
               final activeFeature = switch (_activeFeature) {
+                'sales' when canSell => 'sales',
                 'receiving' when canReceive => 'receiving',
                 'supplier_payments' when canPaySuppliers => 'supplier_payments',
                 _ => null,
               };
               final extraItems = <ShellNavItem>[
+                if (canSell)
+                  ShellNavItem(
+                    id: 'sales',
+                    label: S.salesTitle,
+                    icon: Icons.point_of_sale_outlined,
+                    selected: activeFeature == 'sales',
+                    onTap: state.busy
+                        ? null
+                        : () => setState(() => _activeFeature = 'sales'),
+                  ),
                 if (canReceive)
                   ShellNavItem(
                     id: 'receiving',
@@ -262,6 +278,13 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                 activeFeatureId: activeFeature,
                 statusStrip: _StatusStrip(state: state),
                 child: switch (activeFeature) {
+                  'sales' => SalesView(
+                    key: ValueKey(
+                      'sales-${widget.access.privacyGeneration}-${user.id}',
+                    ),
+                    repository: widget.salesRepository!,
+                    actorId: user.id,
+                  ),
                   'receiving' => ReceivingView(
                     key: ValueKey(
                       'receiving-${widget.access.privacyGeneration}-${user.id}',
