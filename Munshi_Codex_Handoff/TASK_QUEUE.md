@@ -5,7 +5,7 @@ Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Done | `[!]` Blocked
 ## Phase A — Hygiene & Baseline
 - [x] **T01: Remove stale golden failure diffs** — Delete the 136 stale PNGs under `apps/munshi_windows/test/failures/` and ensure `test/failures/` is in `.gitignore`. Do NOT touch `test/goldens/`.
 - [x] **T02: Monorepo analyzer & lockfile alignment** — Copy strict `analysis_options.yaml` rules to `packages/pos_core/` and `packages/pos_data/`. Run `dart pub get` / `flutter pub get` across all 3 packages and verify `analyze` passes.
-- [ ] **T03: Parameterize Windows check script** — Update `tools/check_windows.ps1` to support `MUNSHI_DART` / Flutter path environment overrides (matching `tools/check.ps1`) instead of hardcoded `C:\src\flutter\bin\...`.
+- [x] **T03: Parameterize Windows check script** — Update `tools/check_windows.ps1` to support `MUNSHI_DART` / Flutter path environment overrides (matching `tools/check.ps1`) instead of hardcoded `C:\src\flutter\bin\...`.
 
 ## Phase B — Owner Mode & Desktop Shell
 - [ ] **T04: Single-User Owner Mode flag (UI only)** — Add `kEnableMultiUserUi = false` in `apps/munshi_windows`. Hide *User Management* from navigation when `false`. Do NOT alter `008_authentication.sql`, `auth_users`, or `user_management.dart`. Keep stamping active Owner `user_id` into audit/approval columns.
@@ -27,4 +27,4 @@ Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Done | `[!]` Blocked
 - [ ] **T14: Core Daily Reports & Statements (S80–S87)** — Create `apps/munshi_windows/lib/features/reports/` reading from existing SQLite reconciliation views.
 
 ## Last Session Notes
-- **2026-12-27:** Pre-handoff decisions locked in `DECISIONS.md`. T01 complete. T02 complete (strict `analysis_options.yaml` added across `pos_core`/`pos_data`, lockfiles aligned via `pub get`, `dart analyze`/`flutter analyze --no-pub` pass with 0 issues across all 3 packages, and targeted domain/SQLite suites pass). Ready for T03.
+- **2026-12-27:** Phase A (`T01`–`T03`) complete: stale golden failure diffs removed and ignored, strict `analysis_options.yaml` aligned across all 3 packages with 0 analyze issues, and `tools/check_windows.ps1` parameterized for `MUNSHI_FLUTTER`/`MUNSHI_DART`/`PATH`. Ready for Phase B (`T04`).
