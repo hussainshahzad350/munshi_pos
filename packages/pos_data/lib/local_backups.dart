@@ -216,7 +216,7 @@ class LocalBackups {
       if (record['state'] == 'verified') {
         if (record['sha256'] != manifest.databaseSha256)
           throw StateError('Verified snapshot changed');
-        return _status(db);
+        return await _status(db);
       }
       fault?.call(LocalBackupBoundary.snapshotSaved);
       await _testRestore(snapshot, manifest, actor);
@@ -233,7 +233,7 @@ class LocalBackups {
       };
       await _write(receipt, record);
       fault?.call(LocalBackupBoundary.resultSaved);
-      return _status(db);
+      return await _status(db);
     } catch (_) {
       // A lost response after the durable success must not erase that result.
       if (record['state'] != 'verified')

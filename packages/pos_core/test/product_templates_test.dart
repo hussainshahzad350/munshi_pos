@@ -1,3 +1,4 @@
+import 'dart:io';
 import '../lib/product_templates.dart';
 
 int checks = 0;
@@ -48,7 +49,7 @@ void main() {
   rejects(() => ProductTemplate.find('invented', 1));
   rejects(() => ProductTemplate.find('sealed-item', 2));
   rejects(() => ProductIdentityDraft('Draft', 'bag'));
-  print(
+  stdout.writeln(
     'PASS: $checks product-template domain assertions; measurement suggestions and edited drafts only, no database effects.',
   );
 }

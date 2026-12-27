@@ -1,3 +1,4 @@
+import 'dart:io';
 import '../lib/exact.dart';
 import '../lib/saved_price.dart';
 
@@ -46,7 +47,7 @@ void main() {
   equal(formatMoney(26550), '265.50');
   equal(money('265.50'), 26550);
   rejects(() => money('265.501'));
-  print(
+  stdout.writeln(
     'PASS: $checks saved-price exact arithmetic assertions; no persisted posting claimed.',
   );
 }

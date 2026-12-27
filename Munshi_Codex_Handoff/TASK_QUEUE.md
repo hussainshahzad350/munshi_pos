@@ -4,7 +4,7 @@ Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Done | `[!]` Blocked
 
 ## Phase A — Hygiene & Baseline
 - [x] **T01: Remove stale golden failure diffs** — Delete the 136 stale PNGs under `apps/munshi_windows/test/failures/` and ensure `test/failures/` is in `.gitignore`. Do NOT touch `test/goldens/`.
-- [ ] **T02: Monorepo analyzer & lockfile alignment** — Copy strict `analysis_options.yaml` rules to `packages/pos_core/` and `packages/pos_data/`. Run `dart pub get` / `flutter pub get` across all 3 packages and verify `analyze` passes.
+- [x] **T02: Monorepo analyzer & lockfile alignment** — Copy strict `analysis_options.yaml` rules to `packages/pos_core/` and `packages/pos_data/`. Run `dart pub get` / `flutter pub get` across all 3 packages and verify `analyze` passes.
 - [ ] **T03: Parameterize Windows check script** — Update `tools/check_windows.ps1` to support `MUNSHI_DART` / Flutter path environment overrides (matching `tools/check.ps1`) instead of hardcoded `C:\src\flutter\bin\...`.
 
 ## Phase B — Owner Mode & Desktop Shell
@@ -27,4 +27,4 @@ Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Done | `[!]` Blocked
 - [ ] **T14: Core Daily Reports & Statements (S80–S87)** — Create `apps/munshi_windows/lib/features/reports/` reading from existing SQLite reconciliation views.
 
 ## Last Session Notes
-- **2026-12-27:** Pre-handoff decisions locked in `DECISIONS.md`. T01 complete (removed 136 stale PNGs under `apps/munshi_windows/test/failures/`, added `test/failures/` to `.gitignore`; 65 golden masters untouched). Ready for T02.
+- **2026-12-27:** Pre-handoff decisions locked in `DECISIONS.md`. T01 complete. T02 complete (strict `analysis_options.yaml` added across `pos_core`/`pos_data`, lockfiles aligned via `pub get`, `dart analyze`/`flutter analyze --no-pub` pass with 0 issues across all 3 packages, and targeted domain/SQLite suites pass). Ready for T03.

@@ -17,21 +17,26 @@ void main() {
       ).settlementCost,
   ];
   equal(receiptFragments, [33, 34, 33]);
-  final fixture = jsonDecode(
-    File(
-      '../../Munshi_Codex_Handoff/fixtures/reference_cases.json',
-    ).readAsStringSync(),
-  );
-  final partial = fixture['partial_payment'];
+  final fixture =
+      jsonDecode(
+            File(
+              '../../Munshi_Codex_Handoff/fixtures/reference_cases.json',
+            ).readAsStringSync(),
+          )
+          as Map<String, dynamic>;
+  final partial = fixture['partial_payment'] as Map<String, dynamic>;
   equal(
-    settleDues(partial['bill_paisa'], partial['received_paisa']).remainingDues,
+    settleDues(
+      partial['bill_paisa'] as int,
+      partial['received_paisa'] as int,
+    ).remainingDues,
     partial['expected_dues_paisa'],
   );
-  final cash = fixture['cash_excess'];
+  final cash = fixture['cash_excess'] as Map<String, dynamic>;
   final result = cashReceipt(
-    cash['dues_paisa'],
-    cash['tender_paisa'],
-    cash['actual_change_paisa'],
+    cash['dues_paisa'] as int,
+    cash['tender_paisa'] as int,
+    cash['actual_change_paisa'] as int,
   );
   equal(result.retained, cash['expected_retained_paisa']);
   equal(result.refundDue, cash['expected_refund_due_paisa']);
@@ -40,51 +45,57 @@ void main() {
     cashReceipt(500000, 600000, 0).refundDue,
     100000,
   ); // unreturned excess is obligation
-  final electronic = fixture['electronic_excess'];
+  final electronic = fixture['electronic_excess'] as Map<String, dynamic>;
   equal(
     settleDues(
-      electronic['dues_paisa'],
-      electronic['received_paisa'],
+      electronic['dues_paisa'] as int,
+      electronic['received_paisa'] as int,
     ).refundDue,
     electronic['expected_refund_due_paisa'],
   );
-  final returned = fixture['return'];
-  equal(
-    settleDues(returned['dues_paisa'], returned['return_paisa']).refundDue,
-    returned['expected_refund_due_paisa'],
-  );
-  final advance = fixture['supplier_advance'];
-  equal(
-    advance['accepted_paisa'] - advance['advance_paisa'],
-    advance['expected_payable_paisa'],
-  );
-  final waiver = fixture['waiver'];
+  final returned = fixture['return'] as Map<String, dynamic>;
   equal(
     settleDues(
-      settleDues(waiver['dues_paisa'], waiver['received_paisa']).remainingDues,
-      waiver['waived_paisa'],
+      returned['dues_paisa'] as int,
+      returned['return_paisa'] as int,
+    ).refundDue,
+    returned['expected_refund_due_paisa'],
+  );
+  final advance = fixture['supplier_advance'] as Map<String, dynamic>;
+  equal(
+    (advance['accepted_paisa'] as int) - (advance['advance_paisa'] as int),
+    advance['expected_payable_paisa'],
+  );
+  final waiver = fixture['waiver'] as Map<String, dynamic>;
+  equal(
+    settleDues(
+      settleDues(
+        waiver['dues_paisa'] as int,
+        waiver['received_paisa'] as int,
+      ).remainingDues,
+      waiver['waived_paisa'] as int,
     ).remainingDues,
     waiver['expected_dues_paisa'],
   );
-  final transfer = fixture['transfer_fee'];
+  final transfer = fixture['transfer_fee'] as Map<String, dynamic>;
   final movement = completedTransfer(
-    transfer['transfer_paisa'],
-    transfer['fee_paisa'],
+    transfer['transfer_paisa'] as int,
+    transfer['fee_paisa'] as int,
   );
   equal(
-    transfer['source_before_paisa'] + movement.sourceDelta,
+    (transfer['source_before_paisa'] as int) + movement.sourceDelta,
     transfer['expected_source_paisa'],
   );
   equal(
-    transfer['destination_before_paisa'] + movement.destinationDelta,
+    (transfer['destination_before_paisa'] as int) + movement.destinationDelta,
     transfer['expected_destination_paisa'],
   );
-  final sr = fixture['supplier_return_variance'];
+  final sr = fixture['supplier_return_variance'] as Map<String, dynamic>;
   final removal = supplierReturn(
     1,
-    sr['inventory_value_before_paisa'],
+    sr['inventory_value_before_paisa'] as int,
     1,
-    sr['credit_paisa'],
+    sr['credit_paisa'] as int,
   );
   equal(removal.removedCost, sr['expected_removed_value_paisa']);
   equal(removal.varianceLoss, sr['expected_variance_loss_paisa']);
@@ -150,12 +161,14 @@ void main() {
   rejects(() => cashReceipt(100, 100, 101));
   rejects(() => settleDues(-1, 1));
   // Entire worked-day domain state; no expected value is used as a posting input.
-  final day = jsonDecode(
-    File(
-      '../../Munshi_Codex_Handoff/fixtures/shop_day.json',
-    ).readAsStringSync(),
-  );
-  final state = Map<String, int>.from(day['starting_state']);
+  final day =
+      jsonDecode(
+            File(
+              '../../Munshi_Codex_Handoff/fixtures/shop_day.json',
+            ).readAsStringSync(),
+          )
+          as Map<String, dynamic>;
+  final state = Map<String, int>.from(day['starting_state'] as Map);
   var sales = 0,
       cogs = 0,
       loss = 0,
@@ -163,7 +176,8 @@ void main() {
       variance = 0,
       soldQty = 0,
       soldCost = 0;
-  for (final event in day['events']) {
+  for (final rawEvent in day['events'] as List<dynamic>) {
+    final event = rawEvent as Map<String, dynamic>;
     int n(String key) => event[key] as int;
     switch (event['type']) {
       case 'supplier_payment':

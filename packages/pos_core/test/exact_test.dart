@@ -85,22 +85,26 @@ void main() {
     f['supplier_return_variance']['expected_removed_value_paisa'],
   );
   // Shop-day valuation checkpoints execute production primitives, independent expected JSON.
-  final day = jsonDecode(
-    File(
-      '../../Munshi_Codex_Handoff/fixtures/shop_day.json',
-    ).readAsStringSync(),
-  );
-  var q = day['starting_state']['stock_qty_g'] as int;
-  var v = day['starting_state']['stock_value_paisa'] as int;
+  final day =
+      jsonDecode(
+            File(
+              '../../Munshi_Codex_Handoff/fixtures/shop_day.json',
+            ).readAsStringSync(),
+          )
+          as Map<String, dynamic>;
+  final startingState = day['starting_state'] as Map<String, dynamic>;
+  var q = startingState['stock_qty_g'] as int;
+  var v = startingState['stock_value_paisa'] as int;
   var originalCost = 0;
   var originalQty = 0;
-  for (final event in day['events']) {
+  for (final rawEvent in day['events'] as List<dynamic>) {
+    final event = rawEvent as Map<String, dynamic>;
     switch (event['type']) {
       case 'receipt':
         q += event['qty_g'] as int;
         v += event['cost_paisa'] as int;
       case 'sale':
-        originalQty = event['qty_g'];
+        originalQty = event['qty_g'] as int;
         originalCost = removalCost(q, v, originalQty);
         equal(originalCost, event['expected_cogs_paisa']);
         q -= originalQty;
@@ -110,19 +114,20 @@ void main() {
           originalCost,
           originalQty,
           0,
-          event['qty_g'],
+          event['qty_g'] as int,
         );
         equal(restored, event['original_cogs_paisa']);
         q += event['qty_g'] as int;
         v += restored;
       case 'stock_loss':
-        final cost = removalCost(q, v, event['qty_g']);
+        final cost = removalCost(q, v, event['qty_g'] as int);
         equal(cost, event['expected_loss_paisa']);
         q -= event['qty_g'] as int;
         v -= cost;
     }
-    equal(q, event['expected']['stock_qty_g']);
-    equal(v, event['expected']['stock_value_paisa']);
+    final expected = event['expected'] as Map<String, dynamic>;
+    equal(q, expected['stock_qty_g']);
+    equal(v, expected['stock_value_paisa']);
   }
   stdout.writeln(
     'PASS $checks domain assertions; stock checkpoints only, not full shop-day postings',

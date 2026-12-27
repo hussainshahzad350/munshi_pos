@@ -17,7 +17,7 @@ class CleanupPlan {
   CleanupPlan._(Map<String, dynamic> value)
     : data = Map.unmodifiable({
         ...value,
-        'targets': List.unmodifiable(
+        'targets': List<Map<String, dynamic>>.unmodifiable(
           (value['targets'] as List).map(
             (e) => Map<String, dynamic>.unmodifiable(e as Map),
           ),

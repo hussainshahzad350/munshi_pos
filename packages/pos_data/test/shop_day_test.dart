@@ -106,26 +106,27 @@ Future<void> main() async {
     await db.customStatement(
       "INSERT INTO money_accounts VALUES ('cash','Cash drawer','cash',1),('wallet','JazzCash - Shop','wallet',1)",
     );
+    final startingState = fixture['starting_state'] as Map<String, dynamic>;
     await writer.openingStock(
       requestId: 'opening-stock',
       actor: 'manager',
       date: '2026-10-28',
       productId: 'rice',
-      quantityBase: fixture['starting_state']['stock_qty_g'],
-      valuePaisa: fixture['starting_state']['stock_value_paisa'],
+      quantityBase: startingState['stock_qty_g'] as int,
+      valuePaisa: startingState['stock_value_paisa'] as int,
     );
     await writer.accountOpening(
       requestId: 'opening-cash',
       actor: 'manager',
       date: '2026-10-28',
       accountId: 'cash',
-      amountPaisa: fixture['starting_state']['cash_paisa'],
+      amountPaisa: startingState['cash_paisa'] as int,
     );
     await CustomerOpeningWriter(db, (_, _, _) async {}).post(
       requestId: 'opening-customer',
       actorId: 'manager',
       customerId: 'c',
-      amountPaisa: fixture['starting_state']['customer_dues_paisa'],
+      amountPaisa: startingState['customer_dues_paisa'] as int,
       effectiveDate: '2026-10-28',
       note: 'Synthetic cutover',
     );
@@ -145,11 +146,9 @@ Future<void> main() async {
       quantityBase: 20000,
       totalCostPaisa: 560000,
     );
-    await compare(
-      Map<String, dynamic>.from(fixture['starting_state']),
-      'Opening',
-    );
-    for (final event in fixture['events']) {
+    await compare(Map<String, dynamic>.from(startingState), 'Opening');
+    for (final rawEvent in fixture['events'] as List<dynamic>) {
+      final event = rawEvent as Map<String, dynamic>;
       final key = event['id'] as String, type = event['type'] as String;
       int v(String field) => event[field] as int;
       Future<String> post() => switch (type) {
@@ -319,7 +318,7 @@ Future<void> main() async {
       writer = PositiveStockWriter(db, authority);
       final id = await post();
       equal(await post(), id, '$key idempotent restart retry');
-      await compare(Map<String, dynamic>.from(event['expected']), key);
+      await compare(Map<String, dynamic>.from(event['expected'] as Map), key);
       for (final view in [
         'stock_reconciliation',
         'sale_reconciliation',
