@@ -8,7 +8,7 @@ Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Done | `[!]` Blocked
 - [x] **T03: Parameterize Windows check script** — Update `tools/check_windows.ps1` to support `MUNSHI_DART` / Flutter path environment overrides (matching `tools/check.ps1`) instead of hardcoded `C:\src\flutter\bin\...`.
 
 ## Phase B — Owner Mode & Desktop Shell
-- [ ] **T04: Single-User Owner Mode flag (UI only)** — Add `kEnableMultiUserUi = false` in `apps/munshi_windows`. Hide *User Management* from navigation when `false`. Do NOT alter `008_authentication.sql`, `auth_users`, or `user_management.dart`. Keep stamping active Owner `user_id` into audit/approval columns.
+- [x] **T04: Single-User Owner Mode flag (UI only)** — Add `kEnableMultiUserUi = false` in `apps/munshi_windows`. Hide *User Management* from navigation when `false`. Do NOT alter `008_authentication.sql`, `auth_users`, or `user_management.dart`. Keep stamping active Owner `user_id` into audit/approval columns.
 - [ ] **T05: Desktop navigation shell scaffold** — Replace the centered button stack in `_Workspace` (`app.dart`) with a persistent Windows desktop shell: top status strip, left sidebar navigation, and main content area. Wire existing working screens into the sidebar without rewriting their internal logic.
 
 ## Phase C — Finish M2 (Inventory & Purchasing)
@@ -27,4 +27,4 @@ Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Done | `[!]` Blocked
 - [ ] **T14: Core Daily Reports & Statements (S80–S87)** — Create `apps/munshi_windows/lib/features/reports/` reading from existing SQLite reconciliation views.
 
 ## Last Session Notes
-- **2026-12-27:** Phase A (`T01`–`T03`) complete: stale golden failure diffs removed and ignored, strict `analysis_options.yaml` aligned across all 3 packages with 0 analyze issues, and `tools/check_windows.ps1` parameterized for `MUNSHI_FLUTTER`/`MUNSHI_DART`/`PATH`. Ready for Phase B (`T04`).
+- **2026-12-27:** Phase A (`T01`–`T03`) complete. T04 complete (`kEnableMultiUserUi = false` added in `apps/munshi_windows/lib/feature_flags.dart`, *User Management* hidden from navigation, backend auth/audit untouched). Ready for T05.
