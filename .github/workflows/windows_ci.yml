@@ -142,7 +142,20 @@ jobs:
         run: python Munshi_Codex_Handoff/tools/validate_handoff.py
 
       - name: Warm up pinned sqlite3.dll native asset for crash-worker suites
-        run: ./tools/check.ps1 -Only @('m0_drift')
+        run: |
+          ./tools/check.ps1 -Only @('m0_drift')
+          $target = "packages/pos_data/.dart_tool/lib/sqlite3.dll"
+          if (-not (Test-Path -LiteralPath $target)) {
+            $found = Get-ChildItem -Path "packages/pos_data/.dart_tool" -Recurse -Filter "sqlite3*.dll" |
+              Sort-Object LastWriteTime -Descending |
+              Select-Object -First 1
+            if (-not $found) {
+              throw "Hook-built sqlite3.dll not found under packages/pos_data/.dart_tool"
+            }
+            New-Item -ItemType Directory -Force -Path "packages/pos_data/.dart_tool/lib" | Out-Null
+            Copy-Item -LiteralPath $found.FullName -Destination $target -Force
+            Write-Host "Staged sqlite3.dll from $($found.FullName) -> $target"
+          }
 
       - name: Run tools/check.ps1
         run: ./tools/check.ps1
