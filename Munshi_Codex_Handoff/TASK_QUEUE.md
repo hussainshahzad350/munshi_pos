@@ -26,5 +26,9 @@ Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Done | `[!]` Blocked
 - [x] **T13: Cash Shifts, Close & Paid Expenses UI (S70–S79)** — Create `apps/munshi_windows/lib/features/shifts/` over existing shift/close/expense tables (including E-03 separate freight expense entry).
 - [x] **T14: Core Daily Reports & Statements (S80–S87)** — Create `apps/munshi_windows/lib/features/reports/` reading from existing SQLite reconciliation views.
 
+## Phase F — Hardening & Backup/Restore
+- [x] **T15: Offline SQLite Backup, Restore & Integrity Verification** — Create `apps/munshi_windows/lib/features/backup/` (`backup_repository.dart`, `backup_cubit.dart`, `backup_view.dart`) reusing `ApplicationDatabase` (`VACUUM INTO` hot snapshots + `swapDatabaseFile` close/swap/reopen with rollback) and `packages/pos_data/lib/backup_inspection.dart`. Includes deterministic timestamped backups with `.sha256.json` sidecar manifests, `PRAGMA integrity_check`/`foreign_key_check`/reconciliation view verification, pre-restore safety snapshot + confirmation dialog, `audit_events` logging (`backup_created`/`backup_restored`), Owner Mode `nav-backup` sidebar entry, and `backup_feature_test.dart`.
+
 ## Last Session Notes
+- **2026-12-31:** Phase F (`T15`) complete: Offline SQLite Backup, Restore & Integrity Verification (`features/backup/`) with `VACUUM INTO` snapshots, `.sha256.json` manifests, integrity & reconciliation checks, atomic restore with pre-restore safety snapshot and rollback, `audit_events` tracking, and `backup_feature_test.dart`.
 - **2026-12-31:** Phase E (`T13`–`T14`) complete: Cash Shifts, Close & Paid Expenses UI with E-03 separate freight entry (`features/shifts/`), and read-only Core Daily Reports & Statements (`features/reports/`) reading from canonical SQLite reporting & reconciliation views (0 mismatches). Paused after `T14` merge for Phase E Completion Report & Owner inspection.

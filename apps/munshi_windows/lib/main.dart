@@ -6,6 +6,7 @@ import 'package:pos_data/application_database.dart';
 import 'access_cubit.dart';
 import 'access_repository.dart';
 import 'app.dart';
+import 'features/backup/backup_repository.dart';
 import 'features/customers/customers_repository.dart';
 import 'features/receiving/receiving_repository.dart';
 import 'features/reports/reports_repository.dart';
@@ -54,6 +55,7 @@ Future<void> main(List<String> arguments) async {
         supplierPaymentsRepository: SqliteSupplierPaymentsRepository(owner),
         shiftsRepository: SqliteShiftsRepository(owner),
         reportsRepository: SqliteReportsRepository(owner),
+        backupRepository: SqliteBackupRepository(owner),
       ),
     );
   } catch (_) {
