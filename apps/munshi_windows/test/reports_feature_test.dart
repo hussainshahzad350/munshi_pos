@@ -133,15 +133,16 @@ void main() {
     'SqliteReportsRepository reads recorded_earnings, daily activity, balances, audit log, and all 17 reconciliation views with 0 mismatches',
     () async {
       final dir = await Directory.systemTemp.createTemp('munshi_t14_test_');
-      addTearDown(() async {
-        if (dir.existsSync()) await dir.delete(recursive: true);
-      });
       final migrations = await bundledMigrations();
       final appDb = ApplicationDatabase(
         dir,
         migrations,
         restoreAuthority: (_) async => throw StateError('No restore'),
       );
+      addTearDown(() async {
+        await appDb.dispose();
+        if (dir.existsSync()) await dir.delete(recursive: true);
+      });
       await appDb.start();
 
       const ownerId = 'owner-1';
