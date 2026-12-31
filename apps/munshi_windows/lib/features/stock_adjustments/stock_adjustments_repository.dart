@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:pos_data/application_database.dart';
+import 'package:pos_data/authentication.dart';
 import 'package:pos_data/database.dart';
 import 'package:pos_data/positive_stock.dart';
 
@@ -66,7 +67,7 @@ class StockAdjustmentsSnapshot {
 /// Feature-scoped repository contract for physical stock-count adjustments
 /// and supplier return/claim write-offs (T18).
 abstract interface class StockAdjustmentsRepository {
-  Future<StockAdjustmentsSnapshot> loadSnapshot();
+  Future<StockAdjustmentsSnapshot> loadSnapshot({required String actorId});
 
   Future<String> postCountShortage({
     required String actorId,
@@ -97,8 +98,10 @@ class SqliteStockAdjustmentsRepository implements StockAdjustmentsRepository {
       '${prefix}_${DateTime.now().toUtc().microsecondsSinceEpoch}_${++_seq}';
 
   @override
-  Future<StockAdjustmentsSnapshot> loadSnapshot() => owner.use((db) async {
-    final prodRows = await db
+  Future<StockAdjustmentsSnapshot> loadSnapshot({required String actorId}) =>
+      owner.use((db) async {
+        await _verifyActor(db, actorId);
+        final prodRows = await db
         .customSelect(
           'SELECT p.id, p.name, p.base_unit, '
           'coalesce(b.quantity_base, 0) AS qty, '
@@ -171,7 +174,14 @@ class SqliteStockAdjustmentsRepository implements StockAdjustmentsRepository {
   Future<void> _verifyActor(MunshiDatabase db, String actorId) async {
     final trimmed = actorId.trim();
     if (trimmed.isEmpty) {
-      throw StateError('Active Manager or Owner identity is required.');
+      throw AuthenticationFailure();
+    }
+    final total = (await db
+            .customSelect('SELECT count(*) AS n FROM auth_users')
+            .getSingle())
+        .read<int>('n');
+    if (total == 0) {
+      throw AuthenticationFailure();
     }
     final rows = await db
         .customSelect(
@@ -179,16 +189,14 @@ class SqliteStockAdjustmentsRepository implements StockAdjustmentsRepository {
           variables: [Variable<String>(trimmed)],
         )
         .get();
-    if (rows.isEmpty) {
-      throw StateError('Unauthorized stock adjustment actor: user not found.');
+    if (rows.length != 1) {
+      throw AuthenticationFailure();
     }
     final row = rows.single;
     final role = row.read<String>('role');
     final active = row.read<int>('active') == 1;
     if (!active || (role != 'admin' && role != 'manager')) {
-      throw StateError(
-        'Only an active Owner (admin) or Manager may post stock adjustments.',
-      );
+      throw AuthenticationFailure();
     }
   }
 

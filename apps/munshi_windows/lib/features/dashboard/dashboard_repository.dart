@@ -1,5 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:pos_data/application_database.dart';
+import 'package:pos_data/authentication.dart';
+import 'package:pos_data/database.dart';
 
 /// Read-only Shop Dashboard (S05) summary snapshot.
 class ShopDashboardSnapshot {
@@ -30,7 +32,10 @@ class ShopDashboardSnapshot {
 
 /// Strictly read-only repository contract for the Shop Dashboard (S05).
 abstract interface class DashboardRepository {
-  Future<ShopDashboardSnapshot> loadSummary({required String date});
+  Future<ShopDashboardSnapshot> loadSummary({
+    required String date,
+    required String actorId,
+  });
 }
 
 class SqliteDashboardRepository implements DashboardRepository {
@@ -39,9 +44,32 @@ class SqliteDashboardRepository implements DashboardRepository {
 
   SqliteDashboardRepository(this.owner, {this.lowStockThreshold = 5});
 
+  Future<void> _verifyActor(MunshiDatabase db, String actorId) async {
+    final trimmed = actorId.trim();
+    if (trimmed.isEmpty) throw AuthenticationFailure();
+    final total = (await db
+            .customSelect('SELECT count(*) AS n FROM auth_users')
+            .getSingle())
+        .read<int>('n');
+    if (total == 0) throw AuthenticationFailure();
+    final rows = await db
+        .customSelect(
+          'SELECT active FROM auth_users WHERE id=?',
+          variables: [Variable<String>(trimmed)],
+        )
+        .get();
+    if (rows.length != 1 || rows.single.read<int>('active') != 1) {
+      throw AuthenticationFailure();
+    }
+  }
+
   @override
-  Future<ShopDashboardSnapshot> loadSummary({required String date}) =>
+  Future<ShopDashboardSnapshot> loadSummary({
+    required String date,
+    required String actorId,
+  }) =>
       owner.use((db) async {
+        await _verifyActor(db, actorId);
         final datePrefix = '$date%';
 
         final salesRow = await db

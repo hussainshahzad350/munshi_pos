@@ -9,6 +9,7 @@ import 'package:munshi_pos/features/backup/backup_repository.dart';
 import 'package:munshi_pos/features/dashboard/dashboard_repository.dart';
 import 'package:munshi_pos/strings.dart';
 import 'package:pos_data/application_database.dart';
+import 'package:pos_data/authentication.dart';
 import 'package:pos_data/shop_setup.dart';
 
 import 'access_widget_test.dart' show UiRepository;
@@ -20,19 +21,21 @@ Future<List<String>> _loadMigrations() async => [
 
 class _FakeDashboardRepository implements DashboardRepository {
   @override
-  Future<ShopDashboardSnapshot> loadSummary({required String date}) async =>
-      ShopDashboardSnapshot(
-        date: date,
-        todaySalesCount: 4,
-        todaySalesTotalPaisa: 245000,
-        openShiftsCount: 1,
-        totalCashAndBankPaisa: 510000,
-        openUdhaarTotalPaisa: 85000,
-        udhaarCustomerCount: 2,
-        lowStockCount: 3,
-        lastBackupAtUtc: '2026-12-31T08:30:00.000Z',
-        stockReconciliationMismatches: 0,
-      );
+  Future<ShopDashboardSnapshot> loadSummary({
+    required String date,
+    required String actorId,
+  }) async => ShopDashboardSnapshot(
+    date: date,
+    todaySalesCount: 4,
+    todaySalesTotalPaisa: 245000,
+    openShiftsCount: 1,
+    totalCashAndBankPaisa: 510000,
+    openUdhaarTotalPaisa: 85000,
+    udhaarCustomerCount: 2,
+    lowStockCount: 3,
+    lastBackupAtUtc: '2026-12-31T08:30:00.000Z',
+    stockReconciliationMismatches: 0,
+  );
 }
 
 void main() {
@@ -85,6 +88,14 @@ void main() {
       );
       await owner.start();
       try {
+        final dashRepo = SqliteDashboardRepository(owner);
+
+        // T24 (P1-5): Fails closed when auth_users is empty.
+        await expectLater(
+          () => dashRepo.loadSummary(date: '2026-12-31', actorId: 'owner-1'),
+          throwsA(isA<AuthenticationFailure>()),
+        );
+
         await owner.use(
           (db) => db.customStatement(
             "INSERT INTO auth_users "
@@ -93,6 +104,22 @@ void main() {
             ['0' * 32, 'a' * 64],
           ),
         );
+        await owner.use(
+          (db) => db.customStatement(
+            "INSERT INTO auth_users "
+            "(id, username, display_name, role, active, credential_revision, algorithm, salt, verifier) "
+            "VALUES ('inactive-1', 'inactive-1', 'Old', 'admin', 0, 1, 'argon2id-v19-m19456-t2-p1-l32', ?, ?)",
+            ['0' * 32, 'b' * 64],
+          ),
+        );
+
+        for (final bad in ['', '  ', 'ghost', 'inactive-1']) {
+          await expectLater(
+            () => dashRepo.loadSummary(date: '2026-12-31', actorId: bad),
+            throwsA(isA<AuthenticationFailure>()),
+          );
+        }
+
         final backupRepo = SqliteBackupRepository(
           owner,
           clock: () => DateTime.utc(2026, 12, 31, 9, 45, 0),
@@ -103,8 +130,10 @@ void main() {
           actorId: 'owner-1',
         );
 
-        final dashRepo = SqliteDashboardRepository(owner);
-        final snap = await dashRepo.loadSummary(date: '2026-12-31');
+        final snap = await dashRepo.loadSummary(
+          date: '2026-12-31',
+          actorId: 'owner-1',
+        );
 
         expect(snap.todaySalesCount, 0);
         expect(snap.openShiftsCount, 0);

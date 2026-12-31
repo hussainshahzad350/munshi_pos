@@ -9,6 +9,7 @@ import 'dashboard_repository.dart';
 /// Read-only Shop Dashboard (S05) landing overview.
 class DashboardView extends StatefulWidget {
   final DashboardRepository repository;
+  final String actorId;
   final String? initialDate;
   final VoidCallback? onOpenSales;
   final VoidCallback? onOpenCustomers;
@@ -18,6 +19,7 @@ class DashboardView extends StatefulWidget {
   const DashboardView({
     super.key,
     required this.repository,
+    required this.actorId,
     this.initialDate,
     this.onOpenSales,
     this.onOpenCustomers,
@@ -37,6 +39,7 @@ class _DashboardViewState extends State<DashboardView> {
     super.initState();
     _cubit = DashboardCubit(
       widget.repository,
+      actorId: widget.actorId,
       todayIso: widget.initialDate != null
           ? () => widget.initialDate!
           : null,

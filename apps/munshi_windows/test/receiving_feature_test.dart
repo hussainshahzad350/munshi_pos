@@ -286,4 +286,68 @@ void main() {
       }
     },
   );
+
+  test(
+    'T24 (P1-5) SqliteReceivingRepository read endpoints fail closed on empty auth_users, blank, unknown, inactive, and cashier actors',
+    () async {
+      final root = Directory.systemTemp.createTempSync('munshi_recv_auth_t24_');
+      try {
+        final sql = [
+          for (final name in migrationNames)
+            File('../../packages/pos_data/sql/$name').readAsStringSync(),
+        ];
+        final owner = ApplicationDatabase(
+          Directory('${root.path}/home'),
+          sql,
+          restoreAuthority: (_) async => throw StateError('Denied'),
+        );
+        try {
+          await owner.start();
+          final repo = SqliteReceivingRepository(owner);
+          await expectLater(
+            () => repo.loadAccounts(actorId: 'owner-1'),
+            throwsA(isA<AuthenticationFailure>()),
+          );
+          await expectLater(
+            () => repo.loadOpenSources(actorId: 'owner-1'),
+            throwsA(isA<AuthenticationFailure>()),
+          );
+
+          await owner.use((db) async {
+            await db.customStatement(
+              "INSERT INTO auth_users (id,username,display_name,role,active,credential_revision,algorithm,salt,verifier) "
+              "VALUES ('admin-1','admin-1','Owner','admin',1,1,'argon2id-v19-m19456-t2-p1-l32',?,?)",
+              ['0' * 32, 'a' * 64],
+            );
+            await db.customStatement(
+              "INSERT INTO auth_users (id,username,display_name,role,active,credential_revision,algorithm,salt,verifier) "
+              "VALUES ('cashier-1','cashier-1','Cashier','cashier',1,1,'argon2id-v19-m19456-t2-p1-l32',?,?)",
+              ['0' * 32, 'b' * 64],
+            );
+            await db.customStatement(
+              "INSERT INTO auth_users (id,username,display_name,role,active,credential_revision,algorithm,salt,verifier) "
+              "VALUES ('inactive-1','inactive-1','Old','admin',0,1,'argon2id-v19-m19456-t2-p1-l32',?,?)",
+              ['0' * 32, 'c' * 64],
+            );
+          });
+
+          for (final bad in ['', '  ', 'ghost', 'cashier-1', 'inactive-1']) {
+            await expectLater(
+              () => repo.loadAccounts(actorId: bad),
+              throwsA(isA<AuthenticationFailure>()),
+            );
+            await expectLater(
+              () => repo.loadOpenSources(actorId: bad),
+              throwsA(isA<AuthenticationFailure>()),
+            );
+          }
+          expect(await repo.loadAccounts(actorId: 'admin-1'), isEmpty);
+        } finally {
+          await owner.dispose();
+        }
+      } finally {
+        root.deleteSync(recursive: true);
+      }
+    },
+  );
 }

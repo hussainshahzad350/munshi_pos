@@ -10,6 +10,7 @@ import 'package:munshi_pos/features/sales/sales_repository.dart';
 import 'package:munshi_pos/features/stock_adjustments/stock_adjustments_repository.dart';
 import 'package:munshi_pos/strings.dart';
 import 'package:pos_data/application_database.dart';
+import 'package:pos_data/authentication.dart';
 import 'package:pos_data/negative_stock.dart';
 import 'package:pos_data/positive_stock.dart';
 import 'package:pos_data/shop_setup.dart';
@@ -25,7 +26,7 @@ class _FakeStockAdjustmentsRepository implements StockAdjustmentsRepository {
   final List<String> calls = [];
 
   @override
-  Future<StockAdjustmentsSnapshot> loadSnapshot() async =>
+  Future<StockAdjustmentsSnapshot> loadSnapshot({required String actorId}) async =>
       const StockAdjustmentsSnapshot(
         products: [
           StockAdjustmentProduct(
@@ -183,8 +184,12 @@ void main() {
 
         final repo = SqliteStockAdjustmentsRepository(owner);
 
-        // Unauthorized / cashier actor must be rejected (P0-5).
+        // Unauthorized / cashier actor must be rejected with AuthenticationFailure (P0-5, P1-5).
         for (final bad in ['', 'ghost', 'cashier-1']) {
+          await expectLater(
+            () => repo.loadSnapshot(actorId: bad),
+            throwsA(isA<AuthenticationFailure>()),
+          );
           await expectLater(
             () => repo.postCountShortage(
               actorId: bad,
@@ -193,7 +198,7 @@ void main() {
               countedQuantityBase: 900,
               note: 'Denied',
             ),
-            throwsA(isA<StateError>()),
+            throwsA(isA<AuthenticationFailure>()),
           );
         }
 
@@ -217,7 +222,7 @@ void main() {
           claimReference: 'CLM-99',
         );
 
-        final snap = await repo.loadSnapshot();
+        final snap = await repo.loadSnapshot(actorId: 'owner-1');
         expect(snap.products.single.quantityBase, 700);
         expect(snap.products.single.valuePaisa, 70000);
         expect(snap.suppliers.single.balancePaisa, -10000);

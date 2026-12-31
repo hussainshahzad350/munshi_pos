@@ -99,7 +99,7 @@ class BackupCubit extends Cubit<BackupState> {
     _working = true;
     emit(state.copyWith(busy: true, busyAction: 'load', clearError: true));
     try {
-      final overview = await repository.loadOverview();
+      final overview = await repository.loadOverview(actorId: actorId);
       final nextDest = state.destinationPath.isEmpty
           ? overview.defaultBackupDirectory
           : state.destinationPath;
@@ -147,7 +147,7 @@ class BackupCubit extends Cubit<BackupState> {
         destinationDirectory: dest,
         actorId: actorId,
       );
-      final overview = await repository.loadOverview();
+      final overview = await repository.loadOverview(actorId: actorId);
       emit(
         state.copyWith(
           busy: false,
@@ -195,7 +195,7 @@ class BackupCubit extends Cubit<BackupState> {
       ),
     );
     try {
-      final report = await repository.verifyLiveDatabase();
+      final report = await repository.verifyLiveDatabase(actorId: actorId);
       emit(
         state.copyWith(
           busy: false,
@@ -240,7 +240,10 @@ class BackupCubit extends Cubit<BackupState> {
       ),
     );
     try {
-      final report = await repository.verifyBackupFile(filePath: path);
+      final report = await repository.verifyBackupFile(
+        filePath: path,
+        actorId: actorId,
+      );
       emit(
         state.copyWith(
           busy: false,
@@ -291,7 +294,7 @@ class BackupCubit extends Cubit<BackupState> {
         backupFilePath: path,
         actorId: actorId,
       );
-      final overview = await repository.loadOverview();
+      final overview = await repository.loadOverview(actorId: actorId);
       emit(
         state.copyWith(
           busy: false,

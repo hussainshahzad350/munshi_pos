@@ -245,6 +245,39 @@ void main() {
                 .getSingle();
             expect(audit.read<String>('actor_id'), 'owner-1');
           });
+
+          // T24 (P1-15): Stale draft exceeding live remaining balance (200000)
+          // must fail atomically inside the transaction with zero partial rows.
+          final countsBefore = await owner.use((db) async => (
+            docs: (await db.customSelect('SELECT count(*) n FROM documents').getSingle()).read<int>('n'),
+            money: (await db.customSelect('SELECT count(*) n FROM money_events').getSingle()).read<int>('n'),
+            parties: (await db.customSelect('SELECT count(*) n FROM party_entries').getSingle()).read<int>('n'),
+          ));
+          await expectLater(
+            () => repo.postPayment(
+              SupplierPaymentDraft(
+                requestId: 'suppay-stale-0002',
+                supplierId: 'sup-1',
+                supplierName: 'Mills',
+                supplierBalanceBeforePaisa: -50000,
+                accountId: 'cash',
+                accountName: 'Cash drawer',
+                accountKind: 'cash',
+                accountBalanceBeforePaisa: 500000, // stale UI snapshot
+                amountPaisa: 250000, // > live 200000
+                date: '2026-12-27',
+                reason: 'Stale double payment',
+              ),
+              actorId: 'owner-1',
+            ),
+            throwsA(isA<StateError>()),
+          );
+          final countsAfter = await owner.use((db) async => (
+            docs: (await db.customSelect('SELECT count(*) n FROM documents').getSingle()).read<int>('n'),
+            money: (await db.customSelect('SELECT count(*) n FROM money_events').getSingle()).read<int>('n'),
+            parties: (await db.customSelect('SELECT count(*) n FROM party_entries').getSingle()).read<int>('n'),
+          ));
+          expect(countsAfter, countsBefore);
         } finally {
           await owner.dispose();
         }

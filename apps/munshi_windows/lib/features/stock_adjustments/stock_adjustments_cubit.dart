@@ -94,7 +94,7 @@ class StockAdjustmentsCubit extends Cubit<StockAdjustmentsState> {
     _working = true;
     emit(state.copyWith(busy: true, clearError: true));
     try {
-      final snap = await repository.loadSnapshot();
+      final snap = await repository.loadSnapshot(actorId: actorId);
       emit(
         state.copyWith(
           busy: false,
@@ -145,7 +145,7 @@ class StockAdjustmentsCubit extends Cubit<StockAdjustmentsState> {
         countedQuantityBase: counted,
         note: note,
       );
-      final snap = await repository.loadSnapshot();
+      final snap = await repository.loadSnapshot(actorId: actorId);
       emit(
         state.copyWith(
           busy: false,
@@ -200,7 +200,7 @@ class StockAdjustmentsCubit extends Cubit<StockAdjustmentsState> {
         reason: state.claimReason,
         claimReference: claimReference,
       );
-      final snap = await repository.loadSnapshot();
+      final snap = await repository.loadSnapshot(actorId: actorId);
       emit(
         state.copyWith(
           busy: false,

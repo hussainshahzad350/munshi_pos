@@ -196,67 +196,79 @@ class SqliteSupplierPaymentsRepository implements SupplierPaymentsRepository {
   Future<SupplierPaymentResult> postPayment(
     SupplierPaymentDraft draft, {
     required String actorId,
-  }) => owner.use((db) async {
-    await _verifyActor(db, actorId);
+  }) => owner.use(
+    (db) => db.transaction(() async {
+      await _verifyActor(db, actorId);
 
-    String? shiftId;
-    final acct = await db
-        .customSelect(
-          'SELECT kind FROM money_accounts WHERE id=?',
-          variables: [Variable<String>(draft.accountId)],
-        )
-        .getSingle();
-    if (acct.read<String>('kind') == 'cash') {
-      final shifts = await db
+      String? shiftId;
+      final acct = await db
           .customSelect(
-            'SELECT s.document_id FROM shifts s WHERE s.cash_account_id=? '
-            'AND NOT EXISTS(SELECT 1 FROM shift_closes c WHERE c.shift_id=s.document_id)',
+            'SELECT m.kind, coalesce(e.balance_paisa, 0) AS balance_paisa '
+            'FROM money_accounts m '
+            'LEFT JOIN expected_money e ON e.account_id=m.id '
+            'WHERE m.id=?',
             variables: [Variable<String>(draft.accountId)],
           )
-          .get();
-      if (shifts.length == 1) {
-        shiftId = shifts.single.read<String>('document_id');
+          .getSingle();
+      final availableBalance = acct.read<int>('balance_paisa');
+      if (draft.amountPaisa > availableBalance) {
+        throw StateError(
+          'Insufficient balance in selected account '
+          '(available: $availableBalance paisa, requested: ${draft.amountPaisa} paisa).',
+        );
       }
-    }
-
-    final writer = PositiveStockWriter(db, (who, action, _) async {
-      if (who != actorId || action != 'supplier_payment') {
-        throw AuthenticationFailure();
-      }
-      await _verifyActor(db, who);
-    });
-
-    final docId = await writer.paySupplier(
-      requestId: draft.requestId,
-      actor: actorId,
-      date: draft.date,
-      supplierId: draft.supplierId,
-      accountId: draft.accountId,
-      amountPaisa: draft.amountPaisa,
-      reason: draft.reason.trim(),
-      shiftId: shiftId,
-    );
-
-    final supplierAfter = (await db
+      if (acct.read<String>('kind') == 'cash') {
+        final shifts = await db
             .customSelect(
-              'SELECT balance_paisa FROM party_balances WHERE party_id=?',
-              variables: [Variable<String>(draft.supplierId)],
-            )
-            .getSingle())
-        .read<int>('balance_paisa');
-    final accountAfter = (await db
-            .customSelect(
-              'SELECT balance_paisa FROM expected_money WHERE account_id=?',
+              'SELECT s.document_id FROM shifts s WHERE s.cash_account_id=? '
+              'AND NOT EXISTS(SELECT 1 FROM shift_closes c WHERE c.shift_id=s.document_id)',
               variables: [Variable<String>(draft.accountId)],
             )
-            .getSingle())
-        .read<int>('balance_paisa');
+            .get();
+        if (shifts.length == 1) {
+          shiftId = shifts.single.read<String>('document_id');
+        }
+      }
 
-    return SupplierPaymentResult(
-      documentId: docId,
-      amountPaisa: draft.amountPaisa,
-      supplierBalanceAfterPaisa: supplierAfter,
-      accountBalanceAfterPaisa: accountAfter,
-    );
-  });
+      final writer = PositiveStockWriter(db, (who, action, _) async {
+        if (who != actorId || action != 'supplier_payment') {
+          throw AuthenticationFailure();
+        }
+        await _verifyActor(db, who);
+      });
+
+      final docId = await writer.paySupplier(
+        requestId: draft.requestId,
+        actor: actorId,
+        date: draft.date,
+        supplierId: draft.supplierId,
+        accountId: draft.accountId,
+        amountPaisa: draft.amountPaisa,
+        reason: draft.reason.trim(),
+        shiftId: shiftId,
+      );
+
+      final supplierAfter = (await db
+              .customSelect(
+                'SELECT balance_paisa FROM party_balances WHERE party_id=?',
+                variables: [Variable<String>(draft.supplierId)],
+              )
+              .getSingle())
+          .read<int>('balance_paisa');
+      final accountAfter = (await db
+              .customSelect(
+                'SELECT balance_paisa FROM expected_money WHERE account_id=?',
+                variables: [Variable<String>(draft.accountId)],
+              )
+              .getSingle())
+          .read<int>('balance_paisa');
+
+      return SupplierPaymentResult(
+        documentId: docId,
+        amountPaisa: draft.amountPaisa,
+        supplierBalanceAfterPaisa: supplierAfter,
+        accountBalanceAfterPaisa: accountAfter,
+      );
+    }),
+  );
 }
