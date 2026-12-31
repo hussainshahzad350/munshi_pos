@@ -5,9 +5,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:munshi_pos/access_cubit.dart';
 import 'package:munshi_pos/access_repository.dart';
 import 'package:munshi_pos/app.dart';
+import 'package:munshi_pos/features/reports/reports_repository.dart';
+import 'package:munshi_pos/features/sales/sales_repository.dart';
 import 'package:munshi_pos/features/stock_adjustments/stock_adjustments_repository.dart';
 import 'package:munshi_pos/strings.dart';
 import 'package:pos_data/application_database.dart';
+import 'package:pos_data/negative_stock.dart';
 import 'package:pos_data/positive_stock.dart';
 import 'package:pos_data/shop_setup.dart';
 
@@ -150,6 +153,18 @@ void main() {
       try {
         await owner.use((db) async {
           await db.customStatement(
+            "INSERT INTO auth_users "
+            "(id, username, display_name, role, active, credential_revision, algorithm, salt, verifier) "
+            "VALUES ('owner-1', 'owner-1', 'Owner', 'admin', 1, 1, 'argon2id-v19-m19456-t2-p1-l32', ?, ?)",
+            ['0' * 32, 'a' * 64],
+          );
+          await db.customStatement(
+            "INSERT INTO auth_users "
+            "(id, username, display_name, role, active, credential_revision, algorithm, salt, verifier) "
+            "VALUES ('cashier-1', 'cashier-1', 'Cashier', 'cashier', 1, 1, 'argon2id-v19-m19456-t2-p1-l32', ?, ?)",
+            ['0' * 32, 'b' * 64],
+          );
+          await db.customStatement(
             "INSERT INTO products (id, name, base_unit) VALUES ('p-1', 'Tea', 'g')",
           );
           await db.customStatement(
@@ -168,6 +183,20 @@ void main() {
 
         final repo = SqliteStockAdjustmentsRepository(owner);
 
+        // Unauthorized / cashier actor must be rejected (P0-5).
+        for (final bad in ['', 'ghost', 'cashier-1']) {
+          await expectLater(
+            () => repo.postCountShortage(
+              actorId: bad,
+              date: '2026-12-31',
+              productId: 'p-1',
+              countedQuantityBase: 900,
+              note: 'Denied',
+            ),
+            throwsA(isA<StateError>()),
+          );
+        }
+
         // Count shortage: 1000 -> 800 (200 g missing => Rs 200 cost).
         await repo.postCountShortage(
           actorId: 'owner-1',
@@ -177,7 +206,7 @@ void main() {
           note: 'Monthly count',
         );
 
-        // Supplier claim: 100 g damaged (Rs 100 cost).
+        // Supplier claim: 100 g damaged (Rs 100 cost) -> credits supplier payable -10000 paisa.
         await repo.postSupplierClaim(
           actorId: 'owner-1',
           date: '2026-12-31',
@@ -191,6 +220,7 @@ void main() {
         final snap = await repo.loadSnapshot();
         expect(snap.products.single.quantityBase, 700);
         expect(snap.products.single.valuePaisa, 70000);
+        expect(snap.suppliers.single.balancePaisa, -10000);
         expect(snap.recentRecords, hasLength(2));
 
         // Verify reconciliation view has 0 mismatches and audits stamped.
@@ -214,6 +244,141 @@ void main() {
             expect(a.read<String>('actor_id'), 'owner-1');
           }
         });
+      } finally {
+        await owner.dispose();
+        if (root.existsSync()) root.deleteSync(recursive: true);
+      }
+    },
+  );
+
+  test(
+    'T21 E-02 settlement adjustment flows into recorded_earnings and ReportsRepository (Rs 100 -> Rs 120 = +Rs 20 COGS)',
+    () async {
+      final root = await Directory.systemTemp.createTemp('munshi_e02_t21_');
+      final owner = ApplicationDatabase(
+        Directory('${root.path}/home'),
+        await _loadMigrations(),
+        restoreAuthority: (_) async => throw StateError('denied'),
+      );
+      await owner.start();
+      try {
+        await owner.use((db) async {
+          await db.customStatement(
+            "INSERT INTO auth_users "
+            "(id, username, display_name, role, active, credential_revision, algorithm, salt, verifier) "
+            "VALUES ('owner-1', 'owner-1', 'Owner', 'admin', 1, 1, 'argon2id-v19-m19456-t2-p1-l32', ?, ?)",
+            ['0' * 32, 'a' * 64],
+          );
+          await db.customStatement(
+            "INSERT INTO products (id, name, base_unit) VALUES ('p-e02', 'Rice', 'g')",
+          );
+          await db.customStatement(
+            "INSERT INTO parties (id, name, kind) VALUES ('c-1', 'Walk-in', 'customer')",
+          );
+          await db.customStatement(
+            "INSERT INTO parties (id, name, kind) VALUES ('s-1', 'Supplier', 'supplier')",
+          );
+          final neg = NegativeStockService(db);
+          await neg.ensureSchema();
+          await neg.recordOversellDeficit(
+            requestId: 'def-1',
+            actorId: 'owner-1',
+            date: '2026-12-30',
+            productId: 'p-e02',
+            deficitQuantityBase: 1000,
+            managerEvidencedProvisionalValuePaisa: 10000,
+            evidenceNote: 'Last invoice price Rs 100',
+          );
+          final writer = PositiveStockWriter(db, (_, _, _) async {});
+          final purchaseId = await writer.savePurchase(
+            requestId: 'purch-1',
+            actor: 'owner-1',
+            date: '2026-12-31',
+            supplierId: 's-1',
+            productId: 'p-e02',
+            quantityBase: 1000,
+            totalCostPaisa: 12000,
+          );
+          final rcptDoc = await writer.accept(
+            requestId: 'rcpt-1',
+            actor: 'owner-1',
+            date: '2026-12-31',
+            sourceId: purchaseId,
+            quantityBase: 1000,
+          );
+          final outcome = await neg.reconcileReceiptArrival(
+            requestId: 'settle-1',
+            actorId: 'owner-1',
+            date: '2026-12-31',
+            receiptDocumentId: rcptDoc,
+            productId: 'p-e02',
+            receiptQuantityBase: 1000,
+            receiptCostPaisa: 12000,
+          );
+          expect(outcome.totalSettlementAdjustmentPaisa, 2000);
+
+          // Conflicting replay must throw (P1-16).
+          await expectLater(
+            () => neg.reconcileReceiptArrival(
+              requestId: 'settle-1-bad',
+              actorId: 'owner-1',
+              date: '2026-12-31',
+              receiptDocumentId: rcptDoc,
+              productId: 'other-product',
+              receiptQuantityBase: 1000,
+              receiptCostPaisa: 12000,
+            ),
+            throwsA(isA<StateError>()),
+          );
+
+          final viewAdj = (await db
+                  .customSelect(
+                    'SELECT deficit_settlement_adjustment_paisa FROM recorded_earnings',
+                  )
+                  .getSingle())
+              .read<int>('deficit_settlement_adjustment_paisa');
+          expect(viewAdj, 2000);
+        });
+
+        final reportsRepo = SqliteReportsRepository(owner);
+        final report = await reportsRepo.loadReport(
+          actorId: 'owner-1',
+          date: '2026-12-31',
+        );
+        expect(report.earnings.deficitSettlementAdjustmentPaisa, 2000);
+        expect(report.earnings.netOperatingPaisa, -2000);
+
+        // POS checkout with allowNegativeStock records oversell deficit cleanly (P0-7).
+        final salesRepo = SqliteSalesRepository(owner);
+        await salesRepo.checkout(
+          const SaleCheckoutRequest(
+            requestId: 'pos-neg-1',
+            date: '2026-12-31',
+            customerId: 'c-1',
+            lines: [
+              SaleCartLine(
+                productId: 'p-e02',
+                productName: 'Rice',
+                baseUnit: 'g',
+                quantityBase: 500,
+                unit: 'g',
+                ratePaisa: 15000,
+              ),
+            ],
+            paidPaisa: 0,
+            allowNegativeStock: true,
+            managerEvidencedDeficitValuesPaisa: {'p-e02': 6000},
+            negativeStockEvidenceNote: 'Owner approved oversell',
+          ),
+          actorId: 'owner-1',
+        );
+        final deficitCount = await owner.use(
+          (db) async => (await db
+                  .customSelect('SELECT count(*) AS n FROM stock_deficits')
+                  .getSingle())
+              .read<int>('n'),
+        );
+        expect(deficitCount, 2);
       } finally {
         await owner.dispose();
         if (root.existsSync()) root.deleteSync(recursive: true);

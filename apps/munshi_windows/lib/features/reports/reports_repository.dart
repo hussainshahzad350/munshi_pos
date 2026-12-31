@@ -31,6 +31,7 @@ class RecordedEarningsReport {
   final int paidExpensePaisa;
   final int cashVariancePaisa;
   final int waiverLossPaisa;
+  final int deficitSettlementAdjustmentPaisa;
 
   const RecordedEarningsReport({
     required this.netSalesPaisa,
@@ -39,6 +40,7 @@ class RecordedEarningsReport {
     required this.paidExpensePaisa,
     required this.cashVariancePaisa,
     required this.waiverLossPaisa,
+    this.deficitSettlementAdjustmentPaisa = 0,
   });
 
   int get grossProfitPaisa => netSalesPaisa - netCogsPaisa;
@@ -48,7 +50,8 @@ class RecordedEarningsReport {
       stockLossPaisa -
       paidExpensePaisa +
       cashVariancePaisa -
-      waiverLossPaisa;
+      waiverLossPaisa -
+      deficitSettlementAdjustmentPaisa;
 }
 
 class DailyActivityReport {
@@ -222,6 +225,22 @@ class SqliteReportsRepository implements ReportsRepository {
     await _verifyActor(db, actorId);
     final dVar = [Variable<String>(date)];
 
+    final hasSettlements = await db
+        .customSelect(
+          "SELECT 1 FROM sqlite_master WHERE type='table' AND name='stock_deficit_settlements'",
+        )
+        .getSingleOrNull();
+    var deficitSettlementAdjPaisa = 0;
+    if (hasSettlements != null) {
+      final sRow = await db
+          .customSelect(
+            'SELECT coalesce(sum(settlement_adjustment_paisa), 0) AS adj '
+            'FROM stock_deficit_settlements',
+          )
+          .getSingle();
+      deficitSettlementAdjPaisa = sRow.read<int>('adj');
+    }
+
     final eRow = await db
         .customSelect(
           'SELECT net_sales_paisa, net_cogs_paisa, stock_loss_paisa, '
@@ -236,6 +255,7 @@ class SqliteReportsRepository implements ReportsRepository {
       paidExpensePaisa: eRow.read<int>('paid_expense_paisa'),
       cashVariancePaisa: eRow.read<int>('cash_variance_paisa'),
       waiverLossPaisa: eRow.read<int>('waiver_loss_paisa'),
+      deficitSettlementAdjustmentPaisa: deficitSettlementAdjPaisa,
     );
 
     final salesRow = await db

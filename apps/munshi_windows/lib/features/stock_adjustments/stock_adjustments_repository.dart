@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 import 'package:pos_data/application_database.dart';
+import 'package:pos_data/database.dart';
 import 'package:pos_data/positive_stock.dart';
 
 class StockAdjustmentProduct {
@@ -167,6 +168,30 @@ class SqliteStockAdjustmentsRepository implements StockAdjustmentsRepository {
     );
   });
 
+  Future<void> _verifyActor(MunshiDatabase db, String actorId) async {
+    final trimmed = actorId.trim();
+    if (trimmed.isEmpty) {
+      throw StateError('Active Manager or Owner identity is required.');
+    }
+    final rows = await db
+        .customSelect(
+          'SELECT role, active FROM auth_users WHERE id = ?',
+          variables: [Variable<String>(trimmed)],
+        )
+        .get();
+    if (rows.isEmpty) {
+      throw StateError('Unauthorized stock adjustment actor: user not found.');
+    }
+    final row = rows.single;
+    final role = row.read<String>('role');
+    final active = row.read<int>('active') == 1;
+    if (!active || (role != 'admin' && role != 'manager')) {
+      throw StateError(
+        'Only an active Owner (admin) or Manager may post stock adjustments.',
+      );
+    }
+  }
+
   @override
   Future<String> postCountShortage({
     required String actorId,
@@ -174,56 +199,60 @@ class SqliteStockAdjustmentsRepository implements StockAdjustmentsRepository {
     required String productId,
     required int countedQuantityBase,
     required String note,
-  }) => owner.use((db) async {
-    if (countedQuantityBase < 0) {
-      throw ArgumentError('Counted quantity cannot be negative.');
-    }
-    final balRow = await db
-        .customSelect(
-          'SELECT coalesce(quantity_base, 0) AS qty FROM stock_balances '
-          "WHERE product_id = ? AND bucket = 'saleable'",
-          variables: [Variable<String>(productId)],
-        )
-        .getSingleOrNull();
-    final recorded = balRow?.read<int>('qty') ?? 0;
-    final shortage = recorded - countedQuantityBase;
-    if (shortage <= 0) {
-      throw ArgumentError(
-        'Physical count ($countedQuantityBase) is not below recorded stock ($recorded). '
-        'Only shortages can be written off here.',
-      );
-    }
-
-    final writer = PositiveStockWriter(db, (who, action, _) async {
-      if (who != actorId || action != 'stock_loss') {
-        throw StateError('Unauthorized stock adjustment');
+  }) => owner.use(
+    (db) => db.transaction(() async {
+      await _verifyActor(db, actorId);
+      if (countedQuantityBase < 0) {
+        throw ArgumentError('Counted quantity cannot be negative.');
       }
-    });
-    final docId = await writer.loseStock(
-      requestId: _reqId('count_shortage'),
-      actor: actorId,
-      date: date,
-      productId: productId,
-      quantityBase: shortage,
-      reason: 'missing',
-    );
+      final balRow = await db
+          .customSelect(
+            'SELECT coalesce(quantity_base, 0) AS qty FROM stock_balances '
+            "WHERE product_id = ? AND bucket = 'saleable'",
+            variables: [Variable<String>(productId)],
+          )
+          .getSingleOrNull();
+      final recorded = balRow?.read<int>('qty') ?? 0;
+      final shortage = recorded - countedQuantityBase;
+      if (shortage <= 0) {
+        throw ArgumentError(
+          'Physical count ($countedQuantityBase) is not below recorded stock ($recorded). '
+          'Only shortages can be written off here.',
+        );
+      }
 
-    final trimmedNote = note.trim();
-    await db.customStatement(
-      'INSERT INTO audit_events (id, document_id, actor_id, action, reason) '
-      'VALUES (?, ?, ?, ?, ?)',
-      [
-        '$docId:count_note',
-        docId,
-        actorId,
-        'physical_count_shortage',
-        trimmedNote.isEmpty
-            ? 'Counted $countedQuantityBase vs recorded $recorded'
-            : 'Counted $countedQuantityBase vs recorded $recorded — $trimmedNote',
-      ],
-    );
-    return docId;
-  });
+      final writer = PositiveStockWriter(db, (who, action, _) async {
+        if (who != actorId || action != 'stock_loss') {
+          throw StateError('Unauthorized stock adjustment');
+        }
+        await _verifyActor(db, who);
+      });
+      final docId = await writer.loseStock(
+        requestId: _reqId('count_shortage'),
+        actor: actorId,
+        date: date,
+        productId: productId,
+        quantityBase: shortage,
+        reason: 'missing',
+      );
+
+      final trimmedNote = note.trim();
+      await db.customStatement(
+        'INSERT INTO audit_events (id, document_id, actor_id, action, reason) '
+        'VALUES (?, ?, ?, ?, ?)',
+        [
+          '$docId:count_note',
+          docId,
+          actorId,
+          'physical_count_shortage',
+          trimmedNote.isEmpty
+              ? 'Counted $countedQuantityBase vs recorded $recorded'
+              : 'Counted $countedQuantityBase vs recorded $recorded — $trimmedNote',
+        ],
+      );
+      return docId;
+    }),
+  );
 
   @override
   Future<String> postSupplierClaim({
@@ -234,36 +263,68 @@ class SqliteStockAdjustmentsRepository implements StockAdjustmentsRepository {
     required int quantityBase,
     required String reason,
     required String claimReference,
-  }) => owner.use((db) async {
-    if (!const ['expired', 'damaged', 'spoiled'].contains(reason)) {
-      throw ArgumentError('Select expired, damaged, or spoiled for supplier claim.');
-    }
-    final writer = PositiveStockWriter(db, (who, action, _) async {
-      if (who != actorId || action != 'stock_loss') {
-        throw StateError('Unauthorized stock adjustment');
+  }) => owner.use(
+    (db) => db.transaction(() async {
+      await _verifyActor(db, actorId);
+      if (!const ['expired', 'damaged', 'spoiled'].contains(reason)) {
+        throw ArgumentError(
+          'Select expired, damaged, or spoiled for supplier claim.',
+        );
       }
-    });
-    final docId = await writer.loseStock(
-      requestId: _reqId('supplier_claim'),
-      actor: actorId,
-      date: date,
-      productId: productId,
-      quantityBase: quantityBase,
-      reason: reason,
-    );
+      final supRows = await db
+          .customSelect(
+            "SELECT id FROM parties WHERE id = ? AND kind = 'supplier'",
+            variables: [Variable<String>(supplierId)],
+          )
+          .get();
+      if (supRows.isEmpty) {
+        throw ArgumentError('Selected supplier does not exist.');
+      }
+      final writer = PositiveStockWriter(db, (who, action, _) async {
+        if (who != actorId || action != 'stock_loss') {
+          throw StateError('Unauthorized stock adjustment');
+        }
+        await _verifyActor(db, who);
+      });
+      final docId = await writer.loseStock(
+        requestId: _reqId('supplier_claim'),
+        actor: actorId,
+        date: date,
+        productId: productId,
+        quantityBase: quantityBase,
+        reason: reason,
+      );
 
-    final ref = claimReference.trim().isEmpty ? 'no-ref' : claimReference.trim();
-    await db.customStatement(
-      'INSERT INTO audit_events (id, document_id, actor_id, action, reason) '
-      'VALUES (?, ?, ?, ?, ?)',
-      [
-        '$docId:supplier_claim',
-        docId,
-        actorId,
-        'supplier_claim_recorded',
-        'Supplier $supplierId claim ($reason) ref: $ref',
-      ],
-    );
-    return docId;
-  });
+      final lossRow = await db
+          .customSelect(
+            'SELECT cost_paisa FROM stock_losses WHERE document_id = ?',
+            variables: [Variable<String>(docId)],
+          )
+          .getSingle();
+      final costPaisa = lossRow.read<int>('cost_paisa');
+      if (costPaisa > 0) {
+        await db.customStatement(
+          'INSERT INTO party_entries (id, document_id, party_id, role, amount_paisa) '
+          "VALUES (?, ?, ?, 'return', ?)",
+          ['$docId:supplier_claim_credit', docId, supplierId, -costPaisa],
+        );
+      }
+
+      final ref = claimReference.trim().isEmpty
+          ? 'no-ref'
+          : claimReference.trim();
+      await db.customStatement(
+        'INSERT INTO audit_events (id, document_id, actor_id, action, reason) '
+        'VALUES (?, ?, ?, ?, ?)',
+        [
+          '$docId:supplier_claim',
+          docId,
+          actorId,
+          'supplier_claim_recorded',
+          'Supplier $supplierId claim ($reason) ref: $ref (credit: $costPaisa paisa)',
+        ],
+      );
+      return docId;
+    }),
+  );
 }
