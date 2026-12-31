@@ -249,6 +249,13 @@ packages:
       relative: true
     source: path
     version: "0.1.0"
+  pos_devices:
+    dependency: "direct main"
+    description:
+      path: "../../packages/pos_devices"
+      relative: true
+    source: path
+    version: "0.1.0"
   provider:
     dependency: transitive
     description:

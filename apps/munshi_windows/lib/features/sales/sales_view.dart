@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pos_core/exact.dart';
+import 'package:pos_devices/pos_devices.dart';
 import '../../strings.dart';
+import '../printing/print_preview_dialog.dart';
 import 'expiry_policy.dart';
 import 'sales_cubit.dart';
 import 'sales_repository.dart';
@@ -293,6 +295,26 @@ class _SalesViewState extends State<SalesView> {
               padding: EdgeInsets.only(top: 4),
               child: Text(S.salesExpiryAuditRecorded),
             ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            key: const ValueKey('sales-print-receipt-button'),
+            onPressed: () => PrintPreviewDialog.showSaleReceipt(
+              context,
+              SaleReceiptData(
+                shopName: S.app,
+                invoiceId: result.documentId,
+                dateLabel: DateTime.now().toIso8601String().substring(0, 10),
+                cashierName: widget.actorId,
+                items: const [],
+                totalPaisa: result.totalPaisa,
+                paidPaisa: result.paidPaisa,
+                duePaisa: result.udhaarAddedPaisa,
+                changePaisa: result.changePaisa,
+              ),
+            ),
+            icon: const Icon(Icons.print_outlined, size: 18),
+            label: const Text(S.printReceiptAction),
+          ),
         ],
       ),
     );
