@@ -913,6 +913,24 @@ abstract final class S {
   static const shiftsMovementsEmpty = 'No money movements recorded yet.';
   static const shiftsReconciliationOk = 'Reconciliation OK (0 mismatches)';
   static const shiftsReconciliationAlert = 'Reconciliation mismatch detected';
+  static const reportsTitle = 'Daily reports';
+  static const reportsHelp =
+      'Read-only daily activity summary, recorded earnings, balances, reconciliation checks, and immutable audit log.';
+  static const reportsDate = 'Report date (YYYY-MM-DD)';
+  static const reportsLoadAction = 'Load';
+  static const reportsTabSummary = 'Daily & earnings';
+  static const reportsTabBalances = 'Balances & stock';
+  static const reportsTabReconciliation = 'Reconciliation';
+  static const reportsTabAudit = 'Audit log';
+  static const reportsDailyHeading = 'Daily activity';
+  static const reportsEarningsHeading = 'Recorded earnings statement';
+  static const reportsAccountsHeading = 'Expected money accounts';
+  static const reportsPartiesHeading = 'Customer & supplier balances';
+  static const reportsStockHeading = 'Stock valuation & open deficits';
+  static const reportsReconciliationHeading = 'SQLite reconciliation views';
+  static const reportsAuditHeading = 'Recent audit events';
+  static const reportsAllViewsOk = 'All reconciliation views clean (0 mismatches)';
+  static const reportsMismatchAlert = 'Reconciliation mismatch detected';
   static String role(String value) => switch (value) {
     'admin' => adminRole,
     'manager' => managerRole,

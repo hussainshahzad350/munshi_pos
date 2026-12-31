@@ -25,6 +25,8 @@ import 'features/customers/customers_repository.dart';
 import 'features/customers/customers_view.dart';
 import 'features/receiving/receiving_repository.dart';
 import 'features/receiving/receiving_view.dart';
+import 'features/reports/reports_repository.dart';
+import 'features/reports/reports_view.dart';
 import 'features/returns/returns_repository.dart';
 import 'features/returns/returns_view.dart';
 import 'features/sales/sales_repository.dart';
@@ -120,6 +122,7 @@ class MunshiApp extends StatefulWidget {
   final ReceivingRepository? receivingRepository;
   final SupplierPaymentsRepository? supplierPaymentsRepository;
   final ShiftsRepository? shiftsRepository;
+  final ReportsRepository? reportsRepository;
   const MunshiApp({
     super.key,
     required this.access,
@@ -131,6 +134,7 @@ class MunshiApp extends StatefulWidget {
     this.receivingRepository,
     this.supplierPaymentsRepository,
     this.shiftsRepository,
+    this.reportsRepository,
   });
   @override
   State<MunshiApp> createState() => _MunshiAppState();
@@ -230,6 +234,8 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
               final canPaySuppliers =
                   widget.supplierPaymentsRepository != null && isManagerOrAdmin;
               final canShifts = widget.shiftsRepository != null;
+              final canReports =
+                  widget.reportsRepository != null && isManagerOrAdmin;
               final activeFeature = switch (_activeFeature) {
                 'sales' when canSell => 'sales',
                 'returns' when canReturn => 'returns',
@@ -237,6 +243,7 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                 'receiving' when canReceive => 'receiving',
                 'supplier_payments' when canPaySuppliers => 'supplier_payments',
                 'shifts' when canShifts => 'shifts',
+                'reports' when canReports => 'reports',
                 _ => null,
               };
               final extraItems = <ShellNavItem>[
@@ -301,6 +308,16 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                     onTap: state.busy
                         ? null
                         : () => setState(() => _activeFeature = 'shifts'),
+                  ),
+                if (canReports)
+                  ShellNavItem(
+                    id: 'reports',
+                    label: S.reportsTitle,
+                    icon: Icons.assessment_outlined,
+                    selected: activeFeature == 'reports',
+                    onTap: state.busy
+                        ? null
+                        : () => setState(() => _activeFeature = 'reports'),
                   ),
               ];
               return DesktopShell(
@@ -370,6 +387,13 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                     repository: widget.shiftsRepository!,
                     actorId: user.id,
                     canManageMoney: isManagerOrAdmin,
+                  ),
+                  'reports' => ReportsView(
+                    key: ValueKey(
+                      'reports-${widget.access.privacyGeneration}-${user.id}',
+                    ),
+                    repository: widget.reportsRepository!,
+                    actorId: user.id,
                   ),
                   _ => _page(state),
                 },

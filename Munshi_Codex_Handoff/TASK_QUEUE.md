@@ -24,7 +24,7 @@ Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Done | `[!]` Blocked
 
 ## Phase E — M4 Shifts & Reports
 - [x] **T13: Cash Shifts, Close & Paid Expenses UI (S70–S79)** — Create `apps/munshi_windows/lib/features/shifts/` over existing shift/close/expense tables (including E-03 separate freight expense entry).
-- [ ] **T14: Core Daily Reports & Statements (S80–S87)** — Create `apps/munshi_windows/lib/features/reports/` reading from existing SQLite reconciliation views.
+- [x] **T14: Core Daily Reports & Statements (S80–S87)** — Create `apps/munshi_windows/lib/features/reports/` reading from existing SQLite reconciliation views.
 
 ## Last Session Notes
-- **2026-12-31:** Phase E in progress — `T13` complete (`apps/munshi_windows/lib/features/shifts/`): open/close cash shifts with variance tracking, paid expenses with E-03 separate freight entry (`Shop transport`), owner withdrawals, account transfers with separate fee, account balances & shift history, zero reconciliation mismatches on real SQLite. Next: `T14` Core Daily Reports & Statements (S80–S87).
+- **2026-12-31:** Phase E (`T13`–`T14`) complete: Cash Shifts, Close & Paid Expenses UI with E-03 separate freight entry (`features/shifts/`), and read-only Core Daily Reports & Statements (`features/reports/`) reading from canonical SQLite reporting & reconciliation views (0 mismatches). Paused after `T14` merge for Phase E Completion Report & Owner inspection.
