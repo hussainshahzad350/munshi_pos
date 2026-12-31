@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pos_core/exact.dart';
+import 'package:pos_devices/pos_devices.dart';
 import '../../strings.dart';
+import '../printing/print_preview_dialog.dart';
 import 'customers_cubit.dart';
 import 'customers_repository.dart';
 
@@ -239,11 +241,42 @@ class _CustomersViewState extends State<CustomersView> {
               _panelCard(
                 context,
                 children: [
-                  Text(
-                    '${S.customersCollectHeading}: ${selected.name}',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
-                    ),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          '${S.customersCollectHeading}: ${selected.name}',
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.w600),
+                        ),
+                      ),
+                      OutlinedButton.icon(
+                        key: const ValueKey('customers-export-statement-button'),
+                        onPressed: () => PrintPreviewDialog.showUdhaarStatement(
+                          context,
+                          UdhaarStatementData(
+                            shopName: S.app,
+                            customerName: selected.name,
+                            asOfLabel: DateTime.now()
+                                .toIso8601String()
+                                .substring(0, 10),
+                            currentBalancePaisa: selected.duesPaisa,
+                            openRefundPaisa: selected.openRefundPaisa,
+                            entries: [
+                              for (final e in state.ledger)
+                                UdhaarStatementEntry(
+                                  dateLabel: e.date,
+                                  reference: e.documentId,
+                                  description: e.reason,
+                                  amountPaisa: e.amountPaisa,
+                                ),
+                            ],
+                          ),
+                        ),
+                        icon: const Icon(Icons.picture_as_pdf_outlined, size: 18),
+                        label: const Text(S.printStatementAction),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 12),
                   DropdownButtonFormField<String>(

@@ -962,6 +962,15 @@ abstract final class S {
       'Reopens, checks reconciliation views (0 mismatches), and rolls back on failure';
   static const backupAuditHeading = 'Recent backup & restore audit log';
   static const backupAuditEmpty = 'No backup or restore events recorded yet.';
+  static const printReceiptAction = 'Print / Export receipt';
+  static const printStatementAction = 'Print / Export statement';
+  static const printPreviewTitle = 'Receipt preview & export';
+  static const printStatementTitle = 'Udhaar statement preview & export';
+  static const printClose = 'Close';
+  static const printExportPdf = 'Export PDF';
+  static const printExportEscPos = 'Export ESC/POS';
+  static const printPaper58 = '58mm';
+  static const printPaper80 = '80mm';
   static String role(String value) => switch (value) {
     'admin' => adminRole,
     'manager' => managerRole,

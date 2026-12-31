@@ -14,6 +14,8 @@ dependencies:
     path: ../../packages/pos_core
   pos_data:
     path: ../../packages/pos_data
+  pos_devices:
+    path: ../../packages/pos_devices
 dev_dependencies:
   flutter_test:
     sdk: flutter
