@@ -148,6 +148,7 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
   bool _dark = false;
   bool _appearanceSaving = false, _appearanceWarning = false;
   String? _activeFeature;
+  final FocusNode _barcodeFocusNode = FocusNode(debugLabel: 'sales-barcode');
   @override
   void initState() {
     super.initState();
@@ -196,10 +197,18 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
 
   @override
   void dispose() {
+    _barcodeFocusNode.dispose();
     WidgetsBinding.instance.removeObserver(this);
     HardwareKeyboard.instance.removeHandler(_onKey);
     unawaited(widget.access.close());
     super.dispose();
+  }
+
+  void _openSalesAndFocusScan() {
+    setState(() => _activeFeature = 'sales');
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _barcodeFocusNode.requestFocus();
+    });
   }
 
   void _openCore(VoidCallback action) {
@@ -361,6 +370,39 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                     ),
                 ],
                 activeFeatureId: activeFeature,
+                onFocusScan: canSell && !state.busy
+                    ? _openSalesAndFocusScan
+                    : null,
+                functionKeyActions: state.busy
+                    ? const {}
+                    : {
+                        LogicalKeyboardKey.f1: () =>
+                            _openCore(widget.access.showWorkspace),
+                        if (canSell)
+                          LogicalKeyboardKey.f2: _openSalesAndFocusScan,
+                        if (canReturn)
+                          LogicalKeyboardKey.f3: () =>
+                              setState(() => _activeFeature = 'returns'),
+                        if (canCustomers)
+                          LogicalKeyboardKey.f4: () =>
+                              setState(() => _activeFeature = 'customers'),
+                        if (canReceive)
+                          LogicalKeyboardKey.f5: () =>
+                              setState(() => _activeFeature = 'receiving'),
+                        if (canPaySuppliers)
+                          LogicalKeyboardKey.f6: () => setState(
+                            () => _activeFeature = 'supplier_payments',
+                          ),
+                        if (canShifts)
+                          LogicalKeyboardKey.f7: () =>
+                              setState(() => _activeFeature = 'shifts'),
+                        if (canReports)
+                          LogicalKeyboardKey.f8: () =>
+                              setState(() => _activeFeature = 'reports'),
+                        if (canBackup)
+                          LogicalKeyboardKey.f9: () =>
+                              setState(() => _activeFeature = 'backup'),
+                      },
                 statusStrip: _StatusStrip(state: state),
                 child: switch (activeFeature) {
                   'sales' => SalesView(
@@ -369,6 +411,7 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                     ),
                     repository: widget.salesRepository!,
                     actorId: user.id,
+                    barcodeFocusNode: _barcodeFocusNode,
                   ),
                   'returns' => ReturnsView(
                     key: ValueKey(

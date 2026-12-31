@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../access_cubit.dart';
 import '../../feature_flags.dart';
 import '../../strings.dart';
+import 'barcode_shortcuts.dart';
 
 /// Navigation item rendered in the persistent desktop sidebar.
 ///
@@ -46,6 +48,9 @@ class DesktopShell extends StatefulWidget {
   final List<ShellNavItem> extraPrimaryItems;
   final List<ShellNavItem> extraSecondaryItems;
   final String? activeFeatureId;
+  final Map<LogicalKeyboardKey, VoidCallback> functionKeyActions;
+  final VoidCallback? onFocusScan;
+  final ValueChanged<String>? onBarcodeScanned;
 
   const DesktopShell({
     super.key,
@@ -66,6 +71,9 @@ class DesktopShell extends StatefulWidget {
     this.extraPrimaryItems = const [],
     this.extraSecondaryItems = const [],
     this.activeFeatureId,
+    this.functionKeyActions = const {},
+    this.onFocusScan,
+    this.onBarcodeScanned,
   });
 
   @override
@@ -179,7 +187,11 @@ class _DesktopShellState extends State<DesktopShell> {
     final primaryItems = _primaryItems();
     final secondaryItems = _secondaryItems();
 
-    return Scaffold(
+    return DesktopShortcutHost(
+      functionKeyActions: widget.functionKeyActions,
+      onFocusScan: widget.onFocusScan,
+      onBarcodeScanned: widget.onBarcodeScanned,
+      child: Scaffold(
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -380,6 +392,7 @@ class _DesktopShellState extends State<DesktopShell> {
             ),
           ),
         ],
+      ),
       ),
     );
   }

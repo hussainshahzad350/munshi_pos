@@ -13,12 +13,14 @@ class SalesView extends StatefulWidget {
   final SalesRepository repository;
   final String actorId;
   final String? initialDate;
+  final FocusNode? barcodeFocusNode;
 
   const SalesView({
     super.key,
     required this.repository,
     required this.actorId,
     this.initialDate,
+    this.barcodeFocusNode,
   });
 
   @override
@@ -184,6 +186,7 @@ class _SalesViewState extends State<SalesView> {
                   child: TextField(
                     key: const ValueKey('sales-barcode-input'),
                     controller: _barcodeController,
+                    focusNode: widget.barcodeFocusNode,
                     enabled: !state.busy,
                     decoration: const InputDecoration(
                       labelText: S.salesBarcodeScan,
@@ -191,6 +194,7 @@ class _SalesViewState extends State<SalesView> {
                     onSubmitted: (value) async {
                       await _cubit.scanBarcode(value);
                       _barcodeController.clear();
+                      widget.barcodeFocusNode?.requestFocus();
                     },
                   ),
                 ),
