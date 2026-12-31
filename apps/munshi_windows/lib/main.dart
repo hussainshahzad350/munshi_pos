@@ -10,6 +10,7 @@ import 'features/customers/customers_repository.dart';
 import 'features/receiving/receiving_repository.dart';
 import 'features/returns/returns_repository.dart';
 import 'features/sales/sales_repository.dart';
+import 'features/shifts/shifts_repository.dart';
 import 'features/supplier_payments/supplier_payments_repository.dart';
 import 'strings.dart';
 
@@ -50,6 +51,7 @@ Future<void> main(List<String> arguments) async {
         customersRepository: SqliteCustomersRepository(owner),
         receivingRepository: SqliteReceivingRepository(owner),
         supplierPaymentsRepository: SqliteSupplierPaymentsRepository(owner),
+        shiftsRepository: SqliteShiftsRepository(owner),
       ),
     );
   } catch (_) {

@@ -1,10 +1,10 @@
 # Current status
 
-Updated: 27 December 2026, Asia/Karachi.
+Updated: 31 December 2026, Asia/Karachi.
 
 ## Current summary (authoritative)
 
-Pre-handoff owner decisions (`E-04`, `E-03`, `E-02`, `E-11`, Single-User Owner Mode UI flag, English-first M2–M4, Windows-only scope, and swarm workflow) are now **APPROVED & LOCKED** in `DECISIONS.md` alongside the autonomous backlog in `TASK_QUEUE.md` (Phase A `T01`–`T03`, Phase B `T04`–`T05`, Phase C `T06`–`T09`, and Phase D `T10`–`T12` complete: Sales/POS with E-04 non-blocking expiry warnings, Returns & Equal Exchanges, and Customers & Udhaar Ledger with collections & noncash waivers; paused for owner M3 inspection before `T13`).
+Pre-handoff owner decisions (`E-04`, `E-03`, `E-02`, `E-11`, Single-User Owner Mode UI flag, English-first M2–M4, Windows-only scope, and swarm workflow) are now **APPROVED & LOCKED** in `DECISIONS.md` alongside the autonomous backlog in `TASK_QUEUE.md` (Phase A `T01`–`T03`, Phase B `T04`–`T05`, Phase C `T06`–`T09`, Phase D `T10`–`T12`, and Phase E `T13` Cash Shifts, Close & Paid Expenses UI with E-03 separate freight entry complete; `T14` Core Daily Reports & Statements next).
 The current code is a Dart/Drift SQLite v12 prototype with cutover openings,
 ordinary stock receipt/sale/return/loss, refund obligations, cash shifts/closing,
 collections, supplier advances, paid expenses, owner withdrawals, transfers and
