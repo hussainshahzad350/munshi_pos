@@ -25,6 +25,8 @@ import 'features/backup/backup_repository.dart';
 import 'features/backup/backup_view.dart';
 import 'features/customers/customers_repository.dart';
 import 'features/customers/customers_view.dart';
+import 'features/dashboard/dashboard_repository.dart';
+import 'features/dashboard/dashboard_view.dart';
 import 'features/receiving/receiving_repository.dart';
 import 'features/receiving/receiving_view.dart';
 import 'features/reports/reports_repository.dart';
@@ -129,6 +131,7 @@ class MunshiApp extends StatefulWidget {
   final ReportsRepository? reportsRepository;
   final BackupRepository? backupRepository;
   final StockAdjustmentsRepository? stockAdjustmentsRepository;
+  final DashboardRepository? dashboardRepository;
   const MunshiApp({
     super.key,
     required this.access,
@@ -143,6 +146,7 @@ class MunshiApp extends StatefulWidget {
     this.reportsRepository,
     this.backupRepository,
     this.stockAdjustmentsRepository,
+    this.dashboardRepository,
   });
   @override
   State<MunshiApp> createState() => _MunshiAppState();
@@ -490,7 +494,32 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                     repository: widget.stockAdjustmentsRepository!,
                     actorId: user.id,
                   ),
-                  _ => _page(state),
+                  _ =>
+                    state.page == AccessPage.workspace &&
+                            widget.dashboardRepository != null
+                        ? DashboardView(
+                            key: ValueKey(
+                              'dashboard-${widget.access.privacyGeneration}-${user.id}',
+                            ),
+                            repository: widget.dashboardRepository!,
+                            onOpenSales: canSell
+                                ? _openSalesAndFocusScan
+                                : null,
+                            onOpenCustomers: canCustomers
+                                ? () => setState(
+                                    () => _activeFeature = 'customers',
+                                  )
+                                : null,
+                            onOpenShifts: canShifts
+                                ? () =>
+                                      setState(() => _activeFeature = 'shifts')
+                                : null,
+                            onOpenBackup: canBackup
+                                ? () =>
+                                      setState(() => _activeFeature = 'backup')
+                                : null,
+                          )
+                        : _page(state),
                 },
               );
             }

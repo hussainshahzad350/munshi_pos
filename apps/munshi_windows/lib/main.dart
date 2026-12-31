@@ -8,6 +8,7 @@ import 'access_repository.dart';
 import 'app.dart';
 import 'features/backup/backup_repository.dart';
 import 'features/customers/customers_repository.dart';
+import 'features/dashboard/dashboard_repository.dart';
 import 'features/receiving/receiving_repository.dart';
 import 'features/reports/reports_repository.dart';
 import 'features/returns/returns_repository.dart';
@@ -58,6 +59,7 @@ Future<void> main(List<String> arguments) async {
         reportsRepository: SqliteReportsRepository(owner),
         backupRepository: SqliteBackupRepository(owner),
         stockAdjustmentsRepository: SqliteStockAdjustmentsRepository(owner),
+        dashboardRepository: SqliteDashboardRepository(owner),
       ),
     );
   } catch (_) {

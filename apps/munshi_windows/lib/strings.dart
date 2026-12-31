@@ -989,6 +989,15 @@ abstract final class S {
   static const stockAdjPostClaim = 'Post supplier claim';
   static const stockAdjHistoryHeading = 'Recent stock write-offs & claims';
   static const stockAdjHistoryEmpty = 'No stock write-offs recorded yet.';
+  static const dashboardTitle = 'Shop dashboard';
+  static const dashboardHelp =
+      'Live read-only snapshot of today’s sales, cash drawer & shift status, open udhaar, stock alerts, and backup health.';
+  static const dashboardRefresh = 'Refresh';
+  static const dashboardTodaySales = 'Today’s sales';
+  static const dashboardDrawerStatus = 'Cash & bank balance';
+  static const dashboardOpenUdhaar = 'Open udhaar dues';
+  static const dashboardLowStock = 'Low stock items';
+  static const dashboardLastBackup = 'Last backup';
   static String role(String value) => switch (value) {
     'admin' => adminRole,
     'manager' => managerRole,
