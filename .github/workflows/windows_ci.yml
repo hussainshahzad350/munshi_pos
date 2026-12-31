@@ -141,6 +141,9 @@ jobs:
       - name: Validate canonical handoff fixtures
         run: python Munshi_Codex_Handoff/tools/validate_handoff.py
 
+      - name: Warm up pinned sqlite3.dll native asset for crash-worker suites
+        run: ./tools/check.ps1 -Only @('m0_drift')
+
       - name: Run tools/check.ps1
         run: ./tools/check.ps1
 
