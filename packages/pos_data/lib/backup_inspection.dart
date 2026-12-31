@@ -48,12 +48,44 @@ class SqliteFileInspection {
 /// Escapes a string literal for SQLite statements such as `VACUUM INTO`.
 String escapeSqliteLiteral(String value) => value.replaceAll("'", "''");
 
-/// Deletes stale WAL/SHM/journal sidecar files adjacent to [databaseFile].
-void removeSqliteSidecars(File databaseFile) {
+/// Returns true only when [path] exists as a regular file (never a symlink/junction).
+bool isRegularFileWithoutFollowingLinks(String path) =>
+    FileSystemEntity.typeSync(path, followLinks: false) ==
+    FileSystemEntityType.file;
+
+/// Returns true only when [path] exists as a real directory (never a symlink/junction).
+bool isDirectoryWithoutFollowingLinks(String path) =>
+    FileSystemEntity.typeSync(path, followLinks: false) ==
+    FileSystemEntityType.directory;
+
+bool _isTransientLockError(FileSystemException error) {
+  final code = error.osError?.errorCode;
+  // Windows ERROR_SHARING_VIOLATION (32), ERROR_LOCK_VIOLATION (33),
+  // POSIX EACCES (13) / EBUSY (16) / EAGAIN (11).
+  return code == 32 || code == 33 || code == 13 || code == 16 || code == 11;
+}
+
+/// Deletes stale WAL/SHM/journal sidecar files adjacent to [databaseFile],
+/// retrying transient file-lock errors (e.g. Windows errno 32) with backoff.
+void removeSqliteSidecars(
+  File databaseFile, {
+  int maxAttempts = 5,
+  Duration initialDelay = const Duration(milliseconds: 50),
+}) {
   for (final suffix in const ['-wal', '-shm', '-journal']) {
     final sidecar = File('${databaseFile.path}$suffix');
-    if (sidecar.existsSync()) {
-      sidecar.deleteSync();
+    for (var attempt = 1; ; attempt++) {
+      try {
+        if (sidecar.existsSync()) {
+          sidecar.deleteSync();
+        }
+        break;
+      } on FileSystemException catch (error) {
+        if (!_isTransientLockError(error) || attempt >= maxAttempts) {
+          rethrow;
+        }
+        sleep(initialDelay * attempt);
+      }
     }
   }
 }

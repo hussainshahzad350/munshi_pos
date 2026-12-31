@@ -85,6 +85,14 @@ void main() {
       );
       await owner.start();
       try {
+        await owner.use(
+          (db) => db.customStatement(
+            "INSERT INTO auth_users "
+            "(id, username, display_name, role, active, credential_revision, algorithm, salt, verifier) "
+            "VALUES ('owner-1', 'owner-1', 'Owner', 'admin', 1, 1, 'argon2id-v19-m19456-t2-p1-l32', ?, ?)",
+            ['0' * 32, 'a' * 64],
+          ),
+        );
         final backupRepo = SqliteBackupRepository(
           owner,
           clock: () => DateTime.utc(2026, 12, 31, 9, 45, 0),
