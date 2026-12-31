@@ -205,7 +205,7 @@ class SqliteReportsRepository implements ReportsRepository {
             .customSelect('SELECT count(*) n FROM auth_users')
             .getSingle())
         .read<int>('n');
-    if (total == 0) return;
+    if (total == 0) throw AuthenticationFailure();
     final rows = await db
         .customSelect(
           'SELECT active FROM auth_users WHERE id=?',
