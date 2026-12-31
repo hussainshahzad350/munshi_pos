@@ -25,6 +25,9 @@ jobs:
       run:
         shell: pwsh
     steps:
+      - name: Preserve LF line endings for reference SHA-256 checks
+        run: git config --global core.autocrlf false
+
       - name: Check out repository
         uses: actions/checkout@v4
 
@@ -103,6 +106,9 @@ jobs:
       run:
         shell: pwsh
     steps:
+      - name: Preserve LF line endings for reference SHA-256 checks
+        run: git config --global core.autocrlf false
+
       - name: Check out repository
         uses: actions/checkout@v4
 
