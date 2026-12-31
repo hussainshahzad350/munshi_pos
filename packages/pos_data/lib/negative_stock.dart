@@ -106,14 +106,15 @@ class NegativeStockService {
      deficit_quantity_base INTEGER NOT NULL CHECK(deficit_quantity_base BETWEEN 1 AND 1000000000),
      provisional_value_paisa INTEGER NOT NULL CHECK(provisional_value_paisa BETWEEN 0 AND 1000000000000),
      cost_source TEXT NOT NULL CHECK(cost_source IN ('last_known','manager_evidenced')),
-     evidence_note TEXT NOT NULL
+     evidence_note TEXT NOT NULL,
+     CHECK(cost_source <> 'manager_evidenced' OR length(trim(evidence_note)) > 0)
     ) STRICT
     ''',
     'CREATE INDEX IF NOT EXISTS stock_deficits_fifo ON stock_deficits(product_id, effective_date, entered_at, id)',
     '''
     CREATE TABLE IF NOT EXISTS stock_deficit_settlements (
      id TEXT PRIMARY KEY,
-     request_id TEXT NOT NULL,
+     request_id TEXT NOT NULL UNIQUE,
      deficit_id TEXT NOT NULL REFERENCES stock_deficits(id),
      receipt_document_id TEXT NOT NULL REFERENCES documents(id),
      settlement_document_id TEXT NOT NULL REFERENCES documents(id),
@@ -137,6 +138,12 @@ class NegativeStockService {
      WHEN NEW.matched_quantity_base + coalesce((SELECT sum(matched_quantity_base) FROM stock_deficit_settlements WHERE deficit_id=NEW.deficit_id), 0)
      > (SELECT deficit_quantity_base FROM stock_deficits WHERE id=NEW.deficit_id)
      BEGIN SELECT RAISE(ABORT, 'Settlement exceeds deficit quantity'); END
+    ''',
+    '''
+    CREATE TRIGGER IF NOT EXISTS stock_deficit_settlement_product_guard
+     BEFORE INSERT ON stock_deficit_settlements
+     WHEN NEW.product_id <> (SELECT product_id FROM stock_deficits WHERE id=NEW.deficit_id)
+     BEGIN SELECT RAISE(ABORT, 'Settlement product does not match deficit product'); END
     ''',
     '''
     CREATE TRIGGER IF NOT EXISTS stock_deficits_no_update
@@ -181,6 +188,23 @@ class NegativeStockService {
      SELECT s.deficit_id
      FROM stock_deficit_settlements s
      WHERE s.settlement_adjustment_paisa <> (s.actual_cost_paisa - s.provisional_cost_paisa)
+     UNION
+     SELECT s.deficit_id
+     FROM stock_deficit_settlements s
+     JOIN stock_deficits d ON d.id = s.deficit_id
+     WHERE s.product_id <> d.product_id
+    ''',
+    'DROP VIEW IF EXISTS recorded_earnings',
+    '''
+    CREATE VIEW recorded_earnings AS
+     SELECT
+      (SELECT coalesce(sum(total_paisa),0) FROM sales)-(SELECT coalesce(sum(credit_paisa),0) FROM sale_returns) AS net_sales_paisa,
+      (SELECT coalesce(sum(cogs_paisa),0) FROM sales)-(SELECT coalesce(sum(cogs_paisa),0) FROM sale_returns) AS net_cogs_paisa,
+      (SELECT coalesce(sum(cost_paisa),0) FROM stock_losses) AS stock_loss_paisa,
+      (SELECT coalesce(sum(amount_paisa),0) FROM paid_expenses) AS paid_expense_paisa,
+      (SELECT coalesce(sum(difference_paisa),0) FROM shift_closes) AS cash_variance_paisa,
+      (SELECT coalesce(sum(amount_paisa),0) FROM customer_waivers) AS waiver_loss_paisa,
+      (SELECT coalesce(sum(settlement_adjustment_paisa),0) FROM stock_deficit_settlements) AS deficit_settlement_adjustment_paisa
     ''',
   ];
 
@@ -477,6 +501,15 @@ class NegativeStockService {
       [receiptDocumentId],
     );
     if (existing.isNotEmpty) {
+      for (final r in existing) {
+        if (r.read<String>('product_id') != productId ||
+            r.read<String>('actor_id') != actorId ||
+            r.read<String>('effective_date') != date) {
+          throw StateError(
+            'Conflicting replay for receipt $receiptDocumentId: settlement context does not match persisted rows.',
+          );
+        }
+      }
       final entries = [
         for (final r in existing)
           DeficitSettlementEntry(
@@ -498,6 +531,11 @@ class NegativeStockService {
         0,
         (sum, e) => sum + e.actualCostPaisa,
       );
+      if (receiptQuantityBase < totalMatched || receiptCostPaisa < totalActual) {
+        throw StateError(
+          'Conflicting replay for receipt $receiptDocumentId: receipt totals are below persisted settlements.',
+        );
+      }
       final totalAdj = entries.fold<int>(
         0,
         (sum, e) => sum + e.settlementAdjustmentPaisa,

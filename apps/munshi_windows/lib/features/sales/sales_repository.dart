@@ -3,6 +3,7 @@ import 'package:pos_core/exact.dart';
 import 'package:pos_data/application_database.dart';
 import 'package:pos_data/authentication.dart';
 import 'package:pos_data/database.dart';
+import 'package:pos_data/negative_stock.dart';
 import 'package:pos_data/positive_stock.dart';
 
 /// Product searchable for POS checkout with saved price, barcodes, and live stock.
@@ -122,6 +123,9 @@ class SaleCheckoutRequest {
   final int? cashTenderPaisa;
   final int actualChangePaisa;
   final String? expiryAuditNote;
+  final bool allowNegativeStock;
+  final Map<String, int> managerEvidencedDeficitValuesPaisa;
+  final String? negativeStockEvidenceNote;
 
   const SaleCheckoutRequest({
     required this.requestId,
@@ -134,6 +138,9 @@ class SaleCheckoutRequest {
     this.cashTenderPaisa,
     this.actualChangePaisa = 0,
     this.expiryAuditNote,
+    this.allowNegativeStock = false,
+    this.managerEvidencedDeficitValuesPaisa = const {},
+    this.negativeStockEvidenceNote,
   });
 
   int get totalPaisa =>
@@ -431,6 +438,38 @@ class SqliteSalesRepository implements SalesRepository {
         }
       }
 
+      final positiveItems = <SaleItem>[];
+      final deficitsToRecord = <({SaleCartLine line, int deficitQty})>[];
+      for (final line in request.lines) {
+        final stockRow = await db
+            .customSelect(
+              'SELECT coalesce(quantity_base, 0) AS qty FROM stock_balances '
+              "WHERE product_id = ? AND bucket = 'saleable'",
+              variables: [Variable<String>(line.productId)],
+            )
+            .getSingleOrNull();
+        final available = stockRow?.read<int>('qty') ?? 0;
+        if (line.quantityBase > available) {
+          if (!request.allowNegativeStock) {
+            throw ArgumentError(
+              'Positive available stock required for ${line.productName} '
+              '(requested ${line.quantityBase}, available $available).',
+            );
+          }
+          if (available > 0) {
+            positiveItems.add(
+              SaleItem(line.productId, available, line.unit, line.ratePaisa),
+            );
+          }
+          deficitsToRecord.add((
+            line: line,
+            deficitQty: line.quantityBase - available,
+          ));
+        } else {
+          positiveItems.add(line.toSaleItem());
+        }
+      }
+
       final writer = PositiveStockWriter(db, (who, action, _) async {
         if (who != actorId || action != 'sale') {
           throw AuthenticationFailure();
@@ -438,24 +477,77 @@ class SqliteSalesRepository implements SalesRepository {
         await _verifyActor(db, who);
       });
 
-      final saleDocId = await writer.sell(
-        requestId: request.requestId,
-        actor: actorId,
-        date: request.date,
-        customerId: request.customerId,
-        items: [for (final line in request.lines) line.toSaleItem()],
-        paidPaisa: request.paidPaisa,
-        accountId: request.paidPaisa > 0 ? request.accountId : null,
-        confirmed: confirmed,
-        cashTenderPaisa: cashTender,
-        actualChangePaisa: actualChange,
-        shiftId: shiftId,
-      );
+      String saleDocId;
+      int persistedTotal = request.totalPaisa;
+      int persistedPaid = request.paidPaisa;
+      if (positiveItems.isNotEmpty) {
+        final positiveTotal = positiveItems.fold<int>(
+          0,
+          (sum, item) => bounded(
+            sum +
+                halfUp(
+                  BigInt.from(item.quantityBase) * BigInt.from(item.ratePaisa),
+                  BigInt.from(
+                    (item.unit == 'kg' || item.unit == 'L') ? 1000 : 1,
+                  ),
+                ),
+            maxAmount,
+          ),
+        );
+        final positivePaid = request.paidPaisa > positiveTotal
+            ? positiveTotal
+            : request.paidPaisa;
+        saleDocId = await writer.sell(
+          requestId: request.requestId,
+          actor: actorId,
+          date: request.date,
+          customerId: request.customerId,
+          items: positiveItems,
+          paidPaisa: positivePaid,
+          accountId: positivePaid > 0 ? request.accountId : null,
+          confirmed: confirmed,
+          cashTenderPaisa: cashTender,
+          actualChangePaisa: actualChange,
+          shiftId: shiftId,
+        );
+        final saleRow = await db
+            .customSelect(
+              'SELECT total_paisa, paid_paisa FROM sales WHERE document_id = ?',
+              variables: [Variable<String>(saleDocId)],
+            )
+            .getSingle();
+        persistedTotal = saleRow.read<int>('total_paisa');
+        persistedPaid = saleRow.read<int>('paid_paisa');
+      } else {
+        saleDocId = '${request.requestId}:deficit_only';
+        persistedTotal = 0;
+        persistedPaid = 0;
+      }
+
+      if (deficitsToRecord.isNotEmpty) {
+        final negStock = NegativeStockService(db);
+        await negStock.ensureSchema();
+        for (final entry in deficitsToRecord) {
+          await negStock.recordOversellDeficit(
+            requestId: '${request.requestId}:deficit:${entry.line.productId}',
+            actorId: actorId,
+            date: request.date,
+            productId: entry.line.productId,
+            deficitQuantityBase: entry.deficitQty,
+            saleDocumentId: positiveItems.isNotEmpty ? saleDocId : null,
+            managerEvidencedProvisionalValuePaisa: request
+                .managerEvidencedDeficitValuesPaisa[entry.line.productId],
+            evidenceNote:
+                request.negativeStockEvidenceNote?.trim() ??
+                'POS checkout oversell deficit',
+          );
+        }
+      }
 
       // E-04 Owner Mode automatic audit note when checking out near-expiry/expired items.
       var expiryAuditRecorded = false;
       final note = request.expiryAuditNote?.trim() ?? '';
-      if (note.isNotEmpty) {
+      if (note.isNotEmpty && positiveItems.isNotEmpty) {
         final auditId = '$saleDocId:e04_expiry';
         final existing = await db
             .customSelect(
@@ -482,9 +574,9 @@ class SqliteSalesRepository implements SalesRepository {
 
       return SaleCheckoutResult(
         documentId: saleDocId,
-        totalPaisa: request.totalPaisa,
-        paidPaisa: request.paidPaisa,
-        udhaarAddedPaisa: request.totalPaisa - request.paidPaisa,
+        totalPaisa: persistedTotal,
+        paidPaisa: persistedPaid,
+        udhaarAddedPaisa: persistedTotal - persistedPaid,
         changePaisa: actualChange,
         customerDuesAfterPaisa: duesAfter,
         expiryAuditRecorded: expiryAuditRecorded,
