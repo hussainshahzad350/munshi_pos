@@ -931,6 +931,37 @@ abstract final class S {
   static const reportsAuditHeading = 'Recent audit events';
   static const reportsAllViewsOk = 'All reconciliation views clean (0 mismatches)';
   static const reportsMismatchAlert = 'Reconciliation mismatch detected';
+  static const backupRestoreTitle = 'Backup & restore';
+  static const backupRestoreHelp =
+      'Create consistent hot SQLite snapshots with SHA-256 manifests, verify database integrity, and restore safely with automatic pre-restore rollback snapshots.';
+  static const backupLastHeading = 'Last backup status';
+  static const backupNoneYet = 'No backup created yet in the default folder.';
+  static const backupDestinationLabel = 'Destination folder path';
+  static const backupCreateAction = 'Create backup now';
+  static const backupIntegrityHeading = 'Integrity verification';
+  static const backupVerifyLiveAction = 'Verify database integrity';
+  static const backupRestoreHeading = 'Restore from backup';
+  static const backupRestorePathLabel = 'Backup file path (.db)';
+  static const backupVerifyFileAction = 'Inspect backup file';
+  static const backupRestoreAction = 'Restore from backup';
+  static const backupRestoreConfirmTitle = 'Confirm database restore';
+  static const backupRestoreConfirmBody =
+      'Restoring will replace the live shop database with the selected backup file. A timestamped pre-restore safety snapshot of the current database will be saved automatically before swapping, and any failure will roll back.';
+  static const backupRestoreConfirmProceed = 'Confirm restore';
+  static const backupRestoreCancel = 'Cancel';
+  static const backupSafetyChecklistHeading = 'Restore safety checklist';
+  static const backupSafetyCheckIntegrity =
+      'Verifies PRAGMA integrity_check and PRAGMA foreign_key_check on the backup file';
+  static const backupSafetyCheckSchema =
+      'Rejects backups from a newer schema version than this app supports';
+  static const backupSafetyCheckSha256 =
+      'Validates sidecar .sha256.json checksum when present (warns if missing)';
+  static const backupSafetyCheckSnapshot =
+      'Saves a timestamped pre-restore safety snapshot before closing and swapping';
+  static const backupSafetyCheckRollback =
+      'Reopens, checks reconciliation views (0 mismatches), and rolls back on failure';
+  static const backupAuditHeading = 'Recent backup & restore audit log';
+  static const backupAuditEmpty = 'No backup or restore events recorded yet.';
   static String role(String value) => switch (value) {
     'admin' => adminRole,
     'manager' => managerRole,

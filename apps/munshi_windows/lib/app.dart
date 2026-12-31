@@ -21,6 +21,8 @@ import 'local_backups_view.dart';
 import 'retention_view.dart';
 import 'cleanup_review_view.dart';
 import 'restore_view.dart';
+import 'features/backup/backup_repository.dart';
+import 'features/backup/backup_view.dart';
 import 'features/customers/customers_repository.dart';
 import 'features/customers/customers_view.dart';
 import 'features/receiving/receiving_repository.dart';
@@ -123,6 +125,7 @@ class MunshiApp extends StatefulWidget {
   final SupplierPaymentsRepository? supplierPaymentsRepository;
   final ShiftsRepository? shiftsRepository;
   final ReportsRepository? reportsRepository;
+  final BackupRepository? backupRepository;
   const MunshiApp({
     super.key,
     required this.access,
@@ -135,6 +138,7 @@ class MunshiApp extends StatefulWidget {
     this.supplierPaymentsRepository,
     this.shiftsRepository,
     this.reportsRepository,
+    this.backupRepository,
   });
   @override
   State<MunshiApp> createState() => _MunshiAppState();
@@ -236,6 +240,8 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
               final canShifts = widget.shiftsRepository != null;
               final canReports =
                   widget.reportsRepository != null && isManagerOrAdmin;
+              final canBackup =
+                  widget.backupRepository != null && user.role == 'admin';
               final activeFeature = switch (_activeFeature) {
                 'sales' when canSell => 'sales',
                 'returns' when canReturn => 'returns',
@@ -244,6 +250,7 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                 'supplier_payments' when canPaySuppliers => 'supplier_payments',
                 'shifts' when canShifts => 'shifts',
                 'reports' when canReports => 'reports',
+                'backup' when canBackup => 'backup',
                 _ => null,
               };
               final extraItems = <ShellNavItem>[
@@ -341,6 +348,18 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                 onUsers: () => _openCore(() => widget.access.openUsers()),
                 onBackups: () => _openCore(() => widget.access.openBackups()),
                 extraPrimaryItems: extraItems,
+                extraSecondaryItems: [
+                  if (canBackup)
+                    ShellNavItem(
+                      id: 'backup',
+                      label: S.backupRestoreTitle,
+                      icon: Icons.health_and_safety_outlined,
+                      selected: activeFeature == 'backup',
+                      onTap: state.busy
+                          ? null
+                          : () => setState(() => _activeFeature = 'backup'),
+                    ),
+                ],
                 activeFeatureId: activeFeature,
                 statusStrip: _StatusStrip(state: state),
                 child: switch (activeFeature) {
@@ -393,6 +412,13 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                       'reports-${widget.access.privacyGeneration}-${user.id}',
                     ),
                     repository: widget.reportsRepository!,
+                    actorId: user.id,
+                  ),
+                  'backup' => BackupView(
+                    key: ValueKey(
+                      'backup-${widget.access.privacyGeneration}-${user.id}',
+                    ),
+                    repository: widget.backupRepository!,
                     actorId: user.id,
                   ),
                   _ => _page(state),

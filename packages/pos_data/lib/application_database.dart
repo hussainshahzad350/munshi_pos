@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart' show Variable;
 import 'authentication.dart';
+import 'backup_inspection.dart';
 import 'credentials.dart';
 import 'database.dart';
 import 'recovery.dart';
@@ -267,6 +268,51 @@ class ApplicationDatabase {
   Future<BackupManifest> backup(Directory destination) => _serial(() async {
     if (_db == null) throw StateError('Database not available');
     return backups.create(dataFile, destination);
+  });
+
+  /// Creates a hot, consistent SQLite snapshot using `VACUUM INTO` while the
+  /// live connection remains open (safe under WAL mode with active frames).
+  /// Returns the byte length of the created snapshot file.
+  Future<int> vacuumIntoSnapshot(File destination) => _serial(() async {
+    final db = _db;
+    if (db == null) throw StateError('Database not available');
+    final parent = destination.parent;
+    if (!parent.existsSync()) parent.createSync(recursive: true);
+    if (destination.existsSync()) destination.deleteSync();
+    final escaped = escapeSqliteLiteral(destination.absolute.path);
+    await db.customStatement("VACUUM INTO '$escaped'");
+    return destination.lengthSync();
+  });
+
+  /// Atomically replaces the live database file while holding the exclusive
+  /// application lease and serial queue. Closes the active SQLite connection
+  /// (avoiding Windows errno 32 file locks), clears stale `-wal`/`-shm`/`-journal`
+  /// sidecars, executes [swap], reopens, and runs [verifyReopen]. If any step
+  /// fails during swap, reopen, or verification, rolls back via [rollback] and
+  /// reopens the previous database before rethrowing.
+  Future<void> swapDatabaseFile({
+    required Future<void> Function(File liveFile) swap,
+    required Future<void> Function(File liveFile) rollback,
+    Future<void> Function(MunshiDatabase db)? verifyReopen,
+  }) => _serial(() async {
+    if (_db == null) throw StateError('Database not available');
+    await _closeConnection();
+    removeSqliteSidecars(dataFile);
+    try {
+      await swap(dataFile);
+      removeSqliteSidecars(dataFile);
+      await _open();
+      if (verifyReopen != null && _db != null) {
+        await verifyReopen(_db!);
+      }
+    } catch (_) {
+      await _closeConnection();
+      removeSqliteSidecars(dataFile);
+      await rollback(dataFile);
+      removeSqliteSidecars(dataFile);
+      await _open();
+      rethrow;
+    }
   });
   Future<RestoreResult> restore(
     Directory candidate,
