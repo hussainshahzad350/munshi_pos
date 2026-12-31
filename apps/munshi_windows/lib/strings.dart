@@ -971,6 +971,24 @@ abstract final class S {
   static const printExportEscPos = 'Export ESC/POS';
   static const printPaper58 = '58mm';
   static const printPaper80 = '80mm';
+  static const stockAdjustmentsTitle = 'Stock count & claims';
+  static const stockAdjustmentsHelp =
+      'Reconcile physical stock-count shortages and record supplier return/claim write-offs using immutable weighted-average stock loss entries.';
+  static const stockAdjTabCount = 'Physical stock count';
+  static const stockAdjTabClaim = 'Supplier claims';
+  static const stockAdjNoProducts = 'No products found in catalogue.';
+  static const stockAdjNoSuppliers = 'No suppliers found.';
+  static const stockAdjProduct = 'Product';
+  static const stockAdjSupplier = 'Supplier';
+  static const stockAdjReason = 'Claim reason';
+  static const stockAdjCountedQty = 'Counted quantity (base unit)';
+  static const stockAdjNote = 'Count note (optional)';
+  static const stockAdjPostCount = 'Post shortage write-off';
+  static const stockAdjClaimQty = 'Claim quantity (base unit)';
+  static const stockAdjClaimRef = 'Supplier claim reference';
+  static const stockAdjPostClaim = 'Post supplier claim';
+  static const stockAdjHistoryHeading = 'Recent stock write-offs & claims';
+  static const stockAdjHistoryEmpty = 'No stock write-offs recorded yet.';
   static String role(String value) => switch (value) {
     'admin' => adminRole,
     'manager' => managerRole,
