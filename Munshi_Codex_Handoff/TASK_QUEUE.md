@@ -23,8 +23,8 @@ Legend: `[ ]` Pending | `[~]` In Progress | `[x]` Done | `[!]` Blocked
 - [x] **T12: Feature-scoped Customers & Udhaar Ledger (S50–S53)** — Create `apps/munshi_windows/lib/features/customers/` for balances, collections, and waivers.
 
 ## Phase E — M4 Shifts & Reports
-- [ ] **T13: Cash Shifts, Close & Paid Expenses UI (S70–S79)** — Create `apps/munshi_windows/lib/features/shifts/` over existing shift/close/expense tables (including E-03 separate freight expense entry).
+- [x] **T13: Cash Shifts, Close & Paid Expenses UI (S70–S79)** — Create `apps/munshi_windows/lib/features/shifts/` over existing shift/close/expense tables (including E-03 separate freight expense entry).
 - [ ] **T14: Core Daily Reports & Statements (S80–S87)** — Create `apps/munshi_windows/lib/features/reports/` reading from existing SQLite reconciliation views.
 
 ## Last Session Notes
-- **2026-12-27:** Phase D (`T10`–`T12`) complete: feature-scoped Sales/POS with E-04 non-blocking month/year expiry warnings & automatic Owner Mode audit note (`features/sales/`), Returns, Equal Exchanges & Customer Refund Payouts (`features/returns/`), and Customers & Udhaar Ledger with collections & noncash waivers (`features/customers/`). Paused for owner M3 inspection before Phase E (`T13`–`T14`).
+- **2026-12-31:** Phase E in progress — `T13` complete (`apps/munshi_windows/lib/features/shifts/`): open/close cash shifts with variance tracking, paid expenses with E-03 separate freight entry (`Shop transport`), owner withdrawals, account transfers with separate fee, account balances & shift history, zero reconciliation mismatches on real SQLite. Next: `T14` Core Daily Reports & Statements (S80–S87).

@@ -29,6 +29,8 @@ import 'features/returns/returns_repository.dart';
 import 'features/returns/returns_view.dart';
 import 'features/sales/sales_repository.dart';
 import 'features/sales/sales_view.dart';
+import 'features/shifts/shifts_repository.dart';
+import 'features/shifts/shifts_view.dart';
 import 'features/supplier_payments/supplier_payments_repository.dart';
 import 'features/supplier_payments/supplier_payments_view.dart';
 import 'features/shell/desktop_shell.dart';
@@ -117,6 +119,7 @@ class MunshiApp extends StatefulWidget {
   final CustomersRepository? customersRepository;
   final ReceivingRepository? receivingRepository;
   final SupplierPaymentsRepository? supplierPaymentsRepository;
+  final ShiftsRepository? shiftsRepository;
   const MunshiApp({
     super.key,
     required this.access,
@@ -127,6 +130,7 @@ class MunshiApp extends StatefulWidget {
     this.customersRepository,
     this.receivingRepository,
     this.supplierPaymentsRepository,
+    this.shiftsRepository,
   });
   @override
   State<MunshiApp> createState() => _MunshiAppState();
@@ -225,12 +229,14 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                   widget.receivingRepository != null && isManagerOrAdmin;
               final canPaySuppliers =
                   widget.supplierPaymentsRepository != null && isManagerOrAdmin;
+              final canShifts = widget.shiftsRepository != null;
               final activeFeature = switch (_activeFeature) {
                 'sales' when canSell => 'sales',
                 'returns' when canReturn => 'returns',
                 'customers' when canCustomers => 'customers',
                 'receiving' when canReceive => 'receiving',
                 'supplier_payments' when canPaySuppliers => 'supplier_payments',
+                'shifts' when canShifts => 'shifts',
                 _ => null,
               };
               final extraItems = <ShellNavItem>[
@@ -285,6 +291,16 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                         : () => setState(
                             () => _activeFeature = 'supplier_payments',
                           ),
+                  ),
+                if (canShifts)
+                  ShellNavItem(
+                    id: 'shifts',
+                    label: S.shiftsTitle,
+                    icon: Icons.point_of_sale,
+                    selected: activeFeature == 'shifts',
+                    onTap: state.busy
+                        ? null
+                        : () => setState(() => _activeFeature = 'shifts'),
                   ),
               ];
               return DesktopShell(
@@ -346,6 +362,14 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                     ),
                     repository: widget.supplierPaymentsRepository!,
                     actorId: user.id,
+                  ),
+                  'shifts' => ShiftsView(
+                    key: ValueKey(
+                      'shifts-${widget.access.privacyGeneration}-${user.id}',
+                    ),
+                    repository: widget.shiftsRepository!,
+                    actorId: user.id,
+                    canManageMoney: isManagerOrAdmin,
                   ),
                   _ => _page(state),
                 },
