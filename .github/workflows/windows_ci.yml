@@ -1,0 +1,148 @@
+name: Windows CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-app-and-build:
+    name: Windows App Analyze, Test & Debug Build
+    runs-on: windows-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter (3.50.0 stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.0'
+          cache: true
+
+      - name: Enable Windows desktop support and export toolchain paths
+        run: |
+          flutter config --enable-windows-desktop
+          $flutterExe = (Get-Command flutter).Source
+          $dartExe = (Get-Command dart).Source
+          "MUNSHI_FLUTTER=$flutterExe" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "MUNSHI_DART=$dartExe" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          flutter --version
+          dart --version
+
+      - name: Install dependencies (pos_core, pos_data, munshi_windows)
+        run: |
+          Push-Location packages/pos_core
+          try { dart pub get } finally { Pop-Location }
+          Push-Location packages/pos_data
+          try { dart pub get } finally { Pop-Location }
+          Push-Location apps/munshi_windows
+          try { flutter pub get } finally { Pop-Location }
+
+      - name: Analyze pos_core and pos_data
+        run: |
+          Push-Location packages/pos_core
+          try { dart analyze } finally { Pop-Location }
+          Push-Location packages/pos_data
+          try { dart analyze } finally { Pop-Location }
+
+      - name: Run check_windows.ps1 (analyze)
+        run: ./tools/check_windows.ps1 -Only @('analyze')
+
+      - name: Run check_windows.ps1 (tests)
+        id: windows_tests
+        continue-on-error: true
+        run: ./tools/check_windows.ps1 -Only @('tests')
+
+      - name: Run check_windows.ps1 (build windows --debug --no-pub)
+        run: ./tools/check_windows.ps1 -Only @('build')
+
+      - name: Upload Windows debug runner artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: munshi-windows-debug-runner
+          path: apps/munshi_windows/build/windows/**/runner/Debug/**
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Windows app CI logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: munshi-windows-app-ci-logs
+          path: Munshi_Codex_Handoff/evidence/m1_windows_*.txt
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Fail job if Flutter test suite failed
+        if: steps.windows_tests.outcome == 'failure'
+        run: |
+          Write-Error "check_windows.ps1 tests step failed; download munshi-windows-app-ci-logs for details. Debug runner artifact was still built and uploaded."
+          exit 1
+
+  windows-data-and-handoff:
+    name: Windows Data Suites & Handoff Validator
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter (3.50.0 stable)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.0'
+          cache: true
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Export MUNSHI_DART path
+        run: |
+          $dartExe = (Get-Command dart).Source
+          "MUNSHI_DART=$dartExe" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          dart --version
+          python --version
+
+      - name: Install dependencies (pos_core, pos_data)
+        run: |
+          Push-Location packages/pos_core
+          try { dart pub get } finally { Pop-Location }
+          Push-Location packages/pos_data
+          try { dart pub get } finally { Pop-Location }
+
+      - name: Validate canonical handoff fixtures
+        run: python Munshi_Codex_Handoff/tools/validate_handoff.py
+
+      - name: Run tools/check.ps1
+        run: ./tools/check.ps1
+
+      - name: Upload data CI logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: munshi-windows-data-ci-logs
+          path: Munshi_Codex_Handoff/evidence/*.txt
+          if-no-files-found: ignore
+          retention-days: 14
