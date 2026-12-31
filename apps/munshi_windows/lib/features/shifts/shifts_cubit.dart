@@ -100,6 +100,16 @@ class ShiftsCubit extends Cubit<ShiftsState> {
   final ShiftsRepository repository;
   final String actorId;
   bool _working = false;
+  final Map<String, String> _pendingRequestIds = {};
+
+  String _pendingRequestId(String slot) =>
+      _pendingRequestIds.putIfAbsent(slot, () => 'shift-${secureHex(16)}');
+
+  @override
+  void emit(ShiftsState state) {
+    if (isClosed) return;
+    super.emit(state);
+  }
 
   ShiftsCubit(this.repository, {required this.actorId})
     : super(const ShiftsState());
@@ -254,13 +264,14 @@ class ShiftsCubit extends Cubit<ShiftsState> {
     try {
       final docId = await repository.openShift(
         OpenShiftSubmission(
-          requestId: 'shift-${secureHex(16)}',
+          requestId: _pendingRequestId('open'),
           date: date.trim(),
           cashAccountId: accountId,
           openingCountPaisa: count,
         ),
         actorId: actorId,
       );
+      _pendingRequestIds.remove('open');
       final ov = await repository.loadOverview(actorId: actorId);
       emit(
         _withDefaultSelections(state, ov).copyWith(
@@ -324,7 +335,7 @@ class ShiftsCubit extends Cubit<ShiftsState> {
     try {
       final res = await repository.closeShift(
         CloseShiftSubmission(
-          requestId: 'shift-${secureHex(16)}',
+          requestId: _pendingRequestId('close'),
           date: date.trim(),
           shiftId: active.shiftId,
           countedPaisa: counted,
@@ -332,6 +343,7 @@ class ShiftsCubit extends Cubit<ShiftsState> {
         ),
         actorId: actorId,
       );
+      _pendingRequestIds.remove('close');
       final ov = await repository.loadOverview(actorId: actorId);
       emit(
         _withDefaultSelections(state, ov).copyWith(
@@ -403,7 +415,7 @@ class ShiftsCubit extends Cubit<ShiftsState> {
     try {
       final docId = await repository.recordExpense(
         PaidExpenseSubmission(
-          requestId: 'shift-${secureHex(16)}',
+          requestId: _pendingRequestId('expense'),
           date: date.trim(),
           accountId: accountId,
           amountPaisa: amount,
@@ -412,6 +424,7 @@ class ShiftsCubit extends Cubit<ShiftsState> {
         ),
         actorId: actorId,
       );
+      _pendingRequestIds.remove('expense');
       final ov = await repository.loadOverview(actorId: actorId);
       emit(
         _withDefaultSelections(state, ov).copyWith(
@@ -477,7 +490,7 @@ class ShiftsCubit extends Cubit<ShiftsState> {
     try {
       final docId = await repository.recordWithdrawal(
         OwnerWithdrawalSubmission(
-          requestId: 'shift-${secureHex(16)}',
+          requestId: _pendingRequestId('withdrawal'),
           date: date.trim(),
           accountId: accountId,
           amountPaisa: amount,
@@ -485,6 +498,7 @@ class ShiftsCubit extends Cubit<ShiftsState> {
         ),
         actorId: actorId,
       );
+      _pendingRequestIds.remove('withdrawal');
       final ov = await repository.loadOverview(actorId: actorId);
       emit(
         _withDefaultSelections(state, ov).copyWith(
@@ -561,7 +575,7 @@ class ShiftsCubit extends Cubit<ShiftsState> {
     try {
       final docId = await repository.recordTransfer(
         TransferSubmission(
-          requestId: 'shift-${secureHex(16)}',
+          requestId: _pendingRequestId('transfer'),
           date: date.trim(),
           sourceId: sourceId,
           destinationId: destId,
@@ -572,6 +586,7 @@ class ShiftsCubit extends Cubit<ShiftsState> {
         ),
         actorId: actorId,
       );
+      _pendingRequestIds.remove('transfer');
       final ov = await repository.loadOverview(actorId: actorId);
       emit(
         _withDefaultSelections(state, ov).copyWith(

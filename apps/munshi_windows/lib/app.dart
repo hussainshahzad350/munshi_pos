@@ -396,6 +396,9 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                 onFocusScan: canSell && !state.busy
                     ? _openSalesAndFocusScan
                     : null,
+                onBarcodeScanned: canSell && !state.busy
+                    ? (_) => _openSalesAndFocusScan()
+                    : null,
                 functionKeyActions: state.busy
                     ? const {}
                     : {

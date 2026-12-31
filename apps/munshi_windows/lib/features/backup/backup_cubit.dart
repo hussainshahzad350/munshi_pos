@@ -74,6 +74,12 @@ class BackupCubit extends Cubit<BackupState> {
   BackupCubit(this.repository, {required this.actorId})
     : super(const BackupState());
 
+  @override
+  void emit(BackupState state) {
+    if (isClosed) return;
+    super.emit(state);
+  }
+
   void setDestinationPath(String value) {
     emit(state.copyWith(destinationPath: value, clearError: true));
   }

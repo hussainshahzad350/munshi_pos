@@ -30,6 +30,12 @@ class DashboardCubit extends Cubit<DashboardState> {
           todayIso ?? (() => DateTime.now().toIso8601String().substring(0, 10)),
       super(const DashboardState());
 
+  @override
+  void emit(DashboardState state) {
+    if (isClosed) return;
+    super.emit(state);
+  }
+
   Future<void> load({String? date}) async {
     if (_working) return;
     _working = true;

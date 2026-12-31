@@ -59,6 +59,12 @@ class ReportsCubit extends Cubit<ReportsState> {
         parsed.toIso8601String().substring(0, 10) == trimmed;
   }
 
+  @override
+  void emit(ReportsState state) {
+    if (isClosed) return;
+    super.emit(state);
+  }
+
   void selectTab(ReportsTab tab) {
     emit(state.copyWith(tab: tab, clearError: true));
   }

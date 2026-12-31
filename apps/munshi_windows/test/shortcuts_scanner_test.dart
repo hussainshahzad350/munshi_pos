@@ -129,7 +129,16 @@ void main() {
       expect(textController.text, 'hello world');
       expect(calls.where((c) => c.startsWith('scan:')), isEmpty);
 
-      // F8 works globally even while focused in a TextField.
+      // T22 (P1-12): F1-F9 navigation shortcuts must NOT fire while editing text.
+      await tester.sendKeyEvent(LogicalKeyboardKey.f8);
+      await tester.pumpAndSettle();
+      expect(calls.where((c) => c == 'f8'), isEmpty);
+
+      // Once focus leaves editable text back to the host, F8 navigates normally.
+      FocusManager.instance.primaryFocus?.unfocus();
+      final hostCtx = tester.element(find.byType(Column));
+      Focus.of(hostCtx).requestFocus();
+      await tester.pumpAndSettle();
       await tester.sendKeyEvent(LogicalKeyboardKey.f8);
       await tester.pumpAndSettle();
       expect(calls, contains('f8'));
