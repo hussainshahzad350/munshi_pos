@@ -13,6 +13,7 @@ import 'features/reports/reports_repository.dart';
 import 'features/returns/returns_repository.dart';
 import 'features/sales/sales_repository.dart';
 import 'features/shifts/shifts_repository.dart';
+import 'features/stock_adjustments/stock_adjustments_repository.dart';
 import 'features/supplier_payments/supplier_payments_repository.dart';
 import 'strings.dart';
 
@@ -56,6 +57,7 @@ Future<void> main(List<String> arguments) async {
         shiftsRepository: SqliteShiftsRepository(owner),
         reportsRepository: SqliteReportsRepository(owner),
         backupRepository: SqliteBackupRepository(owner),
+        stockAdjustmentsRepository: SqliteStockAdjustmentsRepository(owner),
       ),
     );
   } catch (_) {

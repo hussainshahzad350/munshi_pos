@@ -35,6 +35,8 @@ import 'features/sales/sales_repository.dart';
 import 'features/sales/sales_view.dart';
 import 'features/shifts/shifts_repository.dart';
 import 'features/shifts/shifts_view.dart';
+import 'features/stock_adjustments/stock_adjustments_repository.dart';
+import 'features/stock_adjustments/stock_adjustments_view.dart';
 import 'features/supplier_payments/supplier_payments_repository.dart';
 import 'features/supplier_payments/supplier_payments_view.dart';
 import 'features/shell/desktop_shell.dart';
@@ -126,6 +128,7 @@ class MunshiApp extends StatefulWidget {
   final ShiftsRepository? shiftsRepository;
   final ReportsRepository? reportsRepository;
   final BackupRepository? backupRepository;
+  final StockAdjustmentsRepository? stockAdjustmentsRepository;
   const MunshiApp({
     super.key,
     required this.access,
@@ -139,6 +142,7 @@ class MunshiApp extends StatefulWidget {
     this.shiftsRepository,
     this.reportsRepository,
     this.backupRepository,
+    this.stockAdjustmentsRepository,
   });
   @override
   State<MunshiApp> createState() => _MunshiAppState();
@@ -251,6 +255,8 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                   widget.reportsRepository != null && isManagerOrAdmin;
               final canBackup =
                   widget.backupRepository != null && user.role == 'admin';
+              final canStockAdj =
+                  widget.stockAdjustmentsRepository != null && isManagerOrAdmin;
               final activeFeature = switch (_activeFeature) {
                 'sales' when canSell => 'sales',
                 'returns' when canReturn => 'returns',
@@ -260,6 +266,7 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                 'shifts' when canShifts => 'shifts',
                 'reports' when canReports => 'reports',
                 'backup' when canBackup => 'backup',
+                'stock_adjustments' when canStockAdj => 'stock_adjustments',
                 _ => null,
               };
               final extraItems = <ShellNavItem>[
@@ -334,6 +341,18 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                     onTap: state.busy
                         ? null
                         : () => setState(() => _activeFeature = 'reports'),
+                  ),
+                if (canStockAdj)
+                  ShellNavItem(
+                    id: 'stock_adjustments',
+                    label: S.stockAdjustmentsTitle,
+                    icon: Icons.fact_check_outlined,
+                    selected: activeFeature == 'stock_adjustments',
+                    onTap: state.busy
+                        ? null
+                        : () => setState(
+                            () => _activeFeature = 'stock_adjustments',
+                          ),
                   ),
               ];
               return DesktopShell(
@@ -462,6 +481,13 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                       'backup-${widget.access.privacyGeneration}-${user.id}',
                     ),
                     repository: widget.backupRepository!,
+                    actorId: user.id,
+                  ),
+                  'stock_adjustments' => StockAdjustmentsView(
+                    key: ValueKey(
+                      'stock-adj-${widget.access.privacyGeneration}-${user.id}',
+                    ),
+                    repository: widget.stockAdjustmentsRepository!,
                     actorId: user.id,
                   ),
                   _ => _page(state),
