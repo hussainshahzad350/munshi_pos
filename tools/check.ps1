@@ -96,6 +96,8 @@ Invoke-RecordedCheck -Name 'm0_cash_crash' -Directory "$taskRoot/packages/pos_da
 Invoke-RecordedCheck -Name 'm0_returns_crash' -Directory "$taskRoot/packages/pos_data" -Executable $dartExecutable -Arguments @('run','test/returns_crash_test.dart')
 Invoke-RecordedCheck -Name 'm0_crash' -Directory "$taskRoot/packages/pos_data" -Executable $dartExecutable -Arguments @('run','test/crash_test.dart')
 Invoke-RecordedCheck -Name 'm0_data_analyze' -Directory "$taskRoot/packages/pos_data" -Executable $dartExecutable -Arguments @('analyze')
+Invoke-RecordedCheck -Name 'pos_devices_analyze' -Directory "$taskRoot/packages/pos_devices" -Executable $dartExecutable -Arguments @('analyze')
+Invoke-RecordedCheck -Name 'pos_devices_tests' -Directory "$taskRoot/packages/pos_devices" -Executable $dartExecutable -Arguments @('test')
 foreach ($requestedCheck in $Only) {
     if ($requestedCheck -notin $matchedCheckNames) { throw "Unknown check name: $requestedCheck" }
 }
