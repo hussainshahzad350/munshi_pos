@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart' show Variable;
 import 'package:pos_data/application_database.dart';
+import 'package:pos_data/authentication.dart';
 import 'package:pos_data/backup_inspection.dart';
 import 'package:pos_data/database.dart';
 
@@ -199,16 +200,19 @@ class BackupValidationException implements Exception {
 /// Feature-scoped repository contract for offline SQLite Backup, Restore &
 /// Integrity Verification (T15).
 abstract interface class BackupRepository {
-  Future<BackupOverview> loadOverview();
+  Future<BackupOverview> loadOverview({required String actorId});
 
   Future<BackupManifestRecord> createBackup({
     required String destinationDirectory,
     required String actorId,
   });
 
-  Future<IntegrityReport> verifyLiveDatabase();
+  Future<IntegrityReport> verifyLiveDatabase({required String actorId});
 
-  Future<IntegrityReport> verifyBackupFile({required String filePath});
+  Future<IntegrityReport> verifyBackupFile({
+    required String filePath,
+    required String actorId,
+  });
 
   Future<RestoreOutcomeSummary> restoreFromBackup({
     required String backupFilePath,
@@ -397,9 +401,30 @@ class SqliteBackupRepository implements BackupRepository {
     });
   }
 
+  Future<void> _verifyReadActor(MunshiDatabase db, String actorId) async {
+    final trimmed = actorId.trim();
+    if (trimmed.isEmpty) throw AuthenticationFailure();
+    final total = (await db
+            .customSelect('SELECT count(*) AS n FROM auth_users')
+            .getSingle())
+        .read<int>('n');
+    if (total == 0) throw AuthenticationFailure();
+    final rows = await db
+        .customSelect(
+          'SELECT role, active FROM auth_users WHERE id = ?',
+          variables: [Variable<String>(trimmed)],
+        )
+        .get();
+    if (rows.length != 1) throw AuthenticationFailure();
+    final role = rows.single.read<String>('role');
+    final active = rows.single.read<int>('active') == 1;
+    if (!active || role != 'admin') throw AuthenticationFailure();
+  }
+
   @override
-  Future<BackupOverview> loadOverview() async {
+  Future<BackupOverview> loadOverview({required String actorId}) async {
     final auditEntries = await owner.use((db) async {
+      await _verifyReadActor(db, actorId);
       final rows = await db
           .customSelect(
             'SELECT a.id, a.document_id, d.effective_at, a.actor_id, a.action, a.reason '
@@ -503,7 +528,7 @@ class SqliteBackupRepository implements BackupRepository {
     final sidecarFile = File(_sidecarPathFor(finalDbFile.path));
 
     // Step 1: Pre-backup integrity verification on the live database.
-    final preCheck = await verifyLiveDatabase();
+    final preCheck = await verifyLiveDatabase(actorId: actorId);
     if (!preCheck.passed) {
       throw BackupValidationException(
         'Pre-backup integrity check failed; backup was cancelled.',
@@ -606,9 +631,10 @@ class SqliteBackupRepository implements BackupRepository {
   );
 
   @override
-  Future<IntegrityReport> verifyLiveDatabase() async {
+  Future<IntegrityReport> verifyLiveDatabase({required String actorId}) async {
     final nowUtc = clock().toUtc().toIso8601String();
     return owner.use((db) async {
+      await _verifyReadActor(db, actorId);
       final versionRow = await db
           .customSelect('PRAGMA user_version;')
           .getSingle();
@@ -670,7 +696,11 @@ class SqliteBackupRepository implements BackupRepository {
   }
 
   @override
-  Future<IntegrityReport> verifyBackupFile({required String filePath}) async {
+  Future<IntegrityReport> verifyBackupFile({
+    required String filePath,
+    required String actorId,
+  }) async {
+    await owner.use((db) => _verifyReadActor(db, actorId));
     final trimmed = filePath.trim();
     final nowUtc = clock().toUtc().toIso8601String();
     if (trimmed.isEmpty) {
@@ -817,7 +847,10 @@ class SqliteBackupRepository implements BackupRepository {
 
     // Step (a): Validate backup integrity, foreign keys, schema compatibility,
     // reconciliation views, and mandatory sidecar SHA-256 manifest.
-    final candidateReport = await verifyBackupFile(filePath: trimmedPath);
+    final candidateReport = await verifyBackupFile(
+      filePath: trimmedPath,
+      actorId: actorId,
+    );
     if (!candidateReport.schemaCompatible) {
       throw BackupValidationException(
         'Incompatible backup schema version v${candidateReport.schemaVersion} '
@@ -984,7 +1017,7 @@ class SqliteBackupRepository implements BackupRepository {
       ),
     );
 
-    final postReport = await verifyLiveDatabase();
+    final postReport = await verifyLiveDatabase(actorId: actorId);
 
     return RestoreOutcomeSummary(
       sourceFilename: sourceFilename,

@@ -505,6 +505,7 @@ class _MunshiAppState extends State<MunshiApp> with WidgetsBindingObserver {
                               'dashboard-${widget.access.privacyGeneration}-${user.id}',
                             ),
                             repository: widget.dashboardRepository!,
+                            actorId: user.id,
                             onOpenSales: canSell
                                 ? _openSalesAndFocusScan
                                 : null,

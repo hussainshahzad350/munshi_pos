@@ -179,4 +179,105 @@ void main() {
       }
     },
   );
+
+  test(
+    'T24 renders valid multi-page PDF 1.4 for 120+ line A4 statement and long thermal receipt with accurate xref offsets',
+    () {
+      void verifyXref(List<int> pdfBytes) {
+        final pdfStr = ascii.decode(pdfBytes);
+        final xrefMatch = RegExp(
+          r'xref\n0 (\d+)\n((?:\d{10} \d{5} [fn] \n)+)',
+        ).firstMatch(pdfStr);
+        expect(xrefMatch, isNotNull, reason: 'Missing xref table');
+        final count = int.parse(xrefMatch!.group(1)!);
+        final entryLines = xrefMatch.group(2)!.trim().split('\n');
+        expect(entryLines, hasLength(count));
+        for (var i = 1; i < count; i++) {
+          final offset = int.parse(entryLines[i].substring(0, 10));
+          final header = ascii.decode(pdfBytes.sublist(offset, offset + 12));
+          expect(
+            header,
+            startsWith('$i 0 obj\n'),
+            reason: 'Invalid xref offset for object $i: $header',
+          );
+        }
+      }
+
+      // 120+ line A4 udhaar statement.
+      final manyEntries = [
+        for (var i = 1; i <= 125; i++)
+          UdhaarStatementEntry(
+            dateLabel:
+                '2026-12-${((i - 1) % 28 + 1).toString().padLeft(2, '0')}',
+            reference: 'INV-$i',
+            description: 'Invoice #$i item entry',
+            amountPaisa: i * 100,
+          ),
+      ];
+      final longStatement = UdhaarStatementData(
+        shopName: 'Munshi Kiryana Store',
+        customerName: 'Tariq Traders',
+        asOfLabel: '2026-12-31',
+        currentBalancePaisa: manyEntries.fold<int>(
+          0,
+          (sum, e) => sum + e.amountPaisa,
+        ),
+        entries: manyEntries,
+      );
+      final stmtPdf = PdfReceiptRenderer.renderUdhaarStatement(longStatement);
+      final stmtStr = ascii.decode(stmtPdf);
+      expect(stmtStr, startsWith('%PDF-1.4\n'));
+      expect(stmtStr, contains('%%EOF'));
+      final stmtCountMatch = RegExp(r'/Count (\d+)').firstMatch(stmtStr);
+      expect(stmtCountMatch, isNotNull);
+      final stmtPageCount = int.parse(stmtCountMatch!.group(1)!);
+      expect(stmtPageCount, greaterThan(1));
+      expect(
+        RegExp(r'/Type /Page\b').allMatches(stmtStr).length,
+        stmtPageCount,
+      );
+      expect(stmtStr, contains('Invoice #125'));
+      expect(stmtStr, contains('INV-125'));
+      verifyXref(stmtPdf);
+
+      // Long thermal receipt (>1400pt strip height).
+      final manyItems = [
+        for (var i = 1; i <= 150; i++)
+          ReceiptLineItem(
+            name: 'Item $i',
+            quantityLabel: '1 pc',
+            unitPricePaisa: 1000,
+            totalPaisa: 1000,
+          ),
+      ];
+      final longReceipt = SaleReceiptData(
+        shopName: 'Munshi Kiryana Store',
+        shopAddress: 'Main Bazar',
+        invoiceId: 'INV-LONG-999',
+        dateLabel: '2026-12-31',
+        customerName: 'Walk-in',
+        items: manyItems,
+        totalPaisa: 150000,
+        paidPaisa: 150000,
+        duePaisa: 0,
+        changePaisa: 0,
+      );
+      final rcptPdf = PdfReceiptRenderer.renderSaleReceipt(
+        longReceipt,
+        width: ThermalPaperWidth.mm80,
+      );
+      final rcptStr = ascii.decode(rcptPdf);
+      final rcptCountMatch = RegExp(r'/Count (\d+)').firstMatch(rcptStr);
+      expect(rcptCountMatch, isNotNull);
+      final rcptPageCount = int.parse(rcptCountMatch!.group(1)!);
+      expect(rcptPageCount, greaterThan(1));
+      expect(
+        RegExp(r'/Type /Page\b').allMatches(rcptStr).length,
+        rcptPageCount,
+      );
+      expect(rcptStr, contains('Item 150'));
+      expect(rcptStr, contains('Thank you'));
+      verifyXref(rcptPdf);
+    },
+  );
 }

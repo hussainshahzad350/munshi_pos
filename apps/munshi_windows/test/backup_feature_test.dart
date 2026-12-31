@@ -10,6 +10,7 @@ import 'package:munshi_pos/app.dart';
 import 'package:munshi_pos/features/backup/backup_repository.dart';
 import 'package:munshi_pos/strings.dart';
 import 'package:pos_data/application_database.dart';
+import 'package:pos_data/authentication.dart';
 import 'package:pos_data/backup_inspection.dart';
 import 'package:pos_data/shop_setup.dart';
 
@@ -65,8 +66,8 @@ class _FakeBackupRepository implements BackupRepository {
   IntegrityReport? nextLiveReport;
 
   @override
-  Future<BackupOverview> loadOverview() async {
-    calls.add('loadOverview');
+  Future<BackupOverview> loadOverview({required String actorId}) async {
+    calls.add('loadOverview:$actorId');
     return const BackupOverview(
       defaultBackupDirectory: r'C:\MunshiBackups',
       lastBackup: null,
@@ -104,8 +105,8 @@ class _FakeBackupRepository implements BackupRepository {
   }
 
   @override
-  Future<IntegrityReport> verifyLiveDatabase() async {
-    calls.add('verifyLiveDatabase');
+  Future<IntegrityReport> verifyLiveDatabase({required String actorId}) async {
+    calls.add('verifyLiveDatabase:$actorId');
     return nextLiveReport ??
         const IntegrityReport(
           targetLabel: 'Live database (shop.sqlite)',
@@ -123,8 +124,11 @@ class _FakeBackupRepository implements BackupRepository {
   }
 
   @override
-  Future<IntegrityReport> verifyBackupFile({required String filePath}) async {
-    calls.add('verifyBackupFile:$filePath');
+  Future<IntegrityReport> verifyBackupFile({
+    required String filePath,
+    required String actorId,
+  }) async {
+    calls.add('verifyBackupFile:$filePath:$actorId');
     return IntegrityReport(
       targetLabel: filePath,
       checkedAtUtc: '2026-12-31T09:00:00.000Z',
@@ -155,7 +159,7 @@ class _FakeBackupRepository implements BackupRepository {
       sourcePath: backupFilePath,
       safetySnapshotPath: 'pre_restore/pre_restore_2026-12-31_090500.db',
       safetySnapshotFilename: 'pre_restore_2026-12-31_090500.db',
-      postRestoreReport: await verifyLiveDatabase(),
+      postRestoreReport: await verifyLiveDatabase(actorId: actorId),
       restoredAtUtc: '2026-12-31T09:05:00.000Z',
     );
   }
@@ -222,6 +226,7 @@ void main() {
 
         final verifyReport = await repo.verifyBackupFile(
           filePath: manifest.filePath,
+          actorId: 'owner-user-1',
         );
         expect(verifyReport.passed, isTrue);
         expect(verifyReport.checksumStatus, ChecksumStatus.valid);
@@ -263,6 +268,7 @@ void main() {
 
         final tamperedReport = await repo.verifyBackupFile(
           filePath: manifest.filePath,
+          actorId: 'owner-user-1',
         );
         expect(tamperedReport.passed, isFalse);
         expect(tamperedReport.checksumStatus, ChecksumStatus.mismatch);
@@ -288,6 +294,7 @@ void main() {
         sidecarFile.deleteSync();
         final missingSidecarReport = await repo.verifyBackupFile(
           filePath: manifest.filePath,
+          actorId: 'owner-user-1',
         );
         expect(missingSidecarReport.passed, isFalse);
         expect(missingSidecarReport.checksumStatus, ChecksumStatus.missing);
@@ -344,7 +351,10 @@ void main() {
         expect(incompatible.schemaCompatible, isFalse);
         expect(incompatible.passed, isFalse);
 
-        final report = await repo.verifyBackupFile(filePath: corruptFile.path);
+        final report = await repo.verifyBackupFile(
+          filePath: corruptFile.path,
+          actorId: 'owner-user-1',
+        );
         expect(report.passed, isFalse);
         expect(report.integrityOk, isFalse);
 
@@ -604,6 +614,7 @@ void main() {
           await sidecar.writeAsString(jsonEncode(json));
           final report = await repo.verifyBackupFile(
             filePath: manifest.filePath,
+            actorId: 'admin-1',
           );
           expect(report.passed, isFalse, reason: 'tampered ${tamper.key}');
           expect(report.checksumStatus, ChecksumStatus.mismatch);
@@ -612,7 +623,10 @@ void main() {
 
         final link = Link('${dest.path}/linked_backup.db');
         link.createSync(manifest.filePath);
-        final linkReport = await repo.verifyBackupFile(filePath: link.path);
+        final linkReport = await repo.verifyBackupFile(
+          filePath: link.path,
+          actorId: 'admin-1',
+        );
         expect(linkReport.passed, isFalse);
       } finally {
         await owner.dispose();
@@ -647,6 +661,74 @@ void main() {
           (db) => db.customSelect('SELECT id FROM products').get(),
         );
         expect(rows.single.read<String>('id'), 'p-safe');
+      } finally {
+        await owner.dispose();
+        if (root.existsSync()) root.deleteSync(recursive: true);
+      }
+    },
+  );
+
+  test(
+    'T24 (P1-5) SqliteBackupRepository read endpoints fail closed on empty auth_users, blank, unknown, inactive, and cashier actors',
+    () async {
+      final root = await Directory.systemTemp.createTemp('munshi_bkp_read_t24_');
+      final home = Directory('${root.path}/home');
+      final dest = Directory('${root.path}/dest');
+      dest.createSync(recursive: true);
+      final owner = await _openOwner(home);
+      try {
+        final repo = SqliteBackupRepository(
+          owner,
+          overrideDefaultBackupDir: dest,
+        );
+        await expectLater(
+          () => repo.loadOverview(actorId: 'admin-1'),
+          throwsA(isA<AuthenticationFailure>()),
+        );
+        await expectLater(
+          () => repo.verifyLiveDatabase(actorId: 'admin-1'),
+          throwsA(isA<AuthenticationFailure>()),
+        );
+        await expectLater(
+          () => repo.verifyBackupFile(
+            filePath: '${dest.path}/x.db',
+            actorId: 'admin-1',
+          ),
+          throwsA(isA<AuthenticationFailure>()),
+        );
+
+        await _seedUser(owner, id: 'admin-1', name: 'Owner', role: 'admin');
+        await _seedUser(
+          owner,
+          id: 'inactive-1',
+          name: 'Old',
+          role: 'admin',
+          active: 0,
+        );
+        await _seedUser(
+          owner,
+          id: 'cashier-1',
+          name: 'Cashier',
+          role: 'cashier',
+        );
+
+        for (final bad in ['', '  ', 'ghost', 'inactive-1', 'cashier-1']) {
+          await expectLater(
+            () => repo.loadOverview(actorId: bad),
+            throwsA(isA<AuthenticationFailure>()),
+          );
+          await expectLater(
+            () => repo.verifyLiveDatabase(actorId: bad),
+            throwsA(isA<AuthenticationFailure>()),
+          );
+          await expectLater(
+            () => repo.verifyBackupFile(
+              filePath: '${dest.path}/x.db',
+              actorId: bad,
+            ),
+            throwsA(isA<AuthenticationFailure>()),
+          );
+        }
       } finally {
         await owner.dispose();
         if (root.existsSync()) root.deleteSync(recursive: true);
