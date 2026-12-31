@@ -17,7 +17,9 @@ class ThermalReceiptFormatter {
     final space = width - left.length - right.length;
     if (space >= 1) return '$left${' ' * space}$right';
     final maxLeft = width - right.length - 1;
-    if (maxLeft <= 0) return right.substring(0, width);
+    if (maxLeft <= 0) {
+      return right.length <= width ? right : right.substring(0, width);
+    }
     return '${left.substring(0, maxLeft)} $right';
   }
 

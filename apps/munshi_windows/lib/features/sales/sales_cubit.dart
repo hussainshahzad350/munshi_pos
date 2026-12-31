@@ -113,6 +113,10 @@ class SalesCubit extends Cubit<SalesState> {
   final SalesRepository repository;
   final String actorId;
   bool _working = false;
+  String? _pendingCheckoutRequestId;
+
+  String get _checkoutRequestId =>
+      _pendingCheckoutRequestId ??= 'sale-${secureHex(16)}';
 
   SalesCubit(
     this.repository, {
@@ -329,7 +333,7 @@ class SalesCubit extends Cubit<SalesState> {
     try {
       final result = await repository.checkout(
         SaleCheckoutRequest(
-          requestId: 'sale-${secureHex(16)}',
+          requestId: _checkoutRequestId,
           date: trimmedDate,
           customerId: state.selectedCustomerId!,
           lines: state.cart,
@@ -342,6 +346,7 @@ class SalesCubit extends Cubit<SalesState> {
         ),
         actorId: actorId,
       );
+      _pendingCheckoutRequestId = null;
       final products = await repository.loadCatalog(
         actorId: actorId,
         search: state.searchQuery,

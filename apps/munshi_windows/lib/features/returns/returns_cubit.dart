@@ -67,6 +67,10 @@ class ReturnsCubit extends Cubit<ReturnsState> {
   final ReturnsRepository repository;
   final String actorId;
   bool _working = false;
+  final Map<String, String> _pendingRequestIds = {};
+
+  String _pendingRequestId(String slot, String prefix) =>
+      _pendingRequestIds.putIfAbsent(slot, () => '$prefix-${secureHex(16)}');
 
   ReturnsCubit(this.repository, {required this.actorId})
     : super(const ReturnsState());
@@ -149,7 +153,7 @@ class ReturnsCubit extends Cubit<ReturnsState> {
     try {
       final result = await repository.postReturn(
         ReturnSubmission(
-          requestId: 'ret-${secureHex(16)}',
+          requestId: _pendingRequestId('return', 'ret'),
           date: trimmedDate,
           saleId: line.saleId,
           lineNumber: line.lineNumber,
@@ -159,6 +163,7 @@ class ReturnsCubit extends Cubit<ReturnsState> {
         ),
         actorId: actorId,
       );
+      _pendingRequestIds.remove('return');
       final lines = await repository.loadReturnableLines(actorId: actorId);
       final refunds = await repository.loadOpenRefunds(actorId: actorId);
       final products = await repository.loadExchangeProducts(actorId: actorId);
@@ -244,7 +249,7 @@ class ReturnsCubit extends Cubit<ReturnsState> {
     try {
       final result = await repository.postEqualExchange(
         EqualExchangeSubmission(
-          requestId: 'exch-${secureHex(16)}',
+          requestId: _pendingRequestId('exchange', 'exch'),
           date: trimmedDate,
           saleId: line.saleId,
           lineNumber: line.lineNumber,
@@ -258,6 +263,7 @@ class ReturnsCubit extends Cubit<ReturnsState> {
         ),
         actorId: actorId,
       );
+      _pendingRequestIds.remove('exchange');
       final lines = await repository.loadReturnableLines(actorId: actorId);
       final refunds = await repository.loadOpenRefunds(actorId: actorId);
       final products = await repository.loadExchangeProducts(actorId: actorId);
@@ -316,7 +322,7 @@ class ReturnsCubit extends Cubit<ReturnsState> {
     try {
       final result = await repository.settleRefund(
         RefundSettlementSubmission(
-          requestId: 'ref-${secureHex(16)}',
+          requestId: _pendingRequestId('refund', 'ref'),
           date: trimmedDate,
           obligationId: obligation.obligationId,
           amountPaisa: amountPaisa,
@@ -325,6 +331,7 @@ class ReturnsCubit extends Cubit<ReturnsState> {
         ),
         actorId: actorId,
       );
+      _pendingRequestIds.remove('refund');
       final refunds = await repository.loadOpenRefunds(actorId: actorId);
       final accounts = await repository.loadRefundAccounts(actorId: actorId);
       if (isClosed) return;

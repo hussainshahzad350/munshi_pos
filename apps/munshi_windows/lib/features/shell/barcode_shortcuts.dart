@@ -45,9 +45,15 @@ class BarcodeWedgeBuffer {
     }
 
     final char = event.character;
-    if (char == null || char.length != 1) return null;
+    if (char == null || char.length != 1) {
+      clear();
+      return null;
+    }
     final code = char.codeUnitAt(0);
-    if (code < 0x20 || code > 0x7E) return null;
+    if (code < 0x20 || code > 0x7E) {
+      clear();
+      return null;
+    }
 
     if (_lastKeyMs != null && (ts - _lastKeyMs!) > maxInterKeyMs) {
       _buffer.clear();
@@ -94,12 +100,6 @@ class _DesktopShortcutHostState extends State<DesktopShortcutHost> {
   KeyEventResult _handleKey(FocusNode node, KeyEvent event) {
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
 
-    final fnAction = widget.functionKeyActions[event.logicalKey];
-    if (fnAction != null) {
-      fnAction();
-      return KeyEventResult.handled;
-    }
-
     // Ctrl+B jumps focus straight to the barcode scan field even inside forms.
     final isCtrlB =
         event.logicalKey == LogicalKeyboardKey.keyB &&
@@ -109,10 +109,16 @@ class _DesktopShortcutHostState extends State<DesktopShortcutHost> {
       return KeyEventResult.handled;
     }
 
-    // Never hijack normal typing or Enter presses inside text fields.
+    // Never hijack normal typing, Enter presses, or unsaved forms inside text fields.
     if (isEditableTextFocused()) {
       _wedge.clear();
       return KeyEventResult.ignored;
+    }
+
+    final fnAction = widget.functionKeyActions[event.logicalKey];
+    if (fnAction != null) {
+      fnAction();
+      return KeyEventResult.handled;
     }
 
     if (widget.onBarcodeScanned != null) {

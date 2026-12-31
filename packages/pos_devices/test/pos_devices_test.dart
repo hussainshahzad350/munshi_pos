@@ -130,4 +130,53 @@ void main() {
       if (dir.existsSync()) dir.deleteSync(recursive: true);
     }
   });
+
+  test(
+    'T22 58mm thermal receipt does not throw RangeError when right.length == width - 1',
+    () {
+      final longInvoice = 'I' * 31; // 31 == 32 (58mm width) - 1
+      final receipt = SaleReceiptData(
+        shopName: 'Munshi Kiryana',
+        shopAddress: 'Main Bazar',
+        invoiceId: longInvoice,
+        dateLabel: '2026-12-31',
+        customerName: 'A' * 31,
+        items: const [
+          ReceiptLineItem(
+            name: 'Sugar',
+            quantityLabel: '1 kg',
+            unitPricePaisa: 16000,
+            totalPaisa: 16000,
+          ),
+        ],
+        totalPaisa: 16000,
+        paidPaisa: 16000,
+        duePaisa: 0,
+        changePaisa: 0,
+      );
+      final formatted = ThermalReceiptFormatter.formatSaleReceipt(
+        receipt,
+        width: ThermalPaperWidth.mm58,
+      );
+      expect(formatted, contains(longInvoice));
+    },
+  );
+
+  test(
+    'T22 writeTextAtomic preserves Urdu/UTF-8 text and safely replaces existing file',
+    () async {
+      final dir = await Directory.systemTemp.createTemp('munshi_utf8_t22_');
+      try {
+        final target = File('${dir.path}/urdu.txt');
+        await DeviceExportWriter.writeTextAtomic(target, 'old content');
+        const urduText = 'منشی کریانہ سٹور - طارق ٹریڈرز';
+        await DeviceExportWriter.writeTextAtomic(target, urduText);
+        final readBack = await target.readAsString(encoding: utf8);
+        expect(readBack, urduText);
+        expect(File('${target.path}.prev_bak').existsSync(), isFalse);
+      } finally {
+        if (dir.existsSync()) dir.deleteSync(recursive: true);
+      }
+    },
+  );
 }

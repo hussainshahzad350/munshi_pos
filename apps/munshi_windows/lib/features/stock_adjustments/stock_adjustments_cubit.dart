@@ -77,6 +77,12 @@ class StockAdjustmentsCubit extends Cubit<StockAdjustmentsState> {
   void selectProduct(String? id) =>
       emit(state.copyWith(selectedProductId: id, clearError: true));
 
+  @override
+  void emit(StockAdjustmentsState state) {
+    if (isClosed) return;
+    super.emit(state);
+  }
+
   void selectSupplier(String? id) =>
       emit(state.copyWith(selectedSupplierId: id, clearError: true));
 

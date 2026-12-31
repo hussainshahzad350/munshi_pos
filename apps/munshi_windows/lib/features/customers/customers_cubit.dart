@@ -90,6 +90,10 @@ class CustomersCubit extends Cubit<CustomersState> {
   final CustomersRepository repository;
   final String actorId;
   bool _working = false;
+  final Map<String, String> _pendingRequestIds = {};
+
+  String _pendingRequestId(String slot, String prefix) =>
+      _pendingRequestIds.putIfAbsent(slot, () => '$prefix-${secureHex(16)}');
 
   CustomersCubit(this.repository, {required this.actorId})
     : super(const CustomersState());
@@ -230,7 +234,7 @@ class CustomersCubit extends Cubit<CustomersState> {
     try {
       final result = await repository.postCollection(
         CollectionSubmission(
-          requestId: 'col-${secureHex(16)}',
+          requestId: _pendingRequestId('collection', 'col'),
           date: trimmedDate,
           customerId: customer.id,
           accountId: account.id,
@@ -241,6 +245,7 @@ class CustomersCubit extends Cubit<CustomersState> {
         ),
         actorId: actorId,
       );
+      _pendingRequestIds.remove('collection');
       final customers = await repository.loadCustomers(
         actorId: actorId,
         search: state.searchQuery,
@@ -310,7 +315,7 @@ class CustomersCubit extends Cubit<CustomersState> {
     try {
       final result = await repository.postWaiver(
         WaiverSubmission(
-          requestId: 'waiv-${secureHex(16)}',
+          requestId: _pendingRequestId('waiver', 'waiv'),
           date: trimmedDate,
           customerId: customer.id,
           amountPaisa: amountPaisa,
@@ -318,6 +323,7 @@ class CustomersCubit extends Cubit<CustomersState> {
         ),
         actorId: actorId,
       );
+      _pendingRequestIds.remove('waiver');
       final customers = await repository.loadCustomers(
         actorId: actorId,
         search: state.searchQuery,
