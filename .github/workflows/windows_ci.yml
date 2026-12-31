@@ -234,11 +234,13 @@ jobs:
           dart --version
           python --version
 
-      - name: Install dependencies (pos_core, pos_data)
+      - name: Install dependencies (pos_core, pos_data, pos_devices)
         run: |
           Push-Location packages/pos_core
           try { dart pub get } finally { Pop-Location }
           Push-Location packages/pos_data
+          try { dart pub get } finally { Pop-Location }
+          Push-Location packages/pos_devices
           try { dart pub get } finally { Pop-Location }
 
       - name: Validate canonical handoff fixtures
