@@ -30,6 +30,23 @@ Future<ApplicationDatabase> _openOwner(Directory home) async {
   return owner;
 }
 
+Future<void> _seedUser(
+  ApplicationDatabase owner, {
+  required String id,
+  required String name,
+  String role = 'admin',
+  int active = 1,
+}) async {
+  await owner.use(
+    (db) => db.customStatement(
+      "INSERT INTO auth_users "
+      "(id, username, display_name, role, active, credential_revision, algorithm, salt, verifier) "
+      "VALUES (?, ?, ?, ?, ?, 1, 'argon2id-v19-m19456-t2-p1-l32', ?, ?)",
+      [id, id, name, role, active, '0' * 32, 'a' * 64],
+    ),
+  );
+}
+
 Future<void> _seedProduct(
   ApplicationDatabase owner, {
   required String id,
@@ -130,6 +147,7 @@ class _FakeBackupRepository implements BackupRepository {
   Future<RestoreOutcomeSummary> restoreFromBackup({
     required String backupFilePath,
     required String actorId,
+    String? adminPin,
   }) async {
     calls.add('restoreFromBackup:$backupFilePath:$actorId');
     return RestoreOutcomeSummary(
@@ -154,6 +172,7 @@ void main() {
       final dest = Directory('${root.path}/dest');
       final owner = await _openOwner(home);
       try {
+        await _seedUser(owner, id: 'owner-user-1', name: 'Owner');
         await _seedProduct(owner, id: 'p-1', name: 'Basmati Rice');
         final fixedNow = DateTime.utc(2026, 12, 31, 9, 15, 30);
         final repo = SqliteBackupRepository(
@@ -215,13 +234,14 @@ void main() {
   );
 
   test(
-    'rejects tampered backup (SHA-256 mismatch) and warns when sidecar is missing',
+    'rejects tampered backup (SHA-256 mismatch) and missing sidecar manifest',
     () async {
       final root = await Directory.systemTemp.createTemp('munshi_tamper_t15_');
       final home = Directory('${root.path}/home');
       final dest = Directory('${root.path}/dest');
       final owner = await _openOwner(home);
       try {
+        await _seedUser(owner, id: 'owner-user-1', name: 'Owner');
         await _seedProduct(owner, id: 'p-1', name: 'Original Flour');
         final repo = SqliteBackupRepository(
           owner,
@@ -264,13 +284,20 @@ void main() {
         );
         expect(count, 1);
 
-        // Missing sidecar produces a clear warning without crashing verification.
+        // Missing sidecar must fail both verification and restore by default (P0-2).
         sidecarFile.deleteSync();
         final missingSidecarReport = await repo.verifyBackupFile(
           filePath: manifest.filePath,
         );
-        expect(missingSidecarReport.passed, isTrue);
+        expect(missingSidecarReport.passed, isFalse);
         expect(missingSidecarReport.checksumStatus, ChecksumStatus.missing);
+        await expectLater(
+          () => repo.restoreFromBackup(
+            backupFilePath: manifest.filePath,
+            actorId: 'owner-user-1',
+          ),
+          throwsA(isA<BackupValidationException>()),
+        );
       } finally {
         await owner.dispose();
         if (root.existsSync()) root.deleteSync(recursive: true);
@@ -287,6 +314,7 @@ void main() {
       dest.createSync(recursive: true);
       final owner = await _openOwner(home);
       try {
+        await _seedUser(owner, id: 'owner-user-1', name: 'Owner');
         await _seedProduct(owner, id: 'p-live', name: 'Live Sugar');
         final repo = SqliteBackupRepository(
           owner,
@@ -341,13 +369,16 @@ void main() {
       final dest = Directory('${root.path}/dest');
       final owner = await _openOwner(home);
       try {
+        await _seedUser(owner, id: 'owner-restore-admin', name: 'Owner');
         // Initial state: 1 product.
         await _seedProduct(owner, id: 'p-1', name: 'Wheat Flour');
         var tick = 0;
+        var sessionsRevokedCalls = 0;
         final repo = SqliteBackupRepository(
           owner,
           clock: () => DateTime.utc(2026, 12, 31, 10, 0, tick++),
           overrideDefaultBackupDir: dest,
+          onSessionsRevoked: () => sessionsRevokedCalls++,
         );
 
         final snapshot = await repo.createBackup(
@@ -371,6 +402,7 @@ void main() {
           backupFilePath: snapshot.filePath,
           actorId: 'owner-restore-admin',
         );
+        expect(sessionsRevokedCalls, 1);
 
         expect(File(outcome.safetySnapshotPath).existsSync(), isTrue);
         expect(outcome.safetySnapshotFilename, startsWith('pre_restore_'));
@@ -478,6 +510,147 @@ void main() {
         backupRepo.calls.where((c) => c.startsWith('restoreFromBackup')),
         isEmpty,
       );
+    },
+  );
+
+  test(
+    'T20 rejects unauthorized actorId, cashier, inactive admin, and bad PIN',
+    () async {
+      final root = await Directory.systemTemp.createTemp('munshi_auth_t20_');
+      final home = Directory('${root.path}/home');
+      final dest = Directory('${root.path}/dest');
+      final owner = await _openOwner(home);
+      try {
+        await _seedUser(owner, id: 'admin-1', name: 'Owner', role: 'admin');
+        await _seedUser(
+          owner,
+          id: 'inactive-1',
+          name: 'Old Owner',
+          role: 'admin',
+          active: 0,
+        );
+        await _seedUser(
+          owner,
+          id: 'cashier-1',
+          name: 'Cashier',
+          role: 'cashier',
+        );
+        final repo = SqliteBackupRepository(
+          owner,
+          overrideDefaultBackupDir: dest,
+          adminPinVerifier: (actorId, pin) async =>
+              actorId == 'admin-1' && pin == '1234',
+        );
+
+        for (final badActor in ['', 'ghost-user', 'cashier-1', 'inactive-1']) {
+          await expectLater(
+            () => repo.createBackup(
+              destinationDirectory: dest.path,
+              actorId: badActor,
+            ),
+            throwsA(isA<BackupValidationException>()),
+          );
+        }
+
+        final manifest = await repo.createBackup(
+          destinationDirectory: dest.path,
+          actorId: 'admin-1',
+        );
+
+        // Wrong PIN rejected.
+        await expectLater(
+          () => repo.restoreFromBackup(
+            backupFilePath: manifest.filePath,
+            actorId: 'admin-1',
+            adminPin: '9999',
+          ),
+          throwsA(isA<BackupValidationException>()),
+        );
+      } finally {
+        await owner.dispose();
+        if (root.existsSync()) root.deleteSync(recursive: true);
+      }
+    },
+  );
+
+  test(
+    'T20 rejects tampered manifest metadata (bytes/filename/schema_version) and symlinked backup',
+    () async {
+      final root = await Directory.systemTemp.createTemp('munshi_meta_t20_');
+      final home = Directory('${root.path}/home');
+      final dest = Directory('${root.path}/dest');
+      final owner = await _openOwner(home);
+      try {
+        await _seedUser(owner, id: 'admin-1', name: 'Owner');
+        final repo = SqliteBackupRepository(
+          owner,
+          overrideDefaultBackupDir: dest,
+        );
+        final manifest = await repo.createBackup(
+          destinationDirectory: dest.path,
+          actorId: 'admin-1',
+        );
+        final sidecar = File(manifest.sidecarPath);
+        final original = await sidecar.readAsString();
+
+        for (final tamper in <String, Object?>{
+          'bytes': 123,
+          'filename': 'wrong_name.db',
+          'schema_version': 999,
+          'actor_id': '',
+        }.entries) {
+          final json = jsonDecode(original) as Map<String, Object?>;
+          json[tamper.key] = tamper.value;
+          await sidecar.writeAsString(jsonEncode(json));
+          final report = await repo.verifyBackupFile(
+            filePath: manifest.filePath,
+          );
+          expect(report.passed, isFalse, reason: 'tampered ${tamper.key}');
+          expect(report.checksumStatus, ChecksumStatus.mismatch);
+        }
+        await sidecar.writeAsString(original);
+
+        final link = Link('${dest.path}/linked_backup.db');
+        link.createSync(manifest.filePath);
+        final linkReport = await repo.verifyBackupFile(filePath: link.path);
+        expect(linkReport.passed, isFalse);
+      } finally {
+        await owner.dispose();
+        if (root.existsSync()) root.deleteSync(recursive: true);
+      }
+    },
+  );
+
+  test(
+    'T20 swapDatabaseFile rolls back cleanly on swap failure and keeps DB open',
+    () async {
+      final root = await Directory.systemTemp.createTemp('munshi_swap_t20_');
+      final home = Directory('${root.path}/home');
+      final owner = await _openOwner(home);
+      try {
+        await _seedProduct(owner, id: 'p-safe', name: 'Safe Product');
+        await expectLater(
+          () => owner.swapDatabaseFile(
+            swap: (_) async {
+              throw const FileSystemException('Simulated rename lock failure');
+            },
+            rollback: (_) async {
+              // Live file was never deleted.
+            },
+            lockRetryAttempts: 2,
+            lockRetryDelay: const Duration(milliseconds: 5),
+          ),
+          throwsA(isA<FileSystemException>()),
+        );
+        expect(File('${home.path}/restore_swap.pending').existsSync(), isFalse);
+        final rows = await owner.use(
+          (db) => db.customSelect('SELECT id FROM products').get(),
+        );
+        expect(rows.single.read<String>('id'), 'p-safe');
+      } finally {
+        await owner.dispose();
+        if (root.existsSync()) root.deleteSync(recursive: true);
+      }
     },
   );
 }

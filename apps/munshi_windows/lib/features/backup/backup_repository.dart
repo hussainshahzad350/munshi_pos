@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crypto/crypto.dart';
+import 'package:drift/drift.dart' show Variable;
 import 'package:pos_data/application_database.dart';
 import 'package:pos_data/backup_inspection.dart';
 import 'package:pos_data/database.dart';
@@ -127,7 +128,8 @@ class IntegrityReport {
       integrityOk &&
       foreignKeysOk &&
       reconciliationOk &&
-      !checksumFailed;
+      !checksumFailed &&
+      !checksumMissing;
 }
 
 /// Audit log entry for `backup_created` / `backup_restored` events.
@@ -211,6 +213,7 @@ abstract interface class BackupRepository {
   Future<RestoreOutcomeSummary> restoreFromBackup({
     required String backupFilePath,
     required String actorId,
+    String? adminPin,
   });
 }
 
@@ -221,12 +224,16 @@ class SqliteBackupRepository implements BackupRepository {
   final ApplicationDatabase owner;
   final DateTime Function() clock;
   final Directory? overrideDefaultBackupDir;
+  final Future<bool> Function(String actorId, String pin)? adminPinVerifier;
+  final void Function()? onSessionsRevoked;
   int _auditSequence = 0;
 
   SqliteBackupRepository(
     this.owner, {
     DateTime Function()? clock,
     this.overrideDefaultBackupDir,
+    this.adminPinVerifier,
+    this.onSessionsRevoked,
   }) : clock = clock ?? (() => DateTime.now().toUtc());
 
   Directory get _defaultBackupDir =>
@@ -270,13 +277,48 @@ class SqliteBackupRepository implements BackupRepository {
     return digest.toString();
   }
 
+  String _basename(String path) {
+    final normalized = path.replaceAll('\\', '/');
+    final idx = normalized.lastIndexOf('/');
+    return idx >= 0 ? normalized.substring(idx + 1) : normalized;
+  }
+
+  /// Safely replaces [target] with [staging] by moving [target] aside first
+  /// (never calling `deleteSync()` on [target] before `rename()` completes).
+  /// If moving [staging] into place fails, restores [target] from the backup.
+  Future<void> _safeRenameReplace(File staging, File target) async {
+    final prev = File('${target.path}.prev_bak');
+    final hadExisting = target.existsSync();
+    if (prev.existsSync()) {
+      prev.deleteSync();
+    }
+    if (hadExisting) {
+      await target.rename(prev.path);
+    }
+    try {
+      await staging.rename(target.path);
+    } catch (_) {
+      if (hadExisting && prev.existsSync() && !target.existsSync()) {
+        try {
+          await prev.rename(target.path);
+        } catch (_) {}
+      }
+      rethrow;
+    }
+    if (hadExisting && prev.existsSync()) {
+      try {
+        prev.deleteSync();
+      } catch (_) {}
+    }
+  }
+
   Future<void> _atomicWriteFile(File target, String content) async {
-    final tmp = File('${target.path}.tmp');
-    if (tmp.existsSync()) tmp.deleteSync();
+    final tmp = File(
+      '${target.path}.${pid}_${DateTime.now().microsecondsSinceEpoch}.tmp',
+    );
     try {
       await tmp.writeAsString(content, flush: true);
-      if (target.existsSync()) target.deleteSync();
-      await tmp.rename(target.path);
+      await _safeRenameReplace(tmp, target);
     } catch (_) {
       if (tmp.existsSync()) {
         try {
@@ -284,6 +326,34 @@ class SqliteBackupRepository implements BackupRepository {
         } catch (_) {}
       }
       rethrow;
+    }
+  }
+
+  Future<void> _verifyAdminActor(MunshiDatabase db, String actorId) async {
+    final trimmed = actorId.trim();
+    if (trimmed.isEmpty) {
+      throw const BackupValidationException(
+        'Active Owner identity is required for backup/restore operations.',
+      );
+    }
+    final rows = await db
+        .customSelect(
+          'SELECT role, active FROM auth_users WHERE id = ?',
+          variables: [Variable<String>(trimmed)],
+        )
+        .get();
+    if (rows.isEmpty) {
+      throw const BackupValidationException(
+        'Unauthorized actor: user account does not exist.',
+      );
+    }
+    final row = rows.single;
+    final role = row.read<String>('role');
+    final active = row.read<int>('active') == 1;
+    if (!active || role != 'admin') {
+      throw const BackupValidationException(
+        'Only an active Owner (admin) account may perform backup or restore.',
+      );
     }
   }
 
@@ -407,9 +477,20 @@ class SqliteBackupRepository implements BackupRepository {
     }
 
     final destDir = Directory(trimmedDir);
-    if (!destDir.existsSync()) {
+    final destType = FileSystemEntity.typeSync(destDir.path, followLinks: false);
+    if (destType == FileSystemEntityType.link ||
+        (destType != FileSystemEntityType.notFound &&
+            destType != FileSystemEntityType.directory)) {
+      throw const BackupValidationException(
+        'Backup destination must be a regular directory (symlinks are not allowed).',
+      );
+    }
+    if (destType == FileSystemEntityType.notFound) {
       destDir.createSync(recursive: true);
     }
+
+    // Verify active Owner (admin) authority before touching files.
+    await owner.use((db) => _verifyAdminActor(db, actorId));
 
     final nowUtc = clock().toUtc();
     final filename = _nextAvailableFilename(
@@ -454,9 +535,9 @@ class SqliteBackupRepository implements BackupRepository {
       // Step 4: Compute SHA-256 checksum on the verified .tmp file.
       final sha256Hex = await _computeSha256(tmpDbFile);
 
-      // Step 5: Atomically rename .tmp to final backup filename.
-      if (finalDbFile.existsSync()) finalDbFile.deleteSync();
-      await tmpDbFile.rename(finalDbFile.path);
+      // Step 5: Atomically promote .tmp to final backup filename without
+      // deleting any existing destination first.
+      await _safeRenameReplace(tmpDbFile, finalDbFile);
 
       // Step 6: Save sidecar SHA-256 manifest JSON atomically.
       final manifest = BackupManifestRecord(
@@ -610,11 +691,9 @@ class SqliteBackupRepository implements BackupRepository {
     }
 
     final file = File(trimmed);
-    final label = file.uri.pathSegments.isEmpty
-        ? trimmed
-        : file.uri.pathSegments.last;
+    final label = _basename(trimmed);
 
-    if (!file.existsSync()) {
+    if (!isRegularFileWithoutFollowingLinks(file.path)) {
       return IntegrityReport(
         targetLabel: label,
         checkedAtUtc: nowUtc,
@@ -622,12 +701,14 @@ class SqliteBackupRepository implements BackupRepository {
         maxSupportedSchemaVersion: _maxSchemaVersion,
         schemaCompatible: false,
         integrityOk: false,
-        integrityErrors: const ['Backup file was not found.'],
+        integrityErrors: const [
+          'Backup file was not found or is not a regular file (symlinks are rejected).',
+        ],
         foreignKeysOk: false,
         foreignKeyErrors: const [],
         reconciliationMismatches: const {},
         checkedViews: const [],
-        openError: 'Backup file was not found.',
+        openError: 'Backup file was not found or is not a regular file.',
       );
     }
 
@@ -638,20 +719,46 @@ class SqliteBackupRepository implements BackupRepository {
     );
 
     final actualSha = await _computeSha256(file);
+    final actualBytes = file.lengthSync();
     final sidecar = File(_sidecarPathFor(file.path));
     ChecksumStatus checksumStatus = ChecksumStatus.missing;
     String? expectedSha;
 
-    if (sidecar.existsSync()) {
+    if (isRegularFileWithoutFollowingLinks(sidecar.path)) {
       try {
         final decoded =
             jsonDecode(await sidecar.readAsString()) as Map<String, Object?>;
         final rawExpected = decoded['sha256'];
+        final rawFilename = decoded['filename'];
+        final rawBytes = decoded['bytes'];
+        final rawSchemaVersion = decoded['schema_version'];
+        final rawActorId = decoded['actor_id'];
         if (rawExpected is String && rawExpected.trim().isNotEmpty) {
           expectedSha = rawExpected.trim().toLowerCase();
-          checksumStatus = expectedSha == actualSha.toLowerCase()
+          final shaMatches = expectedSha == actualSha.toLowerCase();
+          final filenameMatches =
+              rawFilename is String && rawFilename == label;
+          final bytesMatch = rawBytes is int && rawBytes == actualBytes;
+          final schemaMatches =
+              rawSchemaVersion is int &&
+              rawSchemaVersion == inspection.schemaVersion;
+          final actorValid =
+              rawActorId is String && rawActorId.trim().isNotEmpty;
+          checksumStatus = (shaMatches &&
+                  filenameMatches &&
+                  bytesMatch &&
+                  schemaMatches &&
+                  actorValid)
               ? ChecksumStatus.valid
               : ChecksumStatus.mismatch;
+          if (!shaMatches) {
+            // Keep expectedSha as the declared hash.
+          } else if (!filenameMatches ||
+              !bytesMatch ||
+              !schemaMatches ||
+              !actorValid) {
+            expectedSha = '(manifest metadata mismatch)';
+          }
         } else {
           checksumStatus = ChecksumStatus.mismatch;
           expectedSha = '(invalid manifest)';
@@ -660,6 +767,10 @@ class SqliteBackupRepository implements BackupRepository {
         checksumStatus = ChecksumStatus.mismatch;
         expectedSha = '(unreadable manifest)';
       }
+    } else if (FileSystemEntity.typeSync(sidecar.path, followLinks: false) ==
+        FileSystemEntityType.link) {
+      checksumStatus = ChecksumStatus.mismatch;
+      expectedSha = '(symlinked manifest rejected)';
     }
 
     return _toIntegrityReport(
@@ -676,6 +787,7 @@ class SqliteBackupRepository implements BackupRepository {
   Future<RestoreOutcomeSummary> restoreFromBackup({
     required String backupFilePath,
     required String actorId,
+    String? adminPin,
   }) async {
     final trimmedPath = backupFilePath.trim();
     if (trimmedPath.isEmpty) {
@@ -683,21 +795,28 @@ class SqliteBackupRepository implements BackupRepository {
         'Select a backup file to restore.',
       );
     }
-    if (actorId.trim().isEmpty) {
-      throw const BackupValidationException(
-        'Active Owner identity is required to restore a backup.',
-      );
+
+    // Verify active Owner (admin) authority and optional PIN confirmation.
+    await owner.use((db) => _verifyAdminActor(db, actorId));
+    final verifier = adminPinVerifier;
+    if (verifier != null) {
+      final pin = adminPin?.trim() ?? '';
+      if (pin.isEmpty || !await verifier(actorId.trim(), pin)) {
+        throw const BackupValidationException(
+          'Admin PIN confirmation failed. Restore cancelled without changing the live database.',
+        );
+      }
     }
 
     final candidateFile = File(trimmedPath);
-    if (!candidateFile.existsSync()) {
+    if (!isRegularFileWithoutFollowingLinks(candidateFile.path)) {
       throw const BackupValidationException(
-        'Selected backup file does not exist.',
+        'Selected backup file does not exist or is not a regular file (symlinks are rejected).',
       );
     }
 
     // Step (a): Validate backup integrity, foreign keys, schema compatibility,
-    // reconciliation views, and sidecar SHA-256 checksum (if present).
+    // reconciliation views, and mandatory sidecar SHA-256 manifest.
     final candidateReport = await verifyBackupFile(filePath: trimmedPath);
     if (!candidateReport.schemaCompatible) {
       throw BackupValidationException(
@@ -706,9 +825,16 @@ class SqliteBackupRepository implements BackupRepository {
         report: candidateReport,
       );
     }
+    if (candidateReport.checksumMissing) {
+      throw BackupValidationException(
+        'Missing SHA-256 sidecar manifest (.sha256.json). Restore requires a verified manifest '
+        'and was cancelled without changing the live database.',
+        report: candidateReport,
+      );
+    }
     if (candidateReport.checksumFailed) {
       throw BackupValidationException(
-        'SHA-256 checksum mismatch detected. The backup file may be tampered or corrupted. '
+        'SHA-256 checksum or manifest verification failed. The backup file may be tampered or corrupted. '
         'Restore cancelled without changing the live database.',
         report: candidateReport,
       );
@@ -719,6 +845,8 @@ class SqliteBackupRepository implements BackupRepository {
         report: candidateReport,
       );
     }
+
+    final verifiedSha = candidateReport.actualSha256!.toLowerCase();
 
     // Step (b): Create a timestamped pre-restore safety snapshot of the live DB.
     final nowUtc = clock().toUtc();
@@ -740,7 +868,7 @@ class SqliteBackupRepository implements BackupRepository {
       reconciliationViews: kReconciliationViews,
       maxSupportedSchemaVersion: _maxSchemaVersion,
     );
-    if (!safetyInspection.integrityOk) {
+    if (!safetyInspection.passed) {
       if (safetyFile.existsSync()) {
         try {
           safetyFile.deleteSync();
@@ -751,27 +879,37 @@ class SqliteBackupRepository implements BackupRepository {
       );
     }
 
-    // Step (c) & (d): Close live connection, clear stale sidecars, swap file,
-    // reopen, verify integrity + reconciliation views, and record audit event.
-    // On any failure, automatically roll back to the pre-restore safety snapshot.
-    final sourceFilename = candidateFile.uri.pathSegments.isEmpty
-        ? trimmedPath
-        : candidateFile.uri.pathSegments.last;
+    // Step (c) & (d): Stage candidate, re-hash staged bytes (TOCTOU guard),
+    // close live connection, clear stale sidecars with retry, safely swap via
+    // rename-backup-first (never deleting live DB before replacement lands),
+    // reopen, verify integrity + foreign keys + reconciliation views, revoke
+    // all active sessions, and record audit event.
+    final sourceFilename = _basename(trimmedPath);
 
     await owner.swapDatabaseFile(
       swap: (liveFile) async {
         final staging = File('${liveFile.path}.restore_tmp');
         if (staging.existsSync()) staging.deleteSync();
-        await candidateFile.copy(staging.path);
-        if (liveFile.existsSync()) liveFile.deleteSync();
-        await staging.rename(liveFile.path);
+        final bytes = await candidateFile.readAsBytes();
+        await staging.writeAsBytes(bytes, flush: true);
+        final stagedSha = (await _computeSha256(staging)).toLowerCase();
+        if (stagedSha != verifiedSha) {
+          try {
+            staging.deleteSync();
+          } catch (_) {}
+          throw const BackupValidationException(
+            'Backup file changed during restore (TOCTOU SHA-256 mismatch). '
+            'Restore cancelled before modifying the live database.',
+          );
+        }
+        await _safeRenameReplace(staging, liveFile);
       },
       rollback: (liveFile) async {
         final staging = File('${liveFile.path}.rollback_tmp');
         if (staging.existsSync()) staging.deleteSync();
-        await safetyFile.copy(staging.path);
-        if (liveFile.existsSync()) liveFile.deleteSync();
-        await staging.rename(liveFile.path);
+        final bytes = await safetyFile.readAsBytes();
+        await staging.writeAsBytes(bytes, flush: true);
+        await _safeRenameReplace(staging, liveFile);
       },
       verifyReopen: (db) async {
         final integrityRows = await db
@@ -787,6 +925,17 @@ class SqliteBackupRepository implements BackupRepository {
           throw StateError('Restored database failed PRAGMA integrity_check.');
         }
 
+        final fkRows = await db.customSelect('PRAGMA foreign_key_check;').get();
+        if (fkRows.isNotEmpty) {
+          throw StateError(
+            'Restored database failed PRAGMA foreign_key_check (${fkRows.length} violation(s)).',
+          );
+        }
+
+        final versionRow = await db
+            .customSelect('PRAGMA user_version;')
+            .getSingle();
+        final restoredVersion = versionRow.data.values.first as int? ?? 0;
         final existingViewRows = await db
             .customSelect("SELECT name FROM sqlite_master WHERE type='view'")
             .get();
@@ -794,7 +943,14 @@ class SqliteBackupRepository implements BackupRepository {
           for (final r in existingViewRows) r.read<String>('name'),
         };
         for (final view in kReconciliationViews) {
-          if (!existingViews.contains(view)) continue;
+          if (view == 'negative_stock_reconciliation' && restoredVersion < 13) {
+            continue;
+          }
+          if (!existingViews.contains(view)) {
+            throw StateError(
+              'Restored database is missing required reconciliation view: $view.',
+            );
+          }
           final cnt = (await db
                   .customSelect('SELECT count(*) AS n FROM "$view"')
                   .getSingle())
@@ -807,6 +963,14 @@ class SqliteBackupRepository implements BackupRepository {
         }
       },
     );
+
+    // Revoke all active sessions after DB swap and notify host to lock UI.
+    await owner.use((db) async {
+      await db.customStatement(
+        'UPDATE auth_sessions SET revoked = 1 WHERE revoked = 0',
+      );
+    });
+    onSessionsRevoked?.call();
 
     // Record immutable audit event stamped with the active Owner user_id.
     await owner.use(

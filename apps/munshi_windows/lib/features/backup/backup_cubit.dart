@@ -241,13 +241,13 @@ class BackupCubit extends Cubit<BackupState> {
           clearBusyAction: true,
           candidateReport: report,
           notice: report.passed
-              ? (report.checksumMissing
-                    ? 'Backup SQLite integrity passed (warning: sidecar SHA-256 manifest is missing).'
-                    : 'Backup file integrity and SHA-256 checksum passed.')
+              ? 'Backup file integrity and SHA-256 checksum passed.'
               : null,
           error: report.passed
               ? null
-              : 'Backup verification failed. Do not restore this file.',
+              : (report.checksumMissing
+                    ? 'Missing SHA-256 sidecar manifest (.sha256.json). Restore requires a verified manifest.'
+                    : 'Backup verification failed. Do not restore this file.'),
         ),
       );
     } catch (_) {

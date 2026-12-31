@@ -286,32 +286,73 @@ class ApplicationDatabase {
 
   /// Atomically replaces the live database file while holding the exclusive
   /// application lease and serial queue. Closes the active SQLite connection
-  /// (avoiding Windows errno 32 file locks), clears stale `-wal`/`-shm`/`-journal`
-  /// sidecars, executes [swap], reopens, and runs [verifyReopen]. If any step
-  /// fails during swap, reopen, or verification, rolls back via [rollback] and
+  /// (avoiding Windows errno 32 file locks), writes a durable swap-pending
+  /// marker, clears stale `-wal`/`-shm`/`-journal` sidecars with lock retry,
+  /// executes [swap], reopens, and runs [verifyReopen]. If any step fails
+  /// during swap, reopen, or verification, rolls back via [rollback] and
   /// reopens the previous database before rethrowing.
   Future<void> swapDatabaseFile({
     required Future<void> Function(File liveFile) swap,
     required Future<void> Function(File liveFile) rollback,
     Future<void> Function(MunshiDatabase db)? verifyReopen,
+    int lockRetryAttempts = 5,
+    Duration lockRetryDelay = const Duration(milliseconds: 50),
   }) => _serial(() async {
     if (_db == null) throw StateError('Database not available');
+    final marker = File('${home.path}/restore_swap.pending');
+    await marker.writeAsString(
+      'pending:${DateTime.now().toUtc().toIso8601String()}',
+      flush: true,
+    );
     await _closeConnection();
-    removeSqliteSidecars(dataFile);
+    removeSqliteSidecars(
+      dataFile,
+      maxAttempts: lockRetryAttempts,
+      initialDelay: lockRetryDelay,
+    );
     try {
       await swap(dataFile);
-      removeSqliteSidecars(dataFile);
+      removeSqliteSidecars(
+        dataFile,
+        maxAttempts: lockRetryAttempts,
+        initialDelay: lockRetryDelay,
+      );
       await _open();
       if (verifyReopen != null && _db != null) {
         await verifyReopen(_db!);
       }
-    } catch (_) {
-      await _closeConnection();
-      removeSqliteSidecars(dataFile);
-      await rollback(dataFile);
-      removeSqliteSidecars(dataFile);
-      await _open();
-      rethrow;
+      if (marker.existsSync()) {
+        try {
+          marker.deleteSync();
+        } catch (_) {}
+      }
+    } catch (primaryError, primaryStack) {
+      try {
+        await _closeConnection();
+        removeSqliteSidecars(
+          dataFile,
+          maxAttempts: lockRetryAttempts,
+          initialDelay: lockRetryDelay,
+        );
+        await rollback(dataFile);
+        removeSqliteSidecars(
+          dataFile,
+          maxAttempts: lockRetryAttempts,
+          initialDelay: lockRetryDelay,
+        );
+        await _open();
+        if (marker.existsSync()) {
+          try {
+            marker.deleteSync();
+          } catch (_) {}
+        }
+      } catch (rollbackError) {
+        throw StateError(
+          'Database swap failed ($primaryError) AND rollback/reopen failed ($rollbackError). '
+          'Marker retained at ${marker.path}.',
+        );
+      }
+      Error.throwWithStackTrace(primaryError, primaryStack);
     }
   });
   Future<RestoreResult> restore(
